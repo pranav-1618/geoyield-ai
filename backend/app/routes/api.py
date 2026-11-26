@@ -64,7 +64,7 @@ async def health_image(file: UploadFile = File(...), crop: str | None = Query(No
     img, err = disease_service.validate_image(data, file.content_type, lang)
     if err:
         raise HTTPException(400, err)
-    res = disease_service.predict(img, lang)
+    res = disease_service.predict(img, lang, crop=crop)
     if res["model_status"] == "unavailable":
         raise HTTPException(503, res["message"])
     res["history_id"] = _save(relocalize, "crop_health", {"method": "image", "crop": crop, "filename": file.filename, "lang": lang}, res,

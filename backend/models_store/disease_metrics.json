@@ -1,15 +1,16 @@
 {
   "dataset": "disease",
   "layout": "pre-split",
-  "backend": "scikit-learn (MLPClassifier)",
+  "backend": "TensorFlow Keras (MobileNetV2 fine-tuned)",
   "n_classes": 28,
-  "max_images_per_class": 400,
-  "train_images": 10546,
-  "val_images": 4487,
+  "max_images_per_class": "all",
+  "train_images": 32619,
   "test_images": 6995,
-  "val_accuracy": 0.9211,
-  "test_accuracy": 0.9275,
-  "test_macro_f1": 0.9133,
-  "image_size": 128,
-  "note": "Trained on local processed disease dataset using Pillow color/spatial/texture features + scikit-learn."
+  "epochs_head": 10,
+  "epochs_fine_tune": 6,
+  "test_accuracy": 0.9199,
+  "test_macro_f1": 0.9,
+  "test_loss": 0.6381,
+  "image_size": 224,
+  "note": "Trained on Colab GPU with class weights, label smoothing, strong augmentation, and MobileNetV2 fine-tuning."
 }

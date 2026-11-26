@@ -80,7 +80,7 @@ function ImageTab() {
               <div className="muted">{t("health.predicted")}</div>
               <h3>{pretty(res.predicted_label)}</h3>
               <Bar label={t("health.confidence")} value={res.confidence} tone={res.low_confidence ? "amber" : "green"} />
-              <h4>{t("health.others")}</h4>
+              {res.top_predictions?.length > 1 && <h4>{t("health.others")}</h4>}
               {res.top_predictions.slice(1).map((p) => <Bar key={p.label} label={pretty(p.label)} value={p.confidence} tone="navy" />)}
               {res.guidance && (<><h4>{t("health.next")}</h4><List items={res.guidance.next_steps} /><h4>{t("health.prev")}</h4><List items={res.guidance.prevention} /></>)}
               <SpeakButton text={speech} />
