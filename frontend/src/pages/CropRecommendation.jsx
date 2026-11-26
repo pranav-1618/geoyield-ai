@@ -99,8 +99,11 @@ const CONF_TONE = {
 const PROVENANCE_LABEL = {
   measured: ["Measured (Farmer / SHC Lab)", "green"],
   user_entered: ["User Entered", "blue"],
-  government_dataset: ["SHC District Dataset", "blue"],
+  government_dataset: ["SHC District Dataset (Not Farm Lab)", "blue"],
   weather_api: ["Weather / NASA POWER API", "blue"],
+  qualitative_band_proxy: ["Qualitative Band Proxy (Not Lab)", "amber"],
+  irrigation_model_proxy: ["Irrigation Proxy (ML Only)", "amber"],
+  soil_type_proxy: ["Soil-Type Proxy (Not Lab)", "amber"],
   model_estimated: ["Estimated (Lower Confidence)", "amber"],
 };
 
@@ -365,10 +368,21 @@ export default function CropRecommendation() {
                   <Input type="date" value={v.sowing_date} onChange={(e) => set("sowing_date")(e.target.value)} />
                 </Field>
 
-                <Field label="Farm Area (Optional)">
+                <Field label="Farm Area (Optional)" className="sm:col-span-2">
                   <div className="flex gap-2">
-                    <NumberInput min={0} max={250000} value={v.farm_size} onChange={set("farm_size")} placeholder="e.g. 2.5" />
-                    <Select value={v.farm_size_unit} onChange={(e) => set("farm_size_unit")(e.target.value)} className="w-28 shrink-0">
+                    <NumberInput
+                      min={0}
+                      max={250000}
+                      value={v.farm_size}
+                      onChange={set("farm_size")}
+                      placeholder="e.g. 2.5"
+                      className="flex-1 min-w-0"
+                    />
+                    <Select
+                      value={v.farm_size_unit}
+                      onChange={(e) => set("farm_size_unit")(e.target.value)}
+                      className="w-32 shrink-0"
+                    >
                       <option value="acre">Acres</option>
                       <option value="hectare">Hectares</option>
                     </Select>
@@ -607,7 +621,7 @@ export default function CropRecommendation() {
                       <option value="high">{t("lvl.high")}</option>
                     </Select>
                   </Field>
-                  <Field label={t("crop.irrig")}>
+                  <Field label="Irrigation Availability" hint="Rain-fed vs assured irrigation">
                     <Select {...sel("irrigation")}>
                       <option value="">{t("lvl.none")}</option>
                       <option value="rainfed">{t("crop.rainfed")}</option>
@@ -615,14 +629,13 @@ export default function CropRecommendation() {
                       <option value="partially_irrigated">Partially Irrigated / Protective</option>
                     </Select>
                   </Field>
-                  <Field label="Water Source (Optional)">
+                  <Field label="Water Source (Optional)" hint="Primary source when irrigated">
                     <Select {...sel("water_source")}>
                       <option value="">Not specified</option>
                       <option value="Canal">Canal Irrigation</option>
                       <option value="Borewell">Borewell / Tube-well</option>
                       <option value="Open Well">Open Well</option>
                       <option value="Tank / Farm Pond">Tank / Farm Pond</option>
-                      <option value="Rainfed only">Rainfed Only</option>
                     </Select>
                   </Field>
                   <Field label={t("crop.lastCrop")}>
@@ -683,9 +696,16 @@ export default function CropRecommendation() {
           {res && (
             <div className="space-y-4">
               {res.insufficient_evidence && (
-                <Alert kind="error" title="Insufficient Evidence Warning">
+                <Alert kind="error" title={res.recommendation_status || "Provisional — Insufficient Evidence"}>
                   <div className="space-y-1">
                     <p className="font-semibold">{res.insufficient_evidence_message}</p>
+                    {res.data_completeness && (
+                      <p className="text-xs">
+                        Data completeness: <b>{res.data_completeness.pct}%</b>
+                        {res.data_completeness.missing_inputs?.length > 0 &&
+                          ` · Missing: ${res.data_completeness.missing_inputs.join(", ")}`}
+                      </p>
+                    )}
                     {res.ood_detected && <p className="text-xs">Out-of-distribution input distance: z = {res.ood_z_distance}</p>}
                   </div>
                 </Alert>
@@ -703,13 +723,20 @@ export default function CropRecommendation() {
                 </Alert>
               )}
 
-              {/* Provenance Card */}
+              {/* Provenance, Soil & Rainfall Consistency Card */}
               {res.input_provenance && (
                 <Card>
-                  <CardContent className="p-4">
-                    <div className="mb-2 flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-                      <Database className="h-3.5 w-3.5 text-primary" />
-                      Input Data Provenance (Measured vs API vs Estimated)
+                  <CardContent className="space-y-3 p-4">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <div className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+                        <Database className="h-3.5 w-3.5 text-primary" />
+                        Input Data Provenance (Measured vs API vs Proxy)
+                      </div>
+                      {res.data_completeness && (
+                        <Badge tone={res.data_completeness.pct >= 75 ? "green" : "amber"}>
+                          Completeness: {res.data_completeness.pct}%
+                        </Badge>
+                      )}
                     </div>
                     <div className="flex flex-wrap gap-1.5">
                       {Object.entries(res.input_provenance).map(([field, srcKey]) => {
@@ -722,6 +749,35 @@ export default function CropRecommendation() {
                         );
                       })}
                     </div>
+                    {res.soil_provenance_details && (
+                      <div className="grid gap-1.5 border-t pt-2 text-[11px] text-muted-foreground sm:grid-cols-2">
+                        {Object.entries(res.soil_provenance_details).map(([k, info]) => (
+                          <div key={k} className="rounded-lg border bg-muted/20 px-2.5 py-1.5">
+                            <span className="font-semibold text-foreground">{k}:</span> {info.user_input}
+                            {!info.is_measured && info.ml_proxy_value != null && (
+                              <span className="text-amber-700 dark:text-amber-300"> (ML proxy: {info.ml_proxy_value}, not lab)</span>
+                            )}
+                          </div>
+                        ))}
+                      </div>
+                    )}
+                    {res.rainfall_summary && (
+                      <div className="grid gap-1.5 border-t pt-2 text-[11px] text-muted-foreground sm:grid-cols-3">
+                        <div className="rounded-lg border bg-muted/20 px-2.5 py-1.5">
+                          <span className="font-semibold text-foreground">30d Observed:</span>{" "}
+                          {res.rainfall_summary.observed_30d?.value_mm ?? "N/A"} mm ({res.rainfall_summary.observed_30d?.source})
+                        </div>
+                        <div className="rounded-lg border bg-muted/20 px-2.5 py-1.5">
+                          <span className="font-semibold text-foreground">Seasonal Normal:</span>{" "}
+                          {res.rainfall_summary.historical_seasonal_normal?.value_mm ?? "N/A"} mm (
+                          {res.rainfall_summary.historical_seasonal_normal?.period})
+                        </div>
+                        <div className="rounded-lg border bg-muted/20 px-2.5 py-1.5">
+                          <span className="font-semibold text-foreground">16d Forecast:</span>{" "}
+                          {res.rainfall_summary.forecast_16d?.value_mm ?? "N/A"} mm ({res.rainfall_summary.forecast_16d?.valid_period})
+                        </div>
+                      </div>
+                    )}
                   </CardContent>
                 </Card>
               )}
@@ -858,9 +914,65 @@ export default function CropRecommendation() {
                         <List items={r.warnings} tone="warn" />
                       </div>
                     )}
+
+                    {r.factor_contributions?.length > 0 && (
+                      <Collapsible title={`Agronomic Score Breakdown (${r.agronomic_suitability ?? "-"}% · ${r.sowing_window_status || "Sowing"})`}>
+                        <div className="space-y-1.5 text-xs">
+                          {r.factor_contributions.map((fc) => (
+                            <div key={fc.factor} className="flex flex-wrap items-center justify-between gap-2 rounded border px-2 py-1">
+                              <span>
+                                <b>{fc.label}</b> ({fc.weight_pct}%): <span className="text-muted-foreground">{fc.detail}</span>
+                              </span>
+                              <span className="tabular-nums font-semibold">
+                                {fc.raw_score != null ? `${fc.raw_score}% (${fc.weighted_points} pts)` : "Missing"}
+                              </span>
+                            </div>
+                          ))}
+                        </div>
+                      </Collapsible>
+                    )}
                   </CardContent>
                 </Card>
               ))}
+
+              {/* Separate Perennial Orchard Pathway */}
+              {res.perennial_orchard_recommendations?.length > 0 && (
+                <Card>
+                  <CardHeader className="pb-2">
+                    <CardTitle className="text-sm">Perennial Orchard & Plantation Crops (Separate Pathway)</CardTitle>
+                    <CardDescription className="text-xs">
+                      Long-term multi-year orchards evaluated on establishment suitability, drainage, and perennial water commitment — never ranked as single-season annual crops.
+                    </CardDescription>
+                  </CardHeader>
+                  <CardContent className="space-y-3">
+                    {res.perennial_orchard_recommendations.map((po) => (
+                      <div key={po.crop} className="rounded-xl border bg-background p-3.5 text-xs space-y-2">
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                          <span className="font-semibold text-sm text-foreground">{cap(po.crop_label)}</span>
+                          <div className="flex flex-wrap gap-1.5">
+                            <Badge tone="blue">{po.agronomic_suitability ?? "-"}% Establishment Fit</Badge>
+                            <Badge tone={CONF_TONE[po.confidence_level] || "gray"}>Confidence: {po.confidence_level}</Badge>
+                          </div>
+                        </div>
+                        {po.orchard_assessment && (
+                          <div className="space-y-1 text-muted-foreground">
+                            <div>
+                              <b>Bearing / Lifespan:</b>{" "}
+                              {po.orchard_assessment.years_to_bearing ? `${po.orchard_assessment.years_to_bearing[0]}–${po.orchard_assessment.years_to_bearing[1]} yrs to bearing` : "-"}{" "}
+                              · Lifespan ~{po.orchard_assessment.orchard_lifespan_years || "-"} yrs
+                            </div>
+                            <div><b>Soil & Drainage:</b> {po.orchard_assessment.soil_depth_and_drainage}</div>
+                            <div><b>Irrigation Commitment:</b> {po.orchard_assessment.irrigation_commitment}</div>
+                            {po.orchard_assessment.management_note && (
+                              <div><b>Management:</b> {po.orchard_assessment.management_note}</div>
+                            )}
+                          </div>
+                        )}
+                      </div>
+                    ))}
+                  </CardContent>
+                </Card>
+              )}
 
               {/* Major Indian Regional Crops Outside the 22-Crop ML Set */}
               {res.regional_icardes_crops?.length > 0 && (

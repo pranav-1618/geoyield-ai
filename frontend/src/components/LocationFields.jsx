@@ -290,7 +290,7 @@ export default function LocationFields({
       )}
 
       {showCoords && (
-        <div className="sm:col-span-2 lg:col-span-3 rounded-xl border bg-muted/20 p-3">
+        <div className="col-span-full rounded-xl border bg-muted/20 p-3">
           <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
             <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
               <Compass className="h-3.5 w-3.5 text-primary" />
@@ -330,7 +330,7 @@ export default function LocationFields({
       )}
 
       {showCoverage && coverage && (
-        <div className="sm:col-span-2 lg:col-span-3 flex flex-wrap items-center justify-between gap-2 rounded-xl border bg-background px-3.5 py-2.5 text-xs">
+        <div className="col-span-full flex flex-wrap items-center justify-between gap-2 rounded-xl border bg-background px-3.5 py-2.5 text-xs">
           <div className="flex items-center gap-2">
             <Database className="h-3.5 w-3.5 text-primary" />
             <span className="font-semibold text-foreground">

@@ -180,6 +180,7 @@ def fetch_historical_climate(
     return {
         "status": "available",
         "from_cache": from_cache,
+        "retrieved_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "source": "NASA POWER Agroclimatology (AG) Climatology Normals",
         "source_url": "https://power.larc.nasa.gov/",
         "dataset_period": "Multi-year climatology normals (20+ years)",
@@ -280,6 +281,7 @@ def fetch_live_and_forecast(lat: float, lng: float, tolerance_km: float = 90.0) 
     live_out = {
         "status": "available",
         "from_cache": from_cache,
+        "retrieved_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "source": "Open-Meteo Current Observations",
         "source_url": "https://open-meteo.com/",
         "observed_at": cur.get("time"),
@@ -303,6 +305,7 @@ def fetch_live_and_forecast(lat: float, lng: float, tolerance_km: float = 90.0) 
     forecast_out = {
         "status": "available",
         "from_cache": from_cache,
+        "retrieved_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "source": "Open-Meteo 16-Day Weather Forecast (NWP Ensemble)",
         "source_url": "https://open-meteo.com/",
         "issue_date": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
