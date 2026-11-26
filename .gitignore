@@ -6,7 +6,6 @@ __pycache__/
 .env
 backend/geoyield.db
 backend/ml/datasets/PlantVillage-Dataset/
-backend/models_store/*.keras
 *.log
 .vscode/
 
