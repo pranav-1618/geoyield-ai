@@ -120,6 +120,7 @@ class FertilizerRecommendIn(Location):
     duration_group: Optional[str] = Field(None, max_length=30)
     sowing_date: Optional[str] = Field(None, max_length=25)
     transplanting_date: Optional[str] = Field(None, max_length=25)
+    as_of_date: Optional[str] = Field(None, max_length=25, description="Reference date for DAS/DAT and overdue stage checks")
     growth_stage: Optional[str] = Field(None, max_length=60)
     completed_stages: list[str] = Field(default_factory=list, max_length=12)
     irrigation: Optional[str] = Field("irrigated", max_length=30)
@@ -133,8 +134,10 @@ class FertilizerRecommendIn(Location):
     N: Optional[float] = Field(None, ge=0, le=1000)
     P: Optional[float] = Field(None, ge=0, le=500)
     K: Optional[float] = Field(None, ge=0, le=1200)
-    p_unit: Optional[str] = Field("elemental_p_kg_ha", max_length=30)
-    k_unit: Optional[str] = Field("elemental_k_kg_ha", max_length=30)
+    n_unit: Optional[str] = Field("kg_ha", max_length=30)
+    p_unit: Optional[str] = Field(None, max_length=30, description="elemental_p_kg_ha | p2o5_kg_ha | unspecified")
+    k_unit: Optional[str] = Field(None, max_length=30, description="elemental_k_kg_ha | k2o_kg_ha | unspecified")
+    nutrient_form: Optional[str] = Field(None, max_length=30, description="elemental | oxide | mixed")
     n_level: Optional[str] = Field(None, max_length=20)
     p_level: Optional[str] = Field(None, max_length=20)
     k_level: Optional[str] = Field(None, max_length=20)
@@ -143,8 +146,12 @@ class FertilizerRecommendIn(Location):
     soil_test_date: Optional[str] = Field(None, max_length=30)
     soil_test_lab: Optional[str] = Field(None, max_length=100)
     soil_test_method: Optional[str] = Field(None, max_length=100)
+    soil_report_source: Optional[str] = Field(None, max_length=120)
+    apply_advisory_shc_band: bool = Field(False, description="Opt-in provisional +/-25% SHC band; disabled by default because it is not a universal ICAR/STCR rule")
+    custom_target_npk_ha: Optional[dict[str, float]] = Field(None, description="Optional explicit N/P2O5/K2O target (kg/ha) e.g. from local STCR prescription")
     inm_inputs: dict[str, Any] = Field(default_factory=dict)
     fertilizer_prices: dict[str, float] = Field(default_factory=dict)
+    bag_sizes_kg: dict[str, float] = Field(default_factory=dict, description="Optional configurable bag sizes per product_id")
 
 
 class TTSIn(BaseModel):

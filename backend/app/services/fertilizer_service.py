@@ -179,13 +179,19 @@ def recommend_schedule(inp: dict) -> dict[str, Any]:
     base_p = float(prof["rdf_kg_ha"]["P2O5"])
     base_k = float(prof["rdf_kg_ha"]["K2O"])
 
-    # Soil test inputs & provenance (elemental P/K vs oxide handling)
+    # Soil test inputs & provenance (never silently assume P/K form without recording ambiguity)
     has_shc = bool(inp.get("has_soil_health_card") or any(inp.get(k) is not None for k in ("N", "P", "K")))
     n_in = float(inp["N"]) if inp.get("N") is not None else None
     p_in = float(inp["P"]) if inp.get("P") is not None else None
     k_in = float(inp["K"]) if inp.get("K") is not None else None
-    p_unit = str(inp.get("p_unit") or "elemental_p_kg_ha")
-    k_unit = str(inp.get("k_unit") or "elemental_k_kg_ha")
+    n_unit = str(inp.get("n_unit") or "kg_ha")
+    p_unit_raw = inp.get("p_unit")
+    k_unit_raw = inp.get("k_unit")
+    p_unit = str(p_unit_raw or "unspecified")
+    k_unit = str(k_unit_raw or "unspecified")
+
+    p_unit_ambiguous = p_in is not None and p_unit == "unspecified"
+    k_unit_ambiguous = k_in is not None and k_unit == "unspecified"
 
     # Soil Health Card rating thresholds operate on available elemental N, P, K (kg/ha)
     p_elem_for_rating = (p_in / knowledge.P_TO_P2O5) if (p_in is not None and "p2o5" in p_unit.lower()) else p_in
@@ -208,30 +214,41 @@ def recommend_schedule(inp: dict) -> dict[str, Any]:
     prov["oc"] = "measured" if inp.get("organic_carbon") is not None else "unavailable"
     prov["location"] = "user_entered" if (canon_state or canon_district) else "unavailable"
 
-    # Soil-test adjustment with documented SHC policy
-    mult_table = adj_policy.get("multipliers", {"low": 1.25, "medium": 1.0, "high": 0.75})
+    # Separate Baseline RDF from Soil-Test Adjustments (do NOT silently apply universal +/-25% as ICAR rule)
+    apply_adv_band = bool(inp.get("apply_advisory_shc_band", False))
+    custom_target = inp.get("custom_target_npk_ha")
+    mult_table = adj_policy.get("provisional_advisory_band_multipliers", {"low": 1.25, "medium": 1.0, "high": 0.75})
     assumptions = [
-        f"Baseline RDF: N={base_n}, P2O5={base_p}, K2O={base_k} kg/ha from {prof['source_organization']} — {prof['document_title']} ({prof['publication_year']}).",
+        f"Baseline RDF: N={base_n}, P2O5={base_p}, K2O={base_k} kg/ha ({prof['source_organization']} — {prof['document_title']}, {prof['publication_year']}; status: {prof.get('verification_status', 'Source-linked')}).",
         f"Geographical resolution: {rdf_lookup['geographical_level']}.",
         f"Area conversion: {area} {area_unit}(s) = {round(area_acres, 3)} acres = {round(area_ha, 3)} hectares (1 ha = 2.47105 acres).",
-        "Nutrient form distinction: SHC soil tests measure elemental available P & K (kg/ha), whereas RDF & fertilizer bags express phosphate as P2O5 (P × 2.291) and potash as K2O (K × 1.205).",
+        "Nutrient form distinction: SHC soil tests typically report elemental available P & K (kg/ha), whereas RDF & fertilizer bags express phosphate as P2O5 (P × 2.291) and potash as K2O (K × 1.205).",
     ]
 
-    def _adjust(base_val: float, lvl: str | None, label: str, p_tag: str) -> tuple[float, str, float]:
+    def _adjust(base_val: float, lvl: str | None, label: str, p_tag: str, nut_key: str) -> tuple[float, str, float]:
+        if custom_target and custom_target.get(nut_key) is not None:
+            ct = round(float(custom_target[nut_key]), 1)
+            assumptions.append(f"{label}: using user/STCR-specified target {ct} kg/ha (baseline RDF was {base_val} kg/ha).")
+            return ct, (str(lvl).strip().lower() if lvl else "custom_stcr"), round(ct / base_val, 3) if base_val else 1.0
         if not lvl:
             assumptions.append(f"{label} status unavailable ({p_tag}): retained 100% baseline RDF ({base_val} kg/ha) without guessing.")
             return base_val, "unmeasured (baseline RDF)", 1.0
         l_norm = str(lvl).strip().lower()
+        if not apply_adv_band:
+            assumptions.append(
+                f"{label} rated '{l_norm}' ({p_tag}): retained baseline RDF ({base_val} kg/ha) because no crop/region-specific STCR equation is loaded (universal ±25% rule is not applied silently)."
+            )
+            return base_val, l_norm, 1.0
         m = float(mult_table.get(l_norm, 1.0))
         adj = round(base_val * m, 1)
         assumptions.append(
-            f"{label} rated '{l_norm}' ({p_tag}): applied {m}x factor per {adj_policy.get('source', 'SHC fallback guideline')} → {adj} kg/ha."
+            f"{label} rated '{l_norm}' ({p_tag}): opt-in Provisional SHC advisory band ({m}x) applied → {adj} kg/ha (not an official universal ICAR/STCR rule)."
         )
         return adj, l_norm, m
 
-    adj_n_ha, n_status, n_mult = _adjust(base_n, n_level, "Nitrogen (N)", prov["N"])
-    adj_p_ha, p_status, p_mult = _adjust(base_p, p_level, "Phosphorus (P2O5)", prov["P"])
-    adj_k_ha, k_status, k_mult = _adjust(base_k, k_level, "Potassium (K2O)", prov["K"])
+    adj_n_ha, n_status, n_mult = _adjust(base_n, n_level, "Nitrogen (N)", prov["N"], "N")
+    adj_p_ha, p_status, p_mult = _adjust(base_p, p_level, "Phosphorus (P2O5)", prov["P"], "P2O5")
+    adj_k_ha, k_status, k_mult = _adjust(base_k, k_level, "Potassium (K2O)", prov["K"], "K2O")
 
     # Integrated Nutrient Management (organic nutrient credit deduction without double counting)
     chem_only_ha = {"N": adj_n_ha, "P2O5": adj_p_ha, "K2O": adj_k_ha}
@@ -243,8 +260,14 @@ def recommend_schedule(inp: dict) -> dict[str, Any]:
             f"INM organic 1st-season credits applied: -{cr['N']} N, -{cr['P2O5']} P2O5, -{cr['K2O']} K2O kg/ha (preventing double-counting)."
         )
 
-    # Soil & interaction intelligence
-    soil_intel = soil_intelligence.interpret_soil_and_interactions(inp=inp, kb_rule=kb_rule, regime=regime)
+    # Soil & interaction intelligence (conditional on crop & cultivation method)
+    soil_intel = soil_intelligence.interpret_soil_and_interactions(
+        inp=inp,
+        kb_rule=kb_rule,
+        regime=regime,
+        crop_key=kb_key,
+        cultivation_method=cultivation_method or prof.get("cultivation_method"),
+    )
     soil_s_low = any(
         c["nutrient"] == "S" and c["status"] == "Deficient"
         for c in soil_intel.get("secondary_and_micronutrient_checks", [])
@@ -258,6 +281,7 @@ def recommend_schedule(inp: dict) -> dict[str, Any]:
         crop_category=kb_rule.get("category"),
         soil_sulphur_low=soil_s_low,
         fertilizer_prices=inp.get("fertilizer_prices"),
+        bag_sizes_kg=inp.get("bag_sizes_kg"),
     )
     primary_plan = match_res["primary_plan"]
     use_ssp = primary_plan["plan_id"] == "ssp_urea_mop"
@@ -287,6 +311,7 @@ def recommend_schedule(inp: dict) -> dict[str, Any]:
         growth_stage=inp.get("growth_stage"),
         completed_stages=inp.get("completed_stages"),
         base_date_str=base_date,
+        as_of_date_str=inp.get("as_of_date"),
     )
 
     # Weather-aware timing advisory
@@ -299,7 +324,7 @@ def recommend_schedule(inp: dict) -> dict[str, Any]:
         irrigation=regime,
     )
 
-    # Evidence classification (Verified | Partially verified | Provisional | Insufficient evidence)
+    # 5-tier Evidence classification (Fully verified | Partially verified | Source-linked | Provisional | Insufficient evidence)
     missing_info: list[str] = []
     if not canon_state:
         missing_info.append("State/District (using national fallback)")
@@ -308,15 +333,27 @@ def recommend_schedule(inp: dict) -> dict[str, Any]:
     if inp.get("ph") is None:
         missing_info.append("Soil pH")
 
-    if prof.get("verification_status") == "Provisional" or rdf_lookup["is_provisional_fallback"]:
+    prof_status = prof.get("verification_status", "Provisional")
+    primary_inspected = bool(prof.get("primary_table_inspected", False))
+    if prof_status == "Provisional" or rdf_lookup["is_provisional_fallback"] or apply_adv_band:
         evidence_cls = "Provisional"
+    elif not primary_inspected:
+        evidence_cls = "Source-linked" if not missing_info else "Partially verified"
     elif missing_info:
         evidence_cls = "Partially verified"
     else:
-        evidence_cls = "Verified"
+        evidence_cls = "Fully verified"
 
     # Build warnings without fabricating data
     warnings = list(wx_adv.get("warnings") or [])
+    if p_unit_ambiguous or k_unit_ambiguous:
+        warnings.append(
+            "P/K unit & form not explicitly specified: confirm whether your soil report expresses available P & K as elemental (P/K) or oxide (P₂O₅/K₂O) to prevent conversion errors."
+        )
+    if apply_adv_band:
+        warnings.append(
+            "Provisional ±25% SHC advisory band is active: this is NOT an official universal ICAR/STCR rule; confirm crop-specific STCR adjustment with your local KVK."
+        )
     for ix in soil_intel.get("soil_fertilizer_interactions", []):
         warnings.append(f"{ix['topic']}: {ix['action']}")
     if sched_res.get("prior_stage_warning"):
@@ -325,6 +362,20 @@ def recommend_schedule(inp: dict) -> dict[str, Any]:
         warnings.append("No Soil Health Card measurements or ratings supplied: schedule uses baseline RDF. Obtain a free SHC test from your KVK.")
     if kb_rule.get("is_legume"):
         warnings.append(f"{kb_rule['display_name']} is a nitrogen-fixing legume: use Rhizobium seed inoculation and avoid top-dressing extra Urea.")
+
+    # Structured Data Provenance for every key input & output
+    test_date = inp.get("soil_test_date")
+    test_lab = inp.get("soil_test_lab") or inp.get("soil_report_source") or "User-entered"
+    test_method = inp.get("soil_test_method") or "Unspecified"
+    data_provenance = {
+        "N": {"value": n_in if n_in is not None else n_status, "unit": n_unit if n_in is not None else "rating", "source": test_lab if n_in is not None else "Unavailable", "date": test_date, "method": test_method, "evidence_status": evidence_cls, "entry_mode": prov["N"]},
+        "P": {"value": p_in if p_in is not None else p_status, "unit": p_unit if p_in is not None else "rating", "source": test_lab if p_in is not None else "Unavailable", "date": test_date, "method": test_method, "evidence_status": evidence_cls, "entry_mode": prov["P"]},
+        "K": {"value": k_in if k_in is not None else k_status, "unit": k_unit if k_in is not None else "rating", "source": test_lab if k_in is not None else "Unavailable", "date": test_date, "method": test_method, "evidence_status": evidence_cls, "entry_mode": prov["K"]},
+        "ph": {"value": inp.get("ph"), "unit": "pH scale", "source": test_lab if inp.get("ph") is not None else "Unavailable", "date": test_date, "method": "1:2.5 soil-water", "evidence_status": evidence_cls, "entry_mode": prov["ph"]},
+        "baseline_rdf": {"value": {"N": base_n, "P2O5": base_p, "K2O": base_k}, "unit": "kg/ha", "source": f"{prof['source_organization']} — {prof['document_title']} ({prof['publication_year']})", "date": prof.get("last_reviewed"), "method": prof.get("page_table_ref"), "evidence_status": prof_status, "entry_mode": "derived"},
+        "soil_test_adjustment": {"value": {"N_mult": n_mult, "P_mult": p_mult, "K_mult": k_mult}, "unit": "multiplier", "source": "Custom STCR" if custom_target else ("Provisional ±25% band (opt-in)" if apply_adv_band else "None (baseline RDF retained)"), "date": test_date, "method": "STCR/SHC", "evidence_status": "Provisional" if apply_adv_band else evidence_cls, "entry_mode": "derived"},
+        "weather_forecast": {"value": wx_adv.get("forecast_16d_rain_mm"), "unit": "mm (16-day)", "source": wx_adv.get("source") or "Unavailable", "date": wx_adv.get("retrieved_at"), "method": "Open-Meteo 16-day", "evidence_status": "Live forecast" if wx_adv.get("status") == "available" else "Unavailable", "entry_mode": "measured" if wx_adv.get("status") == "available" else "unavailable"},
+    }
 
     # Nutrient requirement breakdown table (Baseline -> Soil Status -> Adj -> INM -> Final -> Supplied -> Remaining)
     nutrient_breakdown = [
@@ -396,6 +447,7 @@ def recommend_schedule(inp: dict) -> dict[str, Any]:
         "evidence_classification": evidence_cls,
         "missing_information": missing_info,
         "input_provenance": prov,
+        "data_provenance": data_provenance,
         "soil_status": {"N": n_status, "P": p_status, "K": k_status},
         "baseline_rdf_kg_ha": {"N": base_n, "P2O5": base_p, "K2O": base_k},
         "adjusted_nutrient_kg_ha": dict(final_target_ha),

@@ -35,6 +35,7 @@ def build_split_schedule(
     growth_stage: str | None = None,
     completed_stages: list[str] | None = None,
     base_date_str: str | None = None,
+    as_of_date_str: str | None = None,
 ) -> dict[str, Any]:
     """Generate stage-by-stage schedule and compute applied vs remaining doses."""
     if not raw_splits:
@@ -43,6 +44,8 @@ def build_split_schedule(
         ]
 
     base_dt = _parse_date(base_date_str)
+    as_of_dt = _parse_date(as_of_date_str) or (datetime.now() if base_dt is not None else None)
+    days_since_planting = (as_of_dt.date() - base_dt.date()).days if (base_dt and as_of_dt) else None
     comp_set = {s.strip().lower() for s in (completed_stages or []) if s and s.strip()}
     stage_q = (growth_stage or "").strip().lower()
 
@@ -114,8 +117,23 @@ def build_split_schedule(
             remaining_carriers_ha["mop"] += sp_mop
 
         cal_date = None
-        if base_dt is not None and sp.get("day_offset") is not None:
-            cal_date = (base_dt + timedelta(days=int(sp["day_offset"]))).strftime("%Y-%m-%d")
+        day_off = sp.get("day_offset")
+        if base_dt is not None and day_off is not None:
+            cal_date = (base_dt + timedelta(days=int(day_off))).strftime("%Y-%m-%d")
+
+        if is_completed:
+            st_label = "Completed"
+        elif days_since_planting is not None and day_off is not None:
+            if days_since_planting > int(day_off) + 5:
+                st_label = "Overdue (confirm if already applied)"
+            elif days_since_planting >= int(day_off) - 3:
+                st_label = "Due Now"
+            else:
+                st_label = "Upcoming"
+        elif is_current:
+            st_label = "Current / Next Due"
+        else:
+            st_label = "Planned (date unknown)"
 
         stages_out.append({
             "stage": sp["stage"],
@@ -123,7 +141,7 @@ def build_split_schedule(
             "calendar_date": cal_date,
             "completed": is_completed,
             "is_requested_stage": is_current,
-            "status_label": "Completed" if is_completed else ("Current / Next Due" if is_current else "Pending"),
+            "status_label": st_label,
             "nutrient_share_pct": {"N": sp.get("N_pct", 0), "P": sp.get("P_pct", 0), "K": sp.get("K_pct", 0)},
             "kg_per_hectare": {
                 "N": sp_n, "P2O5": sp_p, "K2O": sp_k,
@@ -157,8 +175,17 @@ def build_split_schedule(
         "mop_bags_50kg": math.ceil(rem_farm_kg["mop"] / 50.0) if rem_farm_kg["mop"] > 0 else 0,
     }
 
+    unknown_tracking: list[str] = []
+    if base_dt is None:
+        unknown_tracking.append("Sowing/transplanting date not provided: exact calendar dates and DAS/DAT overdue status cannot be computed.")
+    if not comp_set:
+        unknown_tracking.append("No completed application history recorded: remaining dose equals full seasonal plan until applied stages are checked off.")
+
     return {
         "stages": stages_out,
+        "days_since_planting": days_since_planting,
+        "as_of_date": as_of_dt.strftime("%Y-%m-%d") if as_of_dt else None,
+        "unknown_tracking_notes": unknown_tracking,
         "total_seasonal_kg_ha": {k: round(v, 1) for k, v in target_npk_ha.items()},
         "already_applied_kg_ha": {k: round(v, 1) for k, v in applied_ha.items()},
         "remaining_nutrients_kg_ha": {k: round(v, 1) for k, v in remaining_ha.items()},
@@ -170,6 +197,7 @@ def build_split_schedule(
             "stage": next_stage["stage"],
             "timing": next_stage["das_or_dat"],
             "calendar_date": next_stage["calendar_date"],
+            "status_label": next_stage["status_label"],
             "method": next_stage["method"],
             "kg_per_acre": next_stage["kg_per_acre"],
         } if next_stage else None,

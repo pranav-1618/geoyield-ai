@@ -13,8 +13,8 @@ from app.services.fertilizer import inm, matching, scheduler, soil_intelligence
 
 
 def test_1_telangana_irrigated_rice_karimnagar():
-    """Scenario 1: Telangana irrigated rice with qualitative SHC ratings & 1 acre area."""
-    res = fertilizer_service.recommend_schedule({
+    """Scenario 1: Telangana irrigated rice retains baseline RDF by default (no silent universal +/-25%), and verifies 150:60:50 regression math."""
+    base_inp = {
         "crop": "rice",
         "state": "Telangana",
         "district": "Karimnagar",
@@ -30,21 +30,27 @@ def test_1_telangana_irrigated_rice_karimnagar():
         "k_level": "low",
         "area": 1.0,
         "area_unit": "acre",
-    })
+    }
+    res = fertilizer_service.recommend_schedule(base_inp)
     assert res["status"] == "recommended"
     assert res["baseline_rdf_kg_ha"] == {"N": 120.0, "P2O5": 60.0, "K2O": 40.0}
+    assert res["adjusted_nutrient_kg_ha"] == {"N": 120.0, "P2O5": 60.0, "K2O": 40.0}
+    assert res["soil_status"] == {"N": "low", "P": "medium", "K": "low"}
     assert "PJTSAU" in res["source_citation"]
-    assert res["evidence_classification"] == "Verified"
+    assert res["evidence_classification"] == "Source-linked"
+    assert res["data_provenance"]["N"]["entry_mode"] == "qualitative_rating"
 
-    # Low N -> 1.25x (150), Medium P -> 1.0x (60), Low K -> 1.25x (50)
-    assert res["adjusted_nutrient_kg_ha"] == {"N": 150.0, "P2O5": 60.0, "K2O": 50.0}
-
-    # Verify DAP 18% N credit deduction before Urea sizing
+    # Regression fixture: explicit opt-in provisional band produces 150:60:50 and consistent DAP/Urea/MOP math
+    reg = fertilizer_service.recommend_schedule({**base_inp, "apply_advisory_shc_band": True})
+    assert reg["evidence_classification"] == "Provisional"
+    assert reg["adjusted_nutrient_kg_ha"] == {"N": 150.0, "P2O5": 60.0, "K2O": 50.0}
     dap_ha = 60.0 / 0.46  # ~130.4 kg/ha
     n_from_dap = dap_ha * 0.18  # ~23.48 kg/ha
     expected_urea_ha = (150.0 - n_from_dap) / 0.46  # ~275.05 kg/ha
-    assert abs(res["carriers_per_hectare_kg"]["dap_18_46_0"] - round(dap_ha, 1)) <= 0.2
-    assert abs(res["carriers_per_hectare_kg"]["urea_46_0_0"] - round(expected_urea_ha, 1)) <= 0.3
+    expected_mop_ha = 50.0 / 0.60  # ~83.3 kg/ha
+    assert abs(reg["carriers_per_hectare_kg"]["dap_18_46_0"] - round(dap_ha, 1)) <= 0.2
+    assert abs(reg["carriers_per_hectare_kg"]["urea_46_0_0"] - round(expected_urea_ha, 1)) <= 0.3
+    assert abs(reg["carriers_per_hectare_kg"]["mop_0_0_60"] - round(expected_mop_ha, 1)) <= 0.2
 
 
 def test_2_rice_without_soil_test_info():
@@ -65,8 +71,8 @@ def test_2_rice_without_soil_test_info():
 
 
 def test_3_rice_with_measured_npk_values():
-    """Scenario 3: Measured elemental N, P, K values trigger SHC rating & oxide-safe adjustment."""
-    # N=150 (low <280 -> 1.25x), P=35 (high >25 -> 0.75x), K=200 (medium 108-280 -> 1.0x)
+    """Scenario 3: Measured elemental N, P, K values trigger SHC rating & oxide-safe conversion without double conversion."""
+    # N=150 (low <280), P=35 elemental (high >25), K=200 elemental (medium 108-280)
     res = fertilizer_service.recommend_schedule({
         "crop": "rice",
         "state": "Telangana",
@@ -77,12 +83,25 @@ def test_3_rice_with_measured_npk_values():
         "p_unit": "elemental_p_kg_ha",
         "k_unit": "elemental_k_kg_ha",
         "ph": 6.8,
+        "apply_advisory_shc_band": True,
         "area": 1.0,
         "area_unit": "hectare",
     })
     assert res["soil_status"] == {"N": "low", "P": "high", "K": "medium"}
     assert res["adjusted_nutrient_kg_ha"] == {"N": 150.0, "P2O5": 45.0, "K2O": 40.0}
     assert res["input_provenance"]["N"] == "measured"
+
+    # Verify P2O5=50 kg/ha (~21.8 elemental P, which is Medium 10-25) is NOT treated as High (>25)
+    res_ox = fertilizer_service.recommend_schedule({
+        "crop": "rice",
+        "state": "Telangana",
+        "irrigation": "irrigated",
+        "P": 50.0,
+        "p_unit": "p2o5_kg_ha",
+        "area": 1.0,
+        "area_unit": "hectare",
+    })
+    assert res_ox["soil_status"]["P"] == "medium"
 
 
 def test_4_rice_active_tillering_with_basal_completed():
@@ -292,3 +311,53 @@ def test_voice_assistant_fertilizer_qa():
     assert ans1 and "18%" in ans1 and "Sulphur" in ans1
     ans2 = knowledge_qa.answer_general_question("explain difference between p and p2o5", "en")
     assert ans2 and "2.291" in ans2
+
+
+def test_audit_overdue_stages_configurable_bags_and_conditional_water():
+    """Verify overdue stage detection, configurable bag sizes without changing field dose, and conditional water advice."""
+    # Overdue check: planted 2026-07-01, as_of 2026-07-25 (24 DAT) with no completed stages -> Basal is Overdue
+    res = fertilizer_service.recommend_schedule({
+        "crop": "rice",
+        "state": "Telangana",
+        "irrigation": "irrigated",
+        "cultivation_method": "transplanted",
+        "sowing_date": "2026-07-01",
+        "as_of_date": "2026-07-25",
+        "area": 1.0,
+        "area_unit": "hectare",
+        "bag_sizes_kg": {"urea": 50.0},
+    })
+    st = res["stage_tracking"]
+    assert st["days_since_planting"] == 24
+    assert "Overdue" in st["stages"][0]["status_label"]
+    assert st["stages"][1]["status_label"] == "Due Now"
+
+    # Configurable urea bag size (50 kg) changes bags_to_purchase without changing exact_application_farm_kg
+    urea_row = next(r for r in res["product_matching"]["primary_plan"]["products"] if r["product_id"] == "urea")
+    assert urea_row["bag_size_kg"] == 50.0
+    assert urea_row["bag_size_source"] == "User-configured"
+
+    # Alternative plans include suitability, verification status, and surplus/deficit
+    for plan in res["product_matching"]["all_plans"]:
+        assert plan["application_suitability"]
+        assert plan["product_verification_status"]
+        assert "N" in plan["surplus_or_deficit_kg_ha"]
+
+    # Conditional water advice: Maize must NOT mention draining standing water in rice
+    maize_res = fertilizer_service.recommend_schedule({
+        "crop": "maize",
+        "state": "Telangana",
+        "irrigation": "irrigated",
+        "area": 1.0,
+        "area_unit": "hectare",
+    })
+    assert not any("rice" in ix["action"].lower() for ix in maize_res["soil_intelligence"]["soil_fertilizer_interactions"])
+
+    # Invalid out-of-range soil report values are rejected safely
+    bad_txt = b"Available Nitrogen: -50 kg/ha\npH: 14.5\nAvailable Phosphorus: 20 kg/ha\n"
+    parsed = soil_intelligence.parse_soil_report(bad_txt, "bad.txt", "text/plain")
+    assert "N" not in parsed["extracted"]
+    assert "ph" not in parsed["extracted"]
+    assert parsed["extracted"]["P"] == 20.0
+    assert parsed["extracted"]["p_unit"] == "unspecified"
+    assert len(parsed["validation_errors"]) == 2

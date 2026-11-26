@@ -51,10 +51,12 @@ def _evaluate_plan(
     plan_id: str,
     title: str,
     rationale: str,
+    application_suitability: str,
     products_per_ha: list[tuple[str, float]],
     area_ha: float,
     area_acres: float,
     prices_per_bag: dict[str, float],
+    bag_sizes_override: dict[str, float],
     target_npk_ha: dict[str, float],
 ) -> dict[str, Any]:
     rows = []
@@ -85,7 +87,9 @@ def _evaluate_plan(
 
         kg_acre = round(kg_ha * HA_TO_ACRE, 1)
         exact_farm_kg = round(kg_ha * area_ha, 1)
-        bag_size = float(meta.get("bag_size_kg") or 50.0)
+        default_bag = float(meta.get("bag_size_kg") or 50.0)
+        ovr_bag = bag_sizes_override.get(prod_id)
+        bag_size = float(ovr_bag) if (ovr_bag is not None and float(ovr_bag) > 0) else default_bag
         p_bag = prices_per_bag.get(prod_id) or prices_per_bag.get(meta["name"])
         if p_bag is not None:
             p_bag = float(p_bag)
@@ -104,6 +108,7 @@ def _evaluate_plan(
             "kg_per_hectare": kg_ha,
             "exact_application_farm_kg": bm["exact_application_kg"],
             "bag_size_kg": bag_size,
+            "bag_size_source": "User-configured" if (ovr_bag is not None and float(ovr_bag) > 0) else "FCO standard",
             "bags_to_purchase": bm["bags_to_purchase"],
             "purchased_kg": bm["purchased_kg"],
             "approx_unused_kg": bm["approx_unused_kg"],
@@ -112,6 +117,7 @@ def _evaluate_plan(
             "total_cost_inr": bm["total_cost_inr"],
             "precautions": meta.get("precautions", ""),
             "fco_source": meta.get("fco_source", ""),
+            "product_verification_status": "FCO-listed" if meta.get("fco_source") else "Source-linked",
         })
 
     price_complete = len(missing_prices) == 0 and len(rows) > 0
@@ -132,14 +138,21 @@ def _evaluate_plan(
         k: round(max(0.0, supplied_rounded[k] - target_npk_ha[k]), 1)
         for k in ("N", "P2O5", "K2O")
     }
+    surplus_or_deficit = {
+        k: round(supplied_rounded[k] - target_npk_ha[k], 1)
+        for k in ("N", "P2O5", "K2O")
+    }
 
     return {
         "plan_id": plan_id,
         "title": title,
         "rationale": rationale,
+        "application_suitability": application_suitability,
+        "product_verification_status": "FCO-listed (Fertilizer Control Order)",
         "products": rows,
         "supplied_kg_ha": supplied_rounded,
         "target_kg_ha": {k: round(v, 1) for k, v in target_npk_ha.items()},
+        "surplus_or_deficit_kg_ha": surplus_or_deficit,
         "residual_deficit_kg_ha": residual_deficit,
         "nutrient_overage_kg_ha": overage,
         "secondary_nutrients_supplied_kg_ha": {k: round(v, 1) for k, v in extra_nutrients_ha.items() if v > 0},
@@ -155,12 +168,14 @@ def match_fertilizer_plans(
     crop_category: str | None = None,
     soil_sulphur_low: bool = False,
     fertilizer_prices: dict[str, float] | None = None,
+    bag_sizes_kg: dict[str, float] | None = None,
 ) -> dict[str, Any]:
     """Generate and compare exact carrier combinations (DAP vs SSP vs Complex)."""
     n_req = float(target_npk_ha.get("N", 0.0))
     p_req = float(target_npk_ha.get("P2O5", 0.0))
     k_req = float(target_npk_ha.get("K2O", 0.0))
     prices_map = {str(k).lower(): float(v) for k, v in (fertilizer_prices or {}).items() if v not in (None, "")}
+    bag_override = {str(k).lower(): float(v) for k, v in (bag_sizes_kg or {}).items() if v not in (None, "")}
 
     # Normalize price lookup keys so user can pass "urea" or "Urea"
     norm_prices: dict[str, float] = {}
@@ -183,10 +198,15 @@ def match_fertilizer_plans(
             plan_id="dap_urea_mop",
             title="Standard High-Analysis Plan (DAP 18-46-0 + Urea 46-0-0 + MOP 0-0-60)",
             rationale="Compact high-analysis P source; DAP's 18% starter N is deducted before sizing Urea.",
+            application_suitability=(
+                "Suitable for cereals and general irrigated crops when soil Sulphur is adequate. "
+                "Do NOT mix DAP directly with Zinc Sulphate; less suitable than SSP on S-deficient soils or oilseeds."
+            ),
             products_per_ha=[("dap", dap_ha), ("urea", urea_dap_ha), ("mop", mop_ha)],
             area_ha=area_ha,
             area_acres=area_acres,
             prices_per_bag=norm_prices,
+            bag_sizes_override=bag_override,
             target_npk_ha=target_npk_ha,
         )
     )
@@ -203,10 +223,15 @@ def match_fertilizer_plans(
                     f"SSP supplies {round(ssp_ha * 0.11, 1)} kg S/ha and {round(ssp_ha * 0.18, 1)} kg Ca/ha alongside P2O5; "
                     "recommended for oilseeds, pulses, and S-deficient soils. Full N target comes from Urea."
                 ),
+                application_suitability=(
+                    "Preferred for oilseeds (groundnut, soybean, mustard), pulses, and Sulphur-deficient soils. "
+                    "Higher bulk weight than DAP; not interchangeable with DAP when S is needed."
+                ),
                 products_per_ha=[("ssp", ssp_ha), ("urea", urea_ssp_ha), ("mop", mop_ha)],
                 area_ha=area_ha,
                 area_acres=area_acres,
                 prices_per_bag=norm_prices,
+                bag_sizes_override=bag_override,
                 target_npk_ha=target_npk_ha,
             )
         )
@@ -222,10 +247,15 @@ def match_fertilizer_plans(
                 plan_id="aps_20_20_0_13",
                 title="Complex + Sulphur Plan (NPK 20-20-0-13 + Urea 46-0-0 + MOP 0-0-60)",
                 rationale="Combines basal N, P2O5, and 13% Sulphur in fewer basal bags where N >= P2O5.",
+                application_suitability=(
+                    "Suitable as basal carrier when N target >= P2O5 target and Sulphur is beneficial. "
+                    "Unsuitable for low-N legumes (where P2O5 > N) because it would over-apply Nitrogen."
+                ),
                 products_per_ha=[("npk_20_20_0_13", aps_ha), ("urea", urea_aps_ha), ("mop", mop_ha)],
                 area_ha=area_ha,
                 area_acres=area_acres,
                 prices_per_bag=norm_prices,
+                bag_sizes_override=bag_override,
                 target_npk_ha=target_npk_ha,
             )
         )

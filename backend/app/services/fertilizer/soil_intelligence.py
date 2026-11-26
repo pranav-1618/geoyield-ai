@@ -26,6 +26,8 @@ def interpret_soil_and_interactions(
     inp: dict[str, Any],
     kb_rule: dict[str, Any],
     regime: str,
+    crop_key: str | None = None,
+    cultivation_method: str | None = None,
 ) -> dict[str, Any]:
     """Build detailed SHC nutrient interpretation & crop-aware soil-fertilizer interactions."""
     base_analysis = soil_service.analyze_soil_health(inp)
@@ -92,13 +94,21 @@ def interpret_soil_and_interactions(
         interactions.append({"topic": "Organic Carbon & Soil Fertility", "impact": imp, "action": act, "affects_calculated_dose": "Advisory (numeric reduction applies only when explicit INM manure quantities are entered)"})
         checks.append({"parameter": "Organic Carbon (OC)", "value": f"{oc_v}%", "threshold": "Low <0.50%, High >0.75%", "status": st, "impact": imp, "action": act, "source": "SHC Guidelines (soilhealth.dac.gov.in)"})
 
-    # 4. Crop-context Nitrogen splitting & irrigation leaching interaction
+    # 4. Crop-context Nitrogen splitting & irrigation leaching interaction (strictly conditional on crop & establishment!)
     if float(kb_rule.get("npk_rdf_kg_ha", {}).get(regime, [0])[0]) >= 80:
-        if "sandy" in soil_type.lower() or regime == "irrigated":
+        is_transplanted_rice = (crop_key == "rice") and (str(cultivation_method or "transplanted").lower() == "transplanted") and (regime == "irrigated")
+        if is_transplanted_rice:
+            interactions.append({
+                "topic": "Transplanted Paddy Water & Split Nitrogen Management",
+                "impact": "Standing water during top-dressing increases surface runoff and denitrification losses of Urea-N.",
+                "action": "Follow the 3-stage split schedule; drain excess standing water to a saturated film before Urea top-dressing in transplanted paddy, and re-irrigate after 24–36 hours (ICAR-IIRR / SAU PoP).",
+                "affects_calculated_dose": "Governs split timing & water management",
+            })
+        elif "sandy" in soil_type.lower() or regime == "irrigated":
             interactions.append({
                 "topic": "Leaching & Split Nitrogen Efficiency",
-                "impact": f"{'Sandy/light-textured soil and irrigation' if 'sandy' in soil_type.lower() else 'Irrigated fields'} lose mobile nitrate-N rapidly if Urea is applied all at once; waterlogging also causes denitrification.",
-                "action": "Follow the 3–4 stage split schedule strictly; drain standing water before Urea top-dressing in rice and re-irrigate after 24–36 hours.",
+                "impact": f"{'Sandy/light-textured soil' if 'sandy' in soil_type.lower() else 'Irrigated root zones'} can lose mobile nitrate-N if Urea is applied in a single heavy dose.",
+                "action": "Apply Nitrogen in split doses into moist soil and avoid heavy irrigation immediately after Urea application.",
                 "affects_calculated_dose": "Governs split timing & placement",
             })
 
@@ -155,21 +165,52 @@ def parse_soil_report(content_bytes: bytes, filename: str, content_type: str | N
         text = content_bytes.decode("utf-8", errors="ignore")
 
     extracted: dict[str, Any] = {}
+    validation_errors: list[str] = []
+    bounds = {
+        "N": (0.0, 1000.0),
+        "P": (0.0, 500.0),
+        "K": (0.0, 1200.0),
+        "ph": (3.0, 10.5),
+        "ec": (0.0, 20.0),
+        "organic_carbon": (0.0, 5.0),
+        "S": (0.0, 500.0),
+        "Zn": (0.0, 100.0),
+        "B": (0.0, 50.0),
+    }
     patterns = {
-        "N": r"(?:available\s*nitrogen|nitrogen|\bN\b)\s*[:=\-]?\s*(\d{1,4}(?:\.\d+)?)\s*(kg/ha)?",
-        "P": r"(?:available\s*phosphorus|phosphorus|\bP\b)\s*[:=\-]?\s*(\d{1,3}(?:\.\d+)?)\s*(kg/ha)?",
-        "K": r"(?:available\s*potassium|potassium|\bK\b)\s*[:=\-]?\s*(\d{1,4}(?:\.\d+)?)\s*(kg/ha)?",
-        "ph": r"(?:soil\s*pH|\bpH\b)\s*[:=\-]?\s*(\d{1,2}(?:\.\d+)?)",
-        "ec": r"(?:\bEC\b|electrical\s*conductivity)\s*[:=\-]?\s*(\d{1,2}(?:\.\d+)?)",
-        "organic_carbon": r"(?:organic\s*carbon|\bOC\b)\s*[:=\-]?\s*(\d(?:\.\d+)?)",
-        "S": r"(?:sulphur|sulfur|\bS\b)\s*[:=\-]?\s*(\d{1,3}(?:\.\d+)?)",
-        "Zn": r"(?:zinc|\bZn\b)\s*[:=\-]?\s*(\d{1,2}(?:\.\d+)?)",
-        "B": r"(?:boron|\bB\b)\s*[:=\-]?\s*(\d{1,2}(?:\.\d+)?)",
+        "N": r"(?:available\s*nitrogen|nitrogen|\bN\b)\s*[:=\-]?\s*(-?\d{1,4}(?:\.\d+)?)\s*(kg/ha)?",
+        "P": r"(?:available\s*phosphorus|phosphorus|P2O5|\bP\b)\s*[:=\-]?\s*(-?\d{1,3}(?:\.\d+)?)\s*(kg/ha)?",
+        "K": r"(?:available\s*potassium|potassium|K2O|\bK\b)\s*[:=\-]?\s*(-?\d{1,4}(?:\.\d+)?)\s*(kg/ha)?",
+        "ph": r"(?:soil\s*pH|\bpH\b)\s*[:=\-]?\s*(-?\d{1,2}(?:\.\d+)?)",
+        "ec": r"(?:\bEC\b|electrical\s*conductivity)\s*[:=\-]?\s*(-?\d{1,2}(?:\.\d+)?)",
+        "organic_carbon": r"(?:organic\s*carbon|\bOC\b)\s*[:=\-]?\s*(-?\d(?:\.\d+)?)",
+        "S": r"(?:sulphur|sulfur|\bS\b)\s*[:=\-]?\s*(-?\d{1,3}(?:\.\d+)?)",
+        "Zn": r"(?:zinc|\bZn\b)\s*[:=\-]?\s*(-?\d{1,2}(?:\.\d+)?)",
+        "B": r"(?:boron|\bB\b)\s*[:=\-]?\s*(-?\d{1,2}(?:\.\d+)?)",
     }
     for k, pat in patterns.items():
         m = re.search(pat, text, flags=re.IGNORECASE)
         if m:
-            extracted[k] = float(m.group(1))
+            val = float(m.group(1))
+            lo, hi = bounds[k]
+            if lo <= val <= hi:
+                extracted[k] = val
+            else:
+                validation_errors.append(f"Ignored out-of-range {k}={val} (valid {lo}–{hi}).")
+
+    # Detect whether report explicitly specifies P2O5 / K2O vs elemental P / K
+    if re.search(r"P2O5|P₂O₅", text, flags=re.IGNORECASE):
+        extracted["p_unit"] = "p2o5_kg_ha"
+    elif "P" in extracted:
+        extracted["p_unit"] = "unspecified"
+    if re.search(r"K2O|K₂O", text, flags=re.IGNORECASE):
+        extracted["k_unit"] = "k2o_kg_ha"
+    elif "K" in extracted:
+        extracted["k_unit"] = "unspecified"
+
+    m_method = re.search(r"(Olsen|Bray[- ]?1|Alkaline\s*KMnO4|Ammonium\s*Acetate|DTPA)", text, flags=re.IGNORECASE)
+    if m_method:
+        extracted["soil_test_method"] = m_method.group(1)
 
     m_date = re.search(r"(?:test\s*date|sample\s*date|date)\s*[:=\-]?\s*(\d{4}-\d{2}-\d{2}|\d{2}[/-]\d{2}[/-]\d{4})", text, flags=re.IGNORECASE)
     if m_date:
@@ -180,13 +221,15 @@ def parse_soil_report(content_bytes: bytes, filename: str, content_type: str | N
             "status": "no_values_found",
             "requires_user_confirmation": True,
             "extracted": {},
-            "message": "Could not extract clear Soil Health Card numbers from this file (scanned PDF/image requires OCR). Please enter values manually.",
+            "validation_errors": validation_errors,
+            "message": "Could not extract valid Soil Health Card numbers from this file (scanned PDF/image requires OCR). Please enter values manually.",
         }
 
     return {
         "status": "extracted_pending_confirmation",
         "requires_user_confirmation": True,
         "extracted": extracted,
-        "unit_assumption": "kg/ha for N/P/K, dS/m for EC, % for OC, ppm for S/Zn/B (verify against your lab sheet before applying).",
+        "validation_errors": validation_errors,
+        "unit_assumption": "Confirm whether P & K are elemental (P/K kg/ha) or oxide (P₂O₅/K₂O kg/ha) from your lab sheet before applying.",
         "message": f"Extracted {len(extracted)} field(s) from {filename}. Please review and confirm values & units before applying.",
     }

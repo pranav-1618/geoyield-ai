@@ -69,7 +69,8 @@ const VERDICT = {
   cannot_evaluate: ["gray", "fert.cannot"],
 };
 const EVIDENCE_TONE = {
-  Verified: "green",
+  "Fully verified": "green",
+  "Source-linked": "green",
   "Partially verified": "amber",
   Provisional: "amber",
   "Insufficient evidence": "red",
@@ -875,6 +876,7 @@ export default function FertilizerEvaluation() {
                               <div className="text-[10px] text-muted-foreground">
                                 {sp.das_or_dat}
                                 {sp.calendar_date ? ` · ${sp.calendar_date}` : ""}
+                                {sp.status_label ? ` · ${sp.status_label}` : ""}
                               </div>
                             </td>
                             <td className="py-2 px-2 tabular-nums">
@@ -929,13 +931,24 @@ export default function FertilizerEvaluation() {
                           )}
                         </div>
                         <p className="text-muted-foreground">{plan.rationale}</p>
+                        {plan.application_suitability && (
+                          <p className="text-[11px] text-foreground/85">{plan.application_suitability}</p>
+                        )}
                         <div className="flex flex-wrap gap-2 pt-1">
                           {plan.products.map((r) => (
                             <span key={r.product_id} className="rounded-md bg-secondary px-2 py-0.5 text-[11px]">
-                              {r.fertilizer}: {r.exact_application_farm_kg} kg ({r.bags_to_purchase} bags)
+                              {r.fertilizer} ({r.grade}): {r.exact_application_farm_kg} kg ({r.bags_to_purchase} bags)
                             </span>
                           ))}
                         </div>
+                        {plan.surplus_or_deficit_kg_ha && (
+                          <div className="text-[10px] text-muted-foreground">
+                            Balance vs target (kg/ha): N {plan.surplus_or_deficit_kg_ha.N >= 0 ? "+" : ""}
+                            {plan.surplus_or_deficit_kg_ha.N}, P₂O₅ {plan.surplus_or_deficit_kg_ha.P2O5 >= 0 ? "+" : ""}
+                            {plan.surplus_or_deficit_kg_ha.P2O5}, K₂O {plan.surplus_or_deficit_kg_ha.K2O >= 0 ? "+" : ""}
+                            {plan.surplus_or_deficit_kg_ha.K2O} · {plan.product_verification_status}
+                          </div>
+                        )}
                       </div>
                     ))}
                   </CardContent>
