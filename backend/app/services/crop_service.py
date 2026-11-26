@@ -201,14 +201,16 @@ def _ood_check(bundle: dict, X_row: dict, ranges: dict) -> tuple[bool, list[str]
 
 
 def _compute_data_completeness(orig_inp: dict, soil_details: dict, climate_data: dict | None, seasonal_rain_for_rules: float | None) -> tuple[float, list[str]]:
+    has_numeric_npk = all(orig_inp.get(k) is not None for k in ("N", "P", "K"))
+    has_rain = seasonal_rain_for_rules is not None or orig_inp.get("rainfall") is not None
     checks = [
         ("State & District", bool(orig_inp.get("state") and orig_inp.get("district"))),
         ("Season", bool(orig_inp.get("season"))),
         ("Soil Type", bool(orig_inp.get("soil_type"))),
-        ("Measured Soil N/P/K (SHC Lab)", all(soil_details.get(k, {}).get("is_measured") for k in ("N", "P", "K"))),
+        ("Soil N/P/K (SHC or Lab)", has_numeric_npk),
         ("Soil pH", orig_inp.get("ph") is not None),
         ("Temperature (User or Coordinate API)", orig_inp.get("temperature") is not None or (climate_data or {}).get("status") == "ok"),
-        ("Seasonal Rainfall (NASA POWER or User)", seasonal_rain_for_rules is not None),
+        ("Rainfall / Seasonal Normal", has_rain),
         ("Irrigation / Water Availability", bool(orig_inp.get("irrigation") or orig_inp.get("water"))),
     ]
     present = sum(1 for _, ok in checks if ok)
@@ -490,14 +492,11 @@ def recommend(inp: dict) -> dict:
             if (agro.get("agronomic_suitability_score") or 0) >= 60.0:
                 regional_alternatives.append((crop_code, None, agro))
 
-    # Rank seasonal annual crops separately (never including perennial orchards!)
+    # Rank feasible seasonal annual crops by ML probability (keeping agronomic score & regional evidence strictly separate)
     feasible_annual = [x for x in annual_ml if not x[2].get("exclude_recommended")]
     pool = feasible_annual if feasible_annual else annual_ml
     pool.sort(
-        key=lambda x: (
-            (0.55 * x[1] + 0.45 * ((x[2].get("agronomic_suitability_score") or 35.0) / 100.0))
-            + (0.06 if x[2].get("local_cultivation_evidence", {}).get("recorded") and x[2]["local_cultivation_evidence"].get("in_selected_season", True) else 0.0)
-        ),
+        key=lambda x: (round(x[1], 4), x[2].get("agronomic_suitability_score") or 0.0),
         reverse=True,
     )
 
@@ -515,7 +514,7 @@ def recommend(inp: dict) -> dict:
         or (top_ml_p < 0.35 and norm_entropy > 0.65)
         or (top_agro < 45.0)
         or (len(estimated) >= 4 and top_ml_p < 0.60)
-        or data_completeness_pct < 45.0
+        or (data_completeness_pct < 45.0 and bool(estimated))
     )
     low_confidence = bool(insufficient_evidence or top_ml_p < 0.50 or bool(estimated) or cov_tier == "Insufficient data")
 

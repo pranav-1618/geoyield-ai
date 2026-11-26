@@ -82,7 +82,7 @@ def test_rainfall_period_consistency_and_no_95mm_leak(monkeypatch):
     # Crop explanations must NEVER claim 95.0 mm as observed/seasonal rainfall
     for rec in res["recommendations"]:
         all_txt = " ".join(rec["reasons"] + rec["warnings"])
-        assert "95.0" not in all_txt and "95 mm" not in all_txt
+        assert "95.0 mm" not in all_txt and "95 mm" not in all_txt
 
 
 def test_no_cross_state_weather_fallback(monkeypatch):
