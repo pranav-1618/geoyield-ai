@@ -1,0 +1,15 @@
+{
+  "dataset": "disease",
+  "layout": "pre-split",
+  "backend": "scikit-learn (MLPClassifier)",
+  "n_classes": 28,
+  "max_images_per_class": 400,
+  "train_images": 10546,
+  "val_images": 4487,
+  "test_images": 6995,
+  "val_accuracy": 0.9211,
+  "test_accuracy": 0.9275,
+  "test_macro_f1": 0.9133,
+  "image_size": 128,
+  "note": "Trained on local processed disease dataset using Pillow color/spatial/texture features + scikit-learn."
+}

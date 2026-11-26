@@ -1,0 +1,17 @@
+{
+  "dataset": "india_agriculture_crop_production.csv + crop_production.csv",
+  "rows_in_file": 345260,
+  "train_rows": 305057,
+  "test_rows": 34785,
+  "total_clean_rows": 340161,
+  "n_crops": 122,
+  "split": "time-based: train years < 2018, test years 2018..2019",
+  "MAE": 1.0292,
+  "RMSE": 3.1855,
+  "R2": 0.94,
+  "baseline_crop_average_MAE": 2.3034,
+  "baseline_crop_average_R2": 0.7416,
+  "unit": "tonnes per hectare",
+  "latest_full_year": 2019,
+  "note": "Uses state, district, season, crop and year (auto-filled to latest year) with recency weighting."
+}
