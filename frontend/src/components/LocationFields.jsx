@@ -1,6 +1,7 @@
 import { STATES, DISTRICTS } from "../data/locations.js";
 import { useLang } from "../i18n/LanguageContext.jsx";
 import { Field } from "./ui.jsx";
+import { Input, Select } from "./ui/input.jsx";
 
 /** State + District + Village. District is a dropdown when we have its list, otherwise a text box. */
 export default function LocationFields({ value, onChange }) {
@@ -9,25 +10,46 @@ export default function LocationFields({ value, onChange }) {
   return (
     <>
       <Field label={t("common.state")}>
-        <select value={value.state} onChange={(e) => onChange({ ...value, state: e.target.value, district: "" })}>
+        <Select
+          value={value.state}
+          onChange={(e) => onChange({ ...value, state: e.target.value, district: "" })}
+        >
           <option value="">{t("common.selectState")}</option>
-          {STATES.map((s) => <option key={s}>{s}</option>)}
-        </select>
+          {STATES.map((s) => (
+            <option key={s} value={s}>
+              {s}
+            </option>
+          ))}
+        </Select>
       </Field>
       <Field label={t("common.district")} hint={!list && value.state ? t("common.districtListNote") : undefined}>
         {list ? (
-          <select value={value.district} onChange={(e) => onChange({ ...value, district: e.target.value })}>
+          <Select
+            value={value.district}
+            onChange={(e) => onChange({ ...value, district: e.target.value })}
+          >
             <option value="">{t("common.selectDistrict")}</option>
-            {list.map((d) => <option key={d}>{d}</option>)}
-          </select>
+            {list.map((d) => (
+              <option key={d} value={d}>
+                {d}
+              </option>
+            ))}
+          </Select>
         ) : (
-          <input value={value.district} disabled={!value.state}
+          <Input
+            value={value.district}
+            disabled={!value.state}
             placeholder={value.state ? t("common.typeDistrict") : t("common.selectStateFirst")}
-            onChange={(e) => onChange({ ...value, district: e.target.value })} />
+            onChange={(e) => onChange({ ...value, district: e.target.value })}
+          />
         )}
       </Field>
       <Field label={t("common.village")}>
-        <input value={value.village} onChange={(e) => onChange({ ...value, village: e.target.value })} />
+        <Input
+          value={value.village}
+          placeholder={t("common.optional")}
+          onChange={(e) => onChange({ ...value, village: e.target.value })}
+        />
       </Field>
     </>
   );
