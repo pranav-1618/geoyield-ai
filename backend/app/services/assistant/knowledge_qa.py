@@ -178,6 +178,59 @@ KB_TOPICS = [
             ),
         },
     },
+    {
+        "id": "dap_vs_ssp",
+        "keywords": ["dap vs ssp", "dap or ssp", "ssp vs dap", "single super phosphate", "డిఎపి", "ఎస్ఎస్పి", "डी.ए.पी", "एसएसपी"],
+        "answers": {
+            "en": (
+                "DAP (18-46-0) is a high-analysis fertilizer supplying 46% P₂O₅ and 18% starter Nitrogen (so Urea must be reduced when using DAP). "
+                "SSP (0-16-0) supplies 16% P₂O₅ plus 11% Sulphur and 18% Calcium, with 0% Nitrogen. SSP is strongly preferred for oilseeds (groundnut, soybean, mustard), pulses, and Sulphur-deficient soils."
+            ),
+            "te": (
+                "DAP (18-46-0) లో 46% భాస్వరం (P₂O₅) మరియు 18% నత్రజని ఉంటాయి (అందువల్ల DAP వేసినప్పుడు యూరియా తగ్గించాలి). "
+                "SSP (0-16-0) లో 16% P₂O₅ తో పాటు 11% సల్ఫర్ మరియు 18% కాల్షియం ఉంటాయి — వేరుశెనగ, సోయాబీన్, పప్పుధాన్యాలు మరియు సల్ఫర్ లోపం ఉన్న నేలలకు SSP చాలా మంచిది."
+            ),
+            "hi": (
+                "DAP (18-46-0) में 46% फॉस्फोरस (P₂O₅) और 18% नाइट्रोजन होती है (इसलिए DAP डालने पर यूरिया कम करनी पड़ती है)। "
+                "SSP (0-16-0) में 16% P₂O₅ के साथ 11% सल्फर और 18% कैल्शियम होता है — तिलहन (मूंगफली, सोयाबीन, सरसों), दलहन और सल्फर की कमी वाली मिट्टी के लिए SSP बेहतर है।"
+            ),
+        },
+    },
+    {
+        "id": "p_vs_p2o5",
+        "keywords": ["p2o5", "elemental p", "difference between p and p2o5", "k2o", "elemental k"],
+        "answers": {
+            "en": (
+                "Soil Health Card (SHC) reports measure elemental available Phosphorus (P) and Potassium (K) in kg/ha, whereas fertilizer bags and ICAR RDF tables express them as oxides: P₂O₅ (= P × 2.291) and K₂O (= K × 1.205). "
+                "GeoYield handles this conversion automatically so you don't over- or under-apply fertilizer."
+            ),
+            "te": (
+                "సాయిల్ హెల్త్ కార్డ్‌లో ఉండే P, K విలువలు మూలక రూపంలో (kg/ha) ఉంటాయి, కానీ ఎరువుల బస్తాలు మరియు ICAR సిఫార్సులు P₂O₅ (P × 2.291) మరియు K₂O (K × 1.205) రూపంలో ఉంటాయి. GeoYield దీనిని సరిగ్గా లెక్కిస్తుంది."
+            ),
+            "hi": (
+                "मृदा स्वास्थ्य कार्ड (SHC) में P और K मौलिक रूप (kg/ha) में होते हैं, जबकि खाद के बैग और ICAR अनुशंसाएँ P₂O₅ (P × 2.291) और K₂O (K × 1.205) में होती हैं। GeoYield इसका सही रूपांतरण करता है।"
+            ),
+        },
+    },
+    {
+        "id": "fertilizer_cost_saving",
+        "keywords": ["reduce fertilizer cost", "save fertilizer", "over-application", "excess urea", "inm", "ఎరువుల ఖర్చు", "खाद का खर्च"],
+        "answers": {
+            "en": (
+                "To reduce fertilizer expenditure without hurting yield: (1) Test soil via Soil Health Card so high-nutrient fields cut dose by 25%; "
+                "(2) Deduct DAP's 18% N before buying Urea; (3) Credit 1st-season nutrients from FYM/vermicompost/green manure (INM); "
+                "(4) Split Urea into 3–4 doses on moist soil to prevent leaching & volatilization; and (5) Compare DAP vs SSP vs Complex bag prices."
+            ),
+            "te": (
+                "ఎరువుల ఖర్చు తగ్గించడానికి: (1) సాయిల్ హెల్త్ కార్డ్ పరీక్ష చేయించండి; (2) DAP లోని 18% నత్రజనిని తీసివేసి యూరియా వేయండి; "
+                "(3) పశువుల ఎరువు/వర్మీకంపోస్ట్ (INM) పోషకాలను పరిగణించండి; (4) యూరియాను 3–4 దఫాలుగా తడి నేలపై వేయండి."
+            ),
+            "hi": (
+                "खाद का खर्च कम करने के लिए: (1) मृदा स्वास्थ्य कार्ड से मिट्टी की जाँच कराएँ; (2) DAP की 18% नाइट्रोजन घटाकर यूरिया लें; "
+                "(3) गोबर खाद/वर्मीकम्पोस्ट (INM) का लाभ जोड़ें; और (4) यूरिया को 3–4 किस्तों में नमी वाली मिट्टी में डालें।"
+            ),
+        },
+    },
 ]
 
 

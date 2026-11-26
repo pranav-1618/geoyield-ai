@@ -96,6 +96,11 @@ export const api = {
     ),
   evaluateFertilizer: (b) => request("/api/fertilizer/evaluate", json(b)),
   recommendFertilizer: (b) => request("/api/fertilizer/recommend", json(b)),
+  parseFertilizerReport: (file) => {
+    const fd = new FormData();
+    fd.append("file", file);
+    return request("/api/fertilizer/parse-report", { method: "POST", body: fd });
+  },
 
   // Profit & Schemes
   profitOptions: (state, district, season) =>

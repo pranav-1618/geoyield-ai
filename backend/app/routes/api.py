@@ -197,7 +197,20 @@ def fertilizer_recommend(body: FertilizerRecommendIn):
     res = fertilizer_service.recommend_schedule(inp)
     if res.get("status") == "unsupported_crop":
         raise HTTPException(422, res["message"])
+    if res.get("status") == "invalid_input":
+        raise HTTPException(422, res["message"])
     return res
+
+
+@router.post("/fertilizer/parse-report")
+async def fertilizer_parse_report(file: UploadFile = File(...)):
+    """Extract Soil Health Card / lab report values for farmer review (never auto-applied without confirmation)."""
+    from app.services.fertilizer import soil_intelligence
+
+    data = await file.read()
+    if not data or len(data) > 5 * 1024 * 1024:
+        raise HTTPException(400, "Empty or oversized soil report file (max 5 MB).")
+    return soil_intelligence.parse_soil_report(data, file.filename or "report", file.content_type)
 
 
 @router.post("/tts")

@@ -1,4 +1,4 @@
-from typing import Optional
+from typing import Any, Optional
 from pydantic import BaseModel, Field
 
 
@@ -116,7 +116,12 @@ class FertilizerRecommendIn(Location):
     crop: str = Field(..., min_length=2, max_length=60)
     variety: Optional[str] = Field(None, max_length=80)
     season: Optional[str] = Field(None, max_length=30)
-    growth_stage: Optional[str] = Field(None, max_length=40)
+    cultivation_method: Optional[str] = Field(None, max_length=40, description="transplanted | direct_seeded | standard")
+    duration_group: Optional[str] = Field(None, max_length=30)
+    sowing_date: Optional[str] = Field(None, max_length=25)
+    transplanting_date: Optional[str] = Field(None, max_length=25)
+    growth_stage: Optional[str] = Field(None, max_length=60)
+    completed_stages: list[str] = Field(default_factory=list, max_length=12)
     irrigation: Optional[str] = Field("irrigated", max_length=30)
     area: float = Field(1.0, gt=0, le=250000)
     area_unit: str = Field("acre", max_length=15)
@@ -128,9 +133,18 @@ class FertilizerRecommendIn(Location):
     N: Optional[float] = Field(None, ge=0, le=1000)
     P: Optional[float] = Field(None, ge=0, le=500)
     K: Optional[float] = Field(None, ge=0, le=1200)
+    p_unit: Optional[str] = Field("elemental_p_kg_ha", max_length=30)
+    k_unit: Optional[str] = Field("elemental_k_kg_ha", max_length=30)
     n_level: Optional[str] = Field(None, max_length=20)
     p_level: Optional[str] = Field(None, max_length=20)
     k_level: Optional[str] = Field(None, max_length=20)
+    secondary_nutrients: dict[str, float] = Field(default_factory=dict)
+    micronutrients: dict[str, float] = Field(default_factory=dict)
+    soil_test_date: Optional[str] = Field(None, max_length=30)
+    soil_test_lab: Optional[str] = Field(None, max_length=100)
+    soil_test_method: Optional[str] = Field(None, max_length=100)
+    inm_inputs: dict[str, Any] = Field(default_factory=dict)
+    fertilizer_prices: dict[str, float] = Field(default_factory=dict)
 
 
 class TTSIn(BaseModel):

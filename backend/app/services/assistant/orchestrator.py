@@ -613,13 +613,19 @@ def converse(
             session["last_results"]["fertilizer"] = tool_result
             if tool_result.get("status") in ("ok", "recommended"):
                 actions.append({"type": "apply_result", "module": "fertilizer", "data": tool_result})
-                rdf = tool_result.get("adjusted_rdf_kg_ha") or {}
-                bags = tool_result.get("product_schedule", {}).get("summary_for_area") or {}
-                bag_txt = ", ".join(f"{k}: {val} kg" for k, val in list(bags.items())[:3])
+                rdf = tool_result.get("adjusted_nutrient_kg_ha") or {}
+                prods = (tool_result.get("product_matching") or {}).get("primary_plan", {}).get("products") or []
+                bag_txt = ", ".join(
+                    f"{p['fertilizer']}: {p['exact_application_farm_kg']} kg ({p['bags_to_purchase']} bags)"
+                    for p in prods[:3]
+                )
+                area_disp = f"{tool_result.get('area_input', 1)} {tool_result.get('area_unit', 'acre')}"
+                crop_disp = tool_result.get("crop") or crop_q
+                ev_cls = tool_result.get("evidence_classification", "Partially verified")
                 reply_text = _msg(
-                    f"ICAR nutrient guideline for {tool_result.get('crop_label', crop_q)} ({tool_result.get('area_display', '1 acre')}): target N-P-K {rdf.get('N')}-{rdf.get('P')}-{rdf.get('K')} kg/ha. Estimated products: {bag_txt or 'check split schedule on screen'}. Confidence: {tool_result.get('confidence', 'Moderate')} (confirm with Soil Health Card).",
-                    f"{tool_result.get('crop_label', crop_q)} కోసం ICAR ఎరువుల సూచన: N-P-K {rdf.get('N')}-{rdf.get('P')}-{rdf.get('K')} kg/ha. సుమారు ఎరువులు: {bag_txt or 'స్క్రీన్‌పై వివరాలను చూడండి'}.",
-                    f"{tool_result.get('crop_label', crop_q)} के लिए ICAR उर्वरक सलाह: N-P-K {rdf.get('N')}-{rdf.get('P')}-{rdf.get('K')} kg/ha। अनुमानित मात्रा: {bag_txt or 'स्क्रीन पर देखें'}।",
+                    f"ICAR/SAU nutrient guideline for {crop_disp} ({area_disp}): target N-P₂O₅-K₂O {rdf.get('N')}-{rdf.get('P2O5')}-{rdf.get('K2O')} kg/ha. Products: {bag_txt or 'check split schedule on screen'}. Evidence: {ev_cls}.",
+                    f"{crop_disp} ({area_disp}) కోసం ICAR ఎరువుల సూచన: N-P₂O₅-K₂O {rdf.get('N')}-{rdf.get('P2O5')}-{rdf.get('K2O')} kg/ha. ఎరువులు: {bag_txt or 'స్క్రీన్‌పై వివరాలను చూడండి'}.",
+                    f"{crop_disp} ({area_disp}) के लिए ICAR उर्वरक सलाह: N-P₂O₅-K₂O {rdf.get('N')}-{rdf.get('P2O5')}-{rdf.get('K2O')} kg/ha। उर्वरक: {bag_txt or 'स्क्रीन पर देखें'}।",
                     lang,
                 )
             else:

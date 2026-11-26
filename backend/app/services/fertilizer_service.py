@@ -1,30 +1,24 @@
-"""Fertilizer Suitability Evaluation & ICAR/SAU Package-of-Practices Recommendation Engine.
+"""Fertilizer Suitability Evaluation & Enterprise ICAR/SAU Fertilizer Intelligence Engine.
 
-Two complementary APIs:
-1. evaluate(inp): Preserves rule-based suitability check of a farmer-chosen commercial grade
-   against dataset soil profile percentiles (backward-compatible API contract).
-2. recommend_schedule(inp): Produces reference-backed ICAR/SAU NPK Recommended Dose of Fertilizer
-   (RDF), SHC soil-status adjustments (when soil test values are provided), practical fertilizer
-   carrier quantities (Urea, DAP/SSP, MOP) per acre & per hectare, split application timing by
-   crop growth stage, soil pH/EC/OC corrective warnings, calculation assumptions, and citations.
+Preserves `evaluate()` for backward-compatible single-product checks and exposes the
+upgraded `recommend_schedule()` powered by traceable regional RDF profiles, INM
+organic credits, DAP/SSP/Complex carrier matching, stage-by-stage completion tracking,
+soil-fertilizer interaction intelligence, and weather-aware timing advisories.
 """
 from __future__ import annotations
 
-import json
 import math
-from app.config import DATA_DIR
+from typing import Any
+
 from app.i18n import crop_name, t
-from app.services import registry, soil_service
+from app.services import geo_service, registry, soil_service
+from app.services.fertilizer import inm, knowledge, matching, scheduler, soil_intelligence, weather_advisory
 
 NUTS = ["N", "P", "K"]
 
 
-def _db() -> list[dict]:
-    return json.loads((DATA_DIR / "fertilizers.json").read_text(encoding="utf-8"))["fertilizers"]
-
-
 def list_fertilizers() -> list[dict]:
-    return _db()
+    return knowledge.list_fertilizers()
 
 
 def _status(soil: float, rng: dict) -> str:
@@ -43,7 +37,7 @@ def evaluate(inp: dict) -> dict:
             "explanation": t("fert_cannot_crop", lang, crop=inp["crop"], list=", ".join(sorted(profile)) or "-"),
         }
     label = crop_name(crop, lang)
-    fert = next((f for f in _db() if f["name"].lower() == inp["fertilizer"].strip().lower()), None)
+    fert = next((f for f in list_fertilizers() if f["name"].lower() == inp["fertilizer"].strip().lower()), None)
     if fert:
         npk, source = fert["npk"], t("fert_src_db", lang)
     elif inp.get("custom_npk"):
@@ -95,7 +89,7 @@ def evaluate(inp: dict) -> dict:
     alt = None
     if verdict in ("unsuitable", "potentially_suitable") and needed:
         best, best_score = None, -1e9
-        for f in _db():
+        for f in list_fertilizers():
             sup = {n: f["npk"][i] > 0 for i, n in enumerate(NUTS)}
             score = (
                 sum(2 for n in needed if sup[n])
@@ -127,184 +121,343 @@ def evaluate(inp: dict) -> dict:
     }
 
 
-def _find_kb_crop(crop_str: str) -> tuple[str | None, dict | None]:
-    kb = registry.agronomy_kb().get("crops", {})
-    q = (crop_str or "").strip().lower()
-    if q in kb:
-        return q, kb[q]
-    for k, v in kb.items():
-        if v.get("display_name", "").lower() == q or v.get("ml_code", "") == q:
-            return k, v
-        if any(q == d.lower() for d in v.get("des_names", [])):
-            return k, v
-    # Fuzzy token match (e.g., "Rice (Paddy)" -> "rice")
-    for k, v in kb.items():
-        if k in q or q in k:
-            return k, v
-    return None, None
-
-
-def recommend_schedule(inp: dict) -> dict:
-    """Compute an ICAR/SAU-referenced fertilizer nutrient schedule and carrier plan."""
+def recommend_schedule(inp: dict) -> dict[str, Any]:
+    """Compute an agronomically grounded, region-aware fertilizer intelligence plan."""
     crop_in = str(inp.get("crop") or "").strip()
-    kb_key, kb_rule = _find_kb_crop(crop_in)
-    if not kb_rule:
+    kb_key, kb_rule = knowledge.resolve_crop_key(crop_in)
+    if not kb_rule or not kb_key:
         return {
             "status": "unsupported_crop",
-            "message": f"ICAR Package of Practices schedule not found for '{crop_in}'. Consult your local KVK / SAU manual for verified RDF.",
+            "evidence_classification": "Insufficient evidence",
+            "message": (
+                f"Verified crop- and region-specific recommendation unavailable for '{crop_in}'. "
+                "Showing no official dosage until supporting evidence is found."
+            ),
         }
 
+    # Location canonicalization & granularity check
+    loc = geo_service.resolve_location(inp.get("state"), inp.get("district"))
+    canon_state = loc["state"] if loc.get("matched") else inp.get("state")
+    canon_district = loc["district"] if loc.get("district_matched") else inp.get("district")
+
     area = float(inp.get("area") or 1.0)
-    area_unit = "hectare" if str(inp.get("area_unit") or "acre").lower().startswith("ha") or str(inp.get("area_unit") or "").lower() == "hectare" else "acre"
-    area_ha = area if area_unit == "hectare" else area / 2.47105
-    area_acres = area * 2.47105 if area_unit == "hectare" else area
+    if area <= 0:
+        return {"status": "invalid_input", "message": "Crop area must be greater than 0."}
+    area_unit_in = str(inp.get("area_unit") or "acre").strip().lower()
+    if area_unit_in in ("ha", "hectare", "hectares"):
+        area_unit = "hectare"
+        area_ha = area
+        area_acres = area * 2.47105
+    else:
+        area_unit = "acre"
+        area_acres = area
+        area_ha = area / 2.47105
 
     irrig_str = str(inp.get("irrigation") or "irrigated").strip().lower()
     regime = "rainfed" if "rainfed" in irrig_str else "irrigated"
-    rdf_map = kb_rule.get("npk_rdf_kg_ha") or {}
-    base_rdf = rdf_map.get(regime) or rdf_map.get("irrigated") or next(iter(rdf_map.values()))
-    base_n, base_p, base_k = [float(x) for x in base_rdf]
+    cultivation_method = inp.get("cultivation_method")
 
-    # Classify soil NPK status via Soil Health Card logic when available
-    n_level = inp.get("n_level")
-    p_level = inp.get("p_level")
-    k_level = inp.get("k_level")
-    if not n_level and inp.get("N") is not None:
-        n_level = soil_service.rate_shc_nutrient("N", float(inp["N"]))
-    if not p_level and inp.get("P") is not None:
-        p_level = soil_service.rate_shc_nutrient("P", float(inp["P"]))
-    if not k_level and inp.get("K") is not None:
-        k_level = soil_service.rate_shc_nutrient("K", float(inp["K"]))
+    # Resolve regional/cultivation-system RDF
+    rdf_lookup = knowledge.resolve_regional_rdf(
+        crop_key=kb_key,
+        state=canon_state,
+        season=inp.get("season"),
+        irrigation=regime,
+        cultivation_method=cultivation_method,
+    )
+    if not rdf_lookup["found"] or not rdf_lookup["profile"]:
+        return {
+            "status": "unsupported_crop",
+            "evidence_classification": "Insufficient evidence",
+            "message": "Verified crop- and region-specific recommendation unavailable. Showing no official dosage until supporting evidence is found.",
+        }
 
-    # ICAR Soil-Test Based Fertilizer Adjustment Rule (+/-25% of general RDF for Low/High SHC class, preserving safe baseline floor)
-    mult = {"low": 1.25, "medium": 1.00, "adequate": 1.00, "high": 0.75}
+    prof = rdf_lookup["profile"]
+    kb_meta = knowledge.kb_metadata()
+    adj_policy = kb_meta.get("soil_test_adjustment_policy", {})
+    base_n = float(prof["rdf_kg_ha"]["N"])
+    base_p = float(prof["rdf_kg_ha"]["P2O5"])
+    base_k = float(prof["rdf_kg_ha"]["K2O"])
+
+    # Soil test inputs & provenance (elemental P/K vs oxide handling)
+    has_shc = bool(inp.get("has_soil_health_card") or any(inp.get(k) is not None for k in ("N", "P", "K")))
+    n_in = float(inp["N"]) if inp.get("N") is not None else None
+    p_in = float(inp["P"]) if inp.get("P") is not None else None
+    k_in = float(inp["K"]) if inp.get("K") is not None else None
+    p_unit = str(inp.get("p_unit") or "elemental_p_kg_ha")
+    k_unit = str(inp.get("k_unit") or "elemental_k_kg_ha")
+
+    # Soil Health Card rating thresholds operate on available elemental N, P, K (kg/ha)
+    p_elem_for_rating = (p_in / knowledge.P_TO_P2O5) if (p_in is not None and "p2o5" in p_unit.lower()) else p_in
+    k_elem_for_rating = (k_in / knowledge.K_TO_K2O) if (k_in is not None and "k2o" in k_unit.lower()) else k_in
+
+    n_level = inp.get("n_level") or (soil_service.rate_shc_nutrient("N", n_in) if n_in is not None else None)
+    p_level = inp.get("p_level") or (soil_service.rate_shc_nutrient("P", p_elem_for_rating) if p_elem_for_rating is not None else None)
+    k_level = inp.get("k_level") or (soil_service.rate_shc_nutrient("K", k_elem_for_rating) if k_elem_for_rating is not None else None)
+
+    prov: dict[str, str] = {}
+    for nut, raw_val, lvl_key in (("N", n_in, "n_level"), ("P", p_in, "p_level"), ("K", k_in, "k_level")):
+        if raw_val is not None:
+            prov[nut] = "measured"
+        elif inp.get(lvl_key):
+            prov[nut] = "qualitative_rating"
+        else:
+            prov[nut] = "unavailable"
+    prov["ph"] = "measured" if inp.get("ph") is not None else "unavailable"
+    prov["ec"] = "measured" if inp.get("ec") is not None else "unavailable"
+    prov["oc"] = "measured" if inp.get("organic_carbon") is not None else "unavailable"
+    prov["location"] = "user_entered" if (canon_state or canon_district) else "unavailable"
+
+    # Soil-test adjustment with documented SHC policy
+    mult_table = adj_policy.get("multipliers", {"low": 1.25, "medium": 1.0, "high": 0.75})
     assumptions = [
-        f"Baseline Recommended Dose of Fertilizer (RDF) for {kb_rule['display_name']} ({regime}): N={base_n}, P2O5={base_p}, K2O={base_k} kg/ha ({kb_rule.get('reference', 'ICAR/SAU PoP')}).",
-        "Area conversion factor: 1 hectare = 2.47105 acres.",
-        "Standard ICAR SHC adjustment factor used when soil test ratings are known: Low=+25%, Medium=100% RDF, High=-25% (preventing excess luxury uptake or groundwater nitrate leaching).",
+        f"Baseline RDF: N={base_n}, P2O5={base_p}, K2O={base_k} kg/ha from {prof['source_organization']} — {prof['document_title']} ({prof['publication_year']}).",
+        f"Geographical resolution: {rdf_lookup['geographical_level']}.",
+        f"Area conversion: {area} {area_unit}(s) = {round(area_acres, 3)} acres = {round(area_ha, 3)} hectares (1 ha = 2.47105 acres).",
+        "Nutrient form distinction: SHC soil tests measure elemental available P & K (kg/ha), whereas RDF & fertilizer bags express phosphate as P2O5 (P × 2.291) and potash as K2O (K × 1.205).",
     ]
 
-    def _adj(val: float, lvl: str | None, nut_name: str) -> tuple[float, str]:
+    def _adjust(base_val: float, lvl: str | None, label: str, p_tag: str) -> tuple[float, str, float]:
         if not lvl:
-            assumptions.append(f"Soil {nut_name} status not supplied: applied 100% of baseline RDF ({val} kg/ha).")
-            return val, "unmeasured (baseline RDF)"
+            assumptions.append(f"{label} status unavailable ({p_tag}): retained 100% baseline RDF ({base_val} kg/ha) without guessing.")
+            return base_val, "unmeasured (baseline RDF)", 1.0
         l_norm = str(lvl).strip().lower()
-        m = mult.get(l_norm, 1.0)
-        assumptions.append(f"Soil {nut_name} rated '{l_norm}': multiplied baseline RDF ({val} kg/ha) by {m}x.")
-        return round(val * m, 1), l_norm
+        m = float(mult_table.get(l_norm, 1.0))
+        adj = round(base_val * m, 1)
+        assumptions.append(
+            f"{label} rated '{l_norm}' ({p_tag}): applied {m}x factor per {adj_policy.get('source', 'SHC fallback guideline')} → {adj} kg/ha."
+        )
+        return adj, l_norm, m
 
-    rec_n_ha, n_status = _adj(base_n, n_level, "Nitrogen (N)")
-    rec_p_ha, p_status = _adj(base_p, p_level, "Phosphorus (P2O5)")
-    rec_k_ha, k_status = _adj(base_k, k_level, "Potassium (K2O)")
+    adj_n_ha, n_status, n_mult = _adjust(base_n, n_level, "Nitrogen (N)", prov["N"])
+    adj_p_ha, p_status, p_mult = _adjust(base_p, p_level, "Phosphorus (P2O5)", prov["P"])
+    adj_k_ha, k_status, k_mult = _adjust(base_k, k_level, "Potassium (K2O)", prov["K"])
 
-    if inp.get("organic_carbon") is not None and float(inp["organic_carbon"]) >= 0.75:
-        assumptions.append("Soil Organic Carbon >= 0.75% (High): basal nitrogen requirement slightly lowered in practice by applying bulky organic manure / FYM (~5-8 t/ha before last ploughing).")
+    # Integrated Nutrient Management (organic nutrient credit deduction without double counting)
+    chem_only_ha = {"N": adj_n_ha, "P2O5": adj_p_ha, "K2O": adj_k_ha}
+    inm_res = inm.compute_inm_credits(inp.get("inm_inputs"), area_ha=area_ha, target_npk_ha=chem_only_ha)
+    final_target_ha = inm_res["inm_chemical_target_kg_ha"] if inm_res["has_organic_inputs"] else chem_only_ha
+    if inm_res["has_organic_inputs"] and any(v > 0 for v in inm_res["credited_reduction_kg_ha"].values()):
+        cr = inm_res["credited_reduction_kg_ha"]
+        assumptions.append(
+            f"INM organic 1st-season credits applied: -{cr['N']} N, -{cr['P2O5']} P2O5, -{cr['K2O']} K2O kg/ha (preventing double-counting)."
+        )
 
-    # Carrier conversion per hectare:
-    # Step 1: Meet P2O5 using DAP (18-46-0 -> 18% N, 46% P2O5), which simultaneously contributes N_from_dap
-    # Step 2: Meet K2O using MOP (0-0-60 -> 60% K2O)
-    # Step 3: Meet remaining N (rec_n_ha - N_from_dap) using Urea (46-0-0 -> 46% N)
-    dap_kg_ha = round(rec_p_ha / 0.46, 1) if rec_p_ha > 0 else 0.0
-    n_from_dap = dap_kg_ha * 0.18
-    rem_n_ha = max(0.0, rec_n_ha - n_from_dap)
-    urea_kg_ha = round(rem_n_ha / 0.46, 1) if rem_n_ha > 0 else 0.0
-    mop_kg_ha = round(rec_k_ha / 0.60, 1) if rec_k_ha > 0 else 0.0
-    ssp_alt_kg_ha = round(rec_p_ha / 0.16, 1) if rec_p_ha > 0 else 0.0  # Alternative for sulfur-loving crops
-
-    assumptions.append(
-        "Carrier math: DAP (18-46-0) supplies P2O5 and starter N (18% N credit subtracted before sizing Urea 46-0-0); MOP (0-0-60) supplies K2O."
+    # Soil & interaction intelligence
+    soil_intel = soil_intelligence.interpret_soil_and_interactions(inp=inp, kb_rule=kb_rule, regime=regime)
+    soil_s_low = any(
+        c["nutrient"] == "S" and c["status"] == "Deficient"
+        for c in soil_intel.get("secondary_and_micronutrient_checks", [])
     )
 
-    ha_to_acre = 1.0 / 2.47105
-    stage_filter = str(inp.get("growth_stage") or "").strip().lower()
-    splits_out = []
-    for sp in kb_rule.get("split_schedule", []):
-        nf = sp.get("N_pct", 0) / 100.0
-        pf = sp.get("P_pct", 0) / 100.0
-        kf = sp.get("K_pct", 0) / 100.0
-        sp_n_ha = round(rec_n_ha * nf, 1)
-        sp_p_ha = round(rec_p_ha * pf, 1)
-        sp_k_ha = round(rec_k_ha * kf, 1)
-        sp_dap_ha = round(sp_p_ha / 0.46, 1)
-        sp_rem_n_ha = max(0.0, sp_n_ha - sp_dap_ha * 0.18)
-        sp_urea_ha = round(sp_rem_n_ha / 0.46, 1)
-        sp_mop_ha = round(sp_k_ha / 0.60, 1)
-        is_current = bool(stage_filter and stage_filter in sp["stage"].lower())
-        splits_out.append({
-            "stage": sp["stage"],
-            "is_requested_stage": is_current,
-            "nutrient_share_pct": {"N": sp.get("N_pct", 0), "P": sp.get("P_pct", 0), "K": sp.get("K_pct", 0)},
-            "kg_per_hectare": {"N": sp_n_ha, "P2O5": sp_p_ha, "K2O": sp_k_ha, "urea": sp_urea_ha, "dap": sp_dap_ha, "mop": sp_mop_ha},
-            "kg_per_acre": {
-                "N": round(sp_n_ha * ha_to_acre, 1),
-                "P2O5": round(sp_p_ha * ha_to_acre, 1),
-                "K2O": round(sp_k_ha * ha_to_acre, 1),
-                "urea": round(sp_urea_ha * ha_to_acre, 1),
-                "dap": round(sp_dap_ha * ha_to_acre, 1),
-                "mop": round(sp_mop_ha * ha_to_acre, 1),
-            },
-        })
+    # Commercial fertilizer matching & bag/cost optimization
+    match_res = matching.match_fertilizer_plans(
+        target_npk_ha=final_target_ha,
+        area_ha=area_ha,
+        area_acres=area_acres,
+        crop_category=kb_rule.get("category"),
+        soil_sulphur_low=soil_s_low,
+        fertilizer_prices=inp.get("fertilizer_prices"),
+    )
+    primary_plan = match_res["primary_plan"]
+    use_ssp = primary_plan["plan_id"] == "ssp_urea_mop"
 
-    warnings = []
-    ph = inp.get("ph")
-    if ph is not None:
-        ph_v = float(ph)
-        if ph_v < 5.5:
-            warnings.append(f"Acidic soil (pH {ph_v}): Phosphorus availability drops sharply; discuss soil liming before basal application with your local KVK.")
-        elif ph_v > 8.2:
-            warnings.append(f"Alkaline/sodic soil (pH {ph_v}): Micronutrients (Zn, Fe) and P may get locked up; consider FYM/green manuring or gypsum as advised after soil testing.")
-    ec = inp.get("ec")
-    if ec is not None and float(ec) > kb_rule.get("ec_max_dsm", 4.0):
-        warnings.append(f"Soil EC ({ec} dS/m) exceeds {kb_rule['display_name']} tolerance ({kb_rule.get('ec_max_dsm')} dS/m): avoid excess basal salt-index fertilizers; prefer split fertigation and drainage.")
-    if not inp.get("has_soil_health_card") and not (inp.get("N") or inp.get("P") or inp.get("K")):
-        warnings.append("No measured Soil Health Card (SHC) values supplied: this schedule uses the general state/ICAR RDF. Get a free SHC soil test to prevent over- or under-application.")
+    # Extract carrier totals cleanly (preserving legacy response keys!)
+    def _prod_kg(plan: dict, pid: str, field: str) -> float:
+        row = next((r for r in plan["products"] if r["product_id"] == pid), None)
+        return float(row[field]) if row else 0.0
+
+    ha_to_acre = matching.HA_TO_ACRE
+    urea_ha = _prod_kg(primary_plan, "urea", "kg_per_hectare")
+    dap_ha = _prod_kg(primary_plan, "dap", "kg_per_hectare")
+    mop_ha = _prod_kg(primary_plan, "mop", "kg_per_hectare")
+    ssp_ha = _prod_kg(primary_plan, "ssp", "kg_per_hectare")
+
+    # If SSP was chosen primary (e.g. groundnut), still compute standard DAP metrics for backward-compatible keys
+    dap_plan = next((p for p in match_res["all_plans"] if p["plan_id"] == "dap_urea_mop"), primary_plan)
+    ssp_plan = next((p for p in match_res["all_plans"] if p["plan_id"] == "ssp_urea_mop"), None)
+
+    # Split application schedule + stage completion tracking
+    base_date = inp.get("transplanting_date") or inp.get("sowing_date")
+    sched_res = scheduler.build_split_schedule(
+        raw_splits=prof.get("split_schedule", []),
+        target_npk_ha=final_target_ha,
+        area_ha=area_ha,
+        use_ssp=use_ssp,
+        growth_stage=inp.get("growth_stage"),
+        completed_stages=inp.get("completed_stages"),
+        base_date_str=base_date,
+    )
+
+    # Weather-aware timing advisory
+    wx_adv = weather_advisory.get_fertilizer_weather_advisory(
+        state=canon_state,
+        district=canon_district,
+        latitude=inp.get("latitude"),
+        longitude=inp.get("longitude"),
+        season=inp.get("season"),
+        irrigation=regime,
+    )
+
+    # Evidence classification (Verified | Partially verified | Provisional | Insufficient evidence)
+    missing_info: list[str] = []
+    if not canon_state:
+        missing_info.append("State/District (using national fallback)")
+    if not has_shc and not any(inp.get(k) for k in ("n_level", "p_level", "k_level")):
+        missing_info.append("Soil Health Card N/P/K test values")
+    if inp.get("ph") is None:
+        missing_info.append("Soil pH")
+
+    if prof.get("verification_status") == "Provisional" or rdf_lookup["is_provisional_fallback"]:
+        evidence_cls = "Provisional"
+    elif missing_info:
+        evidence_cls = "Partially verified"
+    else:
+        evidence_cls = "Verified"
+
+    # Build warnings without fabricating data
+    warnings = list(wx_adv.get("warnings") or [])
+    for ix in soil_intel.get("soil_fertilizer_interactions", []):
+        warnings.append(f"{ix['topic']}: {ix['action']}")
+    if sched_res.get("prior_stage_warning"):
+        warnings.append(sched_res["prior_stage_warning"])
+    if not has_shc and not any(inp.get(k) for k in ("n_level", "p_level", "k_level")):
+        warnings.append("No Soil Health Card measurements or ratings supplied: schedule uses baseline RDF. Obtain a free SHC test from your KVK.")
     if kb_rule.get("is_legume"):
-        warnings.append(f"{kb_rule['display_name']} is a nitrogen-fixing legume: use Rhizobium seed inoculation and apply only the starter basal N dose.")
+        warnings.append(f"{kb_rule['display_name']} is a nitrogen-fixing legume: use Rhizobium seed inoculation and avoid top-dressing extra Urea.")
+
+    # Nutrient requirement breakdown table (Baseline -> Soil Status -> Adj -> INM -> Final -> Supplied -> Remaining)
+    nutrient_breakdown = [
+        {
+            "nutrient": "Nitrogen (N)",
+            "baseline_rdf_kg_ha": base_n,
+            "soil_status": n_status,
+            "provenance": prov["N"],
+            "adjustment_factor": n_mult,
+            "adjusted_before_inm_kg_ha": adj_n_ha,
+            "organic_credit_kg_ha": inm_res["credited_reduction_kg_ha"]["N"] if inm_res["has_organic_inputs"] else 0.0,
+            "final_target_kg_ha": final_target_ha["N"],
+            "final_target_kg_acre": round(final_target_ha["N"] * ha_to_acre, 1),
+            "supplied_by_fertilizers_kg_ha": primary_plan["supplied_kg_ha"]["N"],
+            "already_applied_kg_ha": sched_res["already_applied_kg_ha"]["N"],
+            "remaining_due_kg_ha": sched_res["remaining_nutrients_kg_ha"]["N"],
+        },
+        {
+            "nutrient": "Phosphorus (P₂O₅)",
+            "baseline_rdf_kg_ha": base_p,
+            "soil_status": p_status,
+            "provenance": prov["P"],
+            "adjustment_factor": p_mult,
+            "adjusted_before_inm_kg_ha": adj_p_ha,
+            "organic_credit_kg_ha": inm_res["credited_reduction_kg_ha"]["P2O5"] if inm_res["has_organic_inputs"] else 0.0,
+            "final_target_kg_ha": final_target_ha["P2O5"],
+            "final_target_kg_acre": round(final_target_ha["P2O5"] * ha_to_acre, 1),
+            "supplied_by_fertilizers_kg_ha": primary_plan["supplied_kg_ha"]["P2O5"],
+            "already_applied_kg_ha": sched_res["already_applied_kg_ha"]["P2O5"],
+            "remaining_due_kg_ha": sched_res["remaining_nutrients_kg_ha"]["P2O5"],
+        },
+        {
+            "nutrient": "Potassium (K₂O)",
+            "baseline_rdf_kg_ha": base_k,
+            "soil_status": k_status,
+            "provenance": prov["K"],
+            "adjustment_factor": k_mult,
+            "adjusted_before_inm_kg_ha": adj_k_ha,
+            "organic_credit_kg_ha": inm_res["credited_reduction_kg_ha"]["K2O"] if inm_res["has_organic_inputs"] else 0.0,
+            "final_target_kg_ha": final_target_ha["K2O"],
+            "final_target_kg_acre": round(final_target_ha["K2O"] * ha_to_acre, 1),
+            "supplied_by_fertilizers_kg_ha": primary_plan["supplied_kg_ha"]["K2O"],
+            "already_applied_kg_ha": sched_res["already_applied_kg_ha"]["K2O"],
+            "remaining_due_kg_ha": sched_res["remaining_nutrients_kg_ha"]["K2O"],
+        },
+    ]
 
     return {
         "status": "recommended",
         "crop": kb_rule["display_name"],
         "crop_key": kb_key,
-        "variety": inp.get("variety"),
-        "season": inp.get("season"),
+        "crop_category": kb_rule.get("category"),
+        "variety": inp.get("variety") or prof.get("variety_group"),
+        "location": {
+            "state": canon_state,
+            "district": canon_district,
+            "subdistrict": inp.get("subdistrict"),
+            "village": inp.get("village"),
+        },
+        "geographical_specificity": rdf_lookup["geographical_level"],
+        "season": inp.get("season") or prof.get("season"),
         "irrigation_regime": regime,
+        "cultivation_method": cultivation_method or prof.get("cultivation_method"),
+        "growth_stage": inp.get("growth_stage"),
         "area_input": area,
         "area_unit": area_unit,
         "area_hectares": round(area_ha, 3),
         "area_acres": round(area_acres, 3),
+        "evidence_classification": evidence_cls,
+        "missing_information": missing_info,
+        "input_provenance": prov,
         "soil_status": {"N": n_status, "P": p_status, "K": k_status},
         "baseline_rdf_kg_ha": {"N": base_n, "P2O5": base_p, "K2O": base_k},
-        "adjusted_nutrient_kg_ha": {"N": rec_n_ha, "P2O5": rec_p_ha, "K2O": rec_k_ha},
+        "adjusted_nutrient_kg_ha": dict(final_target_ha),
         "adjusted_nutrient_kg_acre": {
-            "N": round(rec_n_ha * ha_to_acre, 1),
-            "P2O5": round(rec_p_ha * ha_to_acre, 1),
-            "K2O": round(rec_k_ha * ha_to_acre, 1),
+            "N": round(final_target_ha["N"] * ha_to_acre, 1),
+            "P2O5": round(final_target_ha["P2O5"] * ha_to_acre, 1),
+            "K2O": round(final_target_ha["K2O"] * ha_to_acre, 1),
         },
-        "carriers_per_hectare_kg": {"urea_46_0_0": urea_kg_ha, "dap_18_46_0": dap_kg_ha, "mop_0_0_60": mop_kg_ha},
+        "nutrient_breakdown": nutrient_breakdown,
+        "product_matching": match_res,
+        "inm_comparison": inm_res,
+        "stage_tracking": sched_res,
+        "soil_intelligence": soil_intel,
+        "weather_advisory": wx_adv,
+        # Backward-compatible carrier fields (always consistent with DAP plan / primary plan)
+        "carriers_per_hectare_kg": {
+            "urea_46_0_0": _prod_kg(dap_plan, "urea", "kg_per_hectare") if not use_ssp else urea_ha,
+            "dap_18_46_0": _prod_kg(dap_plan, "dap", "kg_per_hectare"),
+            "mop_0_0_60": _prod_kg(primary_plan, "mop", "kg_per_hectare"),
+            "ssp_0_16_0": ssp_ha,
+        },
         "carriers_per_acre_kg": {
-            "urea_46_0_0": round(urea_kg_ha * ha_to_acre, 1),
-            "dap_18_46_0": round(dap_kg_ha * ha_to_acre, 1),
-            "mop_0_0_60": round(mop_kg_ha * ha_to_acre, 1),
+            "urea_46_0_0": _prod_kg(dap_plan, "urea", "kg_per_acre") if not use_ssp else _prod_kg(primary_plan, "urea", "kg_per_acre"),
+            "dap_18_46_0": _prod_kg(dap_plan, "dap", "kg_per_acre"),
+            "mop_0_0_60": _prod_kg(primary_plan, "mop", "kg_per_acre"),
+            "ssp_0_16_0": _prod_kg(primary_plan, "ssp", "kg_per_acre"),
         },
         "carriers_total_farm_kg": {
-            "urea_46_0_0": round(urea_kg_ha * area_ha, 1),
-            "dap_18_46_0": round(dap_kg_ha * area_ha, 1),
-            "mop_0_0_60": round(mop_kg_ha * area_ha, 1),
+            "urea_46_0_0": _prod_kg(dap_plan, "urea", "exact_application_farm_kg") if not use_ssp else _prod_kg(primary_plan, "urea", "exact_application_farm_kg"),
+            "dap_18_46_0": _prod_kg(dap_plan, "dap", "exact_application_farm_kg"),
+            "mop_0_0_60": _prod_kg(primary_plan, "mop", "exact_application_farm_kg"),
         },
         "bags_50kg_total_farm": {
-            "urea_bags": math.ceil((urea_kg_ha * area_ha) / 45.0) if urea_kg_ha > 0 else 0,  # 45kg standard Neem-coated Urea bag
-            "dap_bags": math.ceil((dap_kg_ha * area_ha) / 50.0) if dap_kg_ha > 0 else 0,
-            "mop_bags": math.ceil((mop_kg_ha * area_ha) / 50.0) if mop_kg_ha > 0 else 0,
+            "urea_bags": next((r["bags_to_purchase"] for r in (primary_plan if use_ssp else dap_plan)["products"] if r["product_id"] == "urea"), 0),
+            "dap_bags": next((r["bags_to_purchase"] for r in dap_plan["products"] if r["product_id"] == "dap"), 0),
+            "mop_bags": next((r["bags_to_purchase"] for r in primary_plan["products"] if r["product_id"] == "mop"), 0),
         },
         "alternative_p_source": {
             "name": "SSP (0-16-0, also supplies 11% Sulphur + 18% Calcium)",
-            "kg_per_hectare": ssp_alt_kg_ha,
-            "kg_per_acre": round(ssp_alt_kg_ha * ha_to_acre, 1),
-            "note": "If using SSP instead of DAP for oilseeds/pulses, replace DAP N credit with Urea as needed.",
+            "kg_per_hectare": _prod_kg(ssp_plan, "ssp", "kg_per_hectare") if ssp_plan else 0.0,
+            "kg_per_acre": _prod_kg(ssp_plan, "ssp", "kg_per_acre") if ssp_plan else 0.0,
+            "urea_with_ssp_kg_acre": _prod_kg(ssp_plan, "urea", "kg_per_acre") if ssp_plan else 0.0,
+            "note": ssp_plan["rationale"] if ssp_plan else "Not required when P2O5 target is 0.",
         },
-        "split_schedule": splits_out,
+        "split_schedule": sched_res["stages"],
         "calculation_assumptions": assumptions,
-        "warnings": warnings,
-        "source_citation": kb_rule.get("reference", "ICAR / State Agricultural University Package of Practices"),
-        "verification_note": "Verify exact variety & block-level schedule with your local KVK / Agriculture Officer before bulk purchase. Neem-coated Urea bag = 45 kg; DAP/MOP bag = 50 kg.",
+        "warnings": list(dict.fromkeys(warnings)),
+        "source_citation": f"{prof['source_organization']} — {prof['document_title']} ({prof['publication_year']})",
+        "source_metadata": {
+            "source_organization": prof["source_organization"],
+            "document_title": prof["document_title"],
+            "publication_year": prof["publication_year"],
+            "page_table_ref": prof["page_table_ref"],
+            "source_url": prof["source_url"],
+            "applicability_conditions": prof["applicability_conditions"],
+            "verification_status": prof["verification_status"],
+            "last_reviewed": prof["last_reviewed"],
+            "rdf_kb_version": kb_meta["rdf_kb_version"],
+            "fertilizers_kb_version": kb_meta["fertilizers_kb_version"],
+        },
+        "verification_note": (
+            "Purchase whole commercial bags as shown, but apply ONLY the exact calculated kg dose. "
+            "Neem-coated Urea = 45 kg/bag; DAP/MOP/SSP/NPK complexes = 50 kg/bag. Confirm block-level recommendations with your local KVK."
+        ),
     }
