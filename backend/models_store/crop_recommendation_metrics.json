@@ -1,6 +1,6 @@
 {
-  "model_version": "2.0.0",
-  "trained_at": "2026-11-26T18:05:49+00:00",
+  "model_version": "2.1.0",
+  "trained_at": "2026-11-26T19:11:21+00:00",
   "selected_model": "RandomForest (Baseline)",
   "calibration": "Sigmoid (Platt) 5-fold CalibratedClassifierCV",
   "dataset": "Crop_recommendation.csv",
@@ -8,7 +8,10 @@
     "raw_rows": 2200,
     "clean_rows": 2200,
     "exact_duplicates_removed": 0,
+    "feature_duplicates": 0,
     "near_duplicate_rows_detected": 0,
+    "min_class_count": 100,
+    "max_class_count": 100,
     "dataset_type": "synthetic_agronomic_benchmark",
     "warning": "Crop_recommendation.csv is a clean synthetic benchmark without Indian state, district, season, or soil-texture columns. High holdout accuracy (95-99%) does NOT equal real-world Indian farm accuracy."
   },
@@ -44,9 +47,11 @@
   "test_macro_f1": 0.9932,
   "test_log_loss": 0.0833,
   "test_brier_multiclass": 0.0138,
+  "test_ece": 0.0686,
   "cv5_accuracy_mean": 0.9943,
   "cv5_accuracy_std": 0.0048,
   "regime_group_cv_macro_f1": 0.5057,
+  "within_crop_regime_extrapolation_f1": 0.9943,
   "model_comparison": [
     {
       "model": "RandomForest (Baseline)",
@@ -54,12 +59,14 @@
       "cv5_accuracy_std": 0.0048,
       "cv5_macro_f1": 0.9943,
       "regime_group_cv_macro_f1": 0.5057,
+      "within_crop_regime_extrapolation_f1": 0.9943,
       "test_accuracy": 0.9932,
       "test_precision_macro": 0.9935,
       "test_recall_macro": 0.9932,
       "test_macro_f1": 0.9932,
       "test_log_loss": 0.0833,
-      "test_brier_multiclass": 0.0138
+      "test_brier_multiclass": 0.0138,
+      "test_ece": 0.0686
     },
     {
       "model": "ExtraTrees",
@@ -67,40 +74,180 @@
       "cv5_accuracy_std": 0.0039,
       "cv5_macro_f1": 0.9926,
       "regime_group_cv_macro_f1": 0.466,
+      "within_crop_regime_extrapolation_f1": 0.9914,
       "test_accuracy": 0.9955,
       "test_precision_macro": 0.9957,
       "test_recall_macro": 0.9955,
       "test_macro_f1": 0.9955,
       "test_log_loss": 0.0848,
-      "test_brier_multiclass": 0.0138
-    },
-    {
-      "model": "HistGradientBoosting",
-      "cv5_accuracy_mean": 0.9926,
-      "cv5_accuracy_std": 0.0039,
-      "cv5_macro_f1": 0.9926,
-      "regime_group_cv_macro_f1": 0.4323,
-      "test_accuracy": 0.9864,
-      "test_precision_macro": 0.9878,
-      "test_recall_macro": 0.9864,
-      "test_macro_f1": 0.9862,
-      "test_log_loss": 0.1092,
-      "test_brier_multiclass": 0.022
+      "test_brier_multiclass": 0.0138,
+      "test_ece": 0.0727
     },
     {
       "model": "XGBoost",
-      "cv5_accuracy_mean": 0.9938,
-      "cv5_accuracy_std": 0.0033,
-      "cv5_macro_f1": 0.9937,
-      "regime_group_cv_macro_f1": 0.3629,
+      "cv5_accuracy_mean": 0.9955,
+      "cv5_accuracy_std": 0.0046,
+      "cv5_macro_f1": 0.9954,
+      "regime_group_cv_macro_f1": 0.3576,
+      "within_crop_regime_extrapolation_f1": 0.9886,
       "test_accuracy": 0.9909,
       "test_precision_macro": 0.9919,
       "test_recall_macro": 0.9909,
       "test_macro_f1": 0.991,
-      "test_log_loss": 0.0944,
-      "test_brier_multiclass": 0.0164
+      "test_log_loss": 0.0937,
+      "test_brier_multiclass": 0.0168,
+      "test_ece": 0.0712
+    },
+    {
+      "model": "HistGradientBoosting",
+      "cv5_accuracy_mean": 0.9932,
+      "cv5_accuracy_std": 0.0043,
+      "cv5_macro_f1": 0.9932,
+      "regime_group_cv_macro_f1": 0.409,
+      "within_crop_regime_extrapolation_f1": 0.9473,
+      "test_accuracy": 0.9864,
+      "test_precision_macro": 0.9878,
+      "test_recall_macro": 0.9864,
+      "test_macro_f1": 0.9862,
+      "test_log_loss": 0.1113,
+      "test_brier_multiclass": 0.023,
+      "test_ece": 0.0841
     }
   ],
+  "per_class_metrics": {
+    "apple": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0,
+      "support": 20
+    },
+    "banana": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0,
+      "support": 20
+    },
+    "blackgram": {
+      "precision": 1.0,
+      "recall": 0.95,
+      "f1_score": 0.9744,
+      "support": 20
+    },
+    "chickpea": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0,
+      "support": 20
+    },
+    "coconut": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0,
+      "support": 20
+    },
+    "coffee": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0,
+      "support": 20
+    },
+    "cotton": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0,
+      "support": 20
+    },
+    "grapes": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0,
+      "support": 20
+    },
+    "jute": {
+      "precision": 0.9524,
+      "recall": 1.0,
+      "f1_score": 0.9756,
+      "support": 20
+    },
+    "kidneybeans": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0,
+      "support": 20
+    },
+    "lentil": {
+      "precision": 1.0,
+      "recall": 0.95,
+      "f1_score": 0.9744,
+      "support": 20
+    },
+    "maize": {
+      "precision": 0.9524,
+      "recall": 1.0,
+      "f1_score": 0.9756,
+      "support": 20
+    },
+    "mango": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0,
+      "support": 20
+    },
+    "mothbeans": {
+      "precision": 0.9524,
+      "recall": 1.0,
+      "f1_score": 0.9756,
+      "support": 20
+    },
+    "mungbean": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0,
+      "support": 20
+    },
+    "muskmelon": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0,
+      "support": 20
+    },
+    "orange": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0,
+      "support": 20
+    },
+    "papaya": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0,
+      "support": 20
+    },
+    "pigeonpeas": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0,
+      "support": 20
+    },
+    "pomegranate": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0,
+      "support": 20
+    },
+    "rice": {
+      "precision": 1.0,
+      "recall": 0.95,
+      "f1_score": 0.9744,
+      "support": 20
+    },
+    "watermelon": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0,
+      "support": 20
+    }
+  },
   "feature_importance": {
     "N": 0.1033,
     "P": 0.152,
@@ -666,21 +813,54 @@
       ]
     ]
   },
+  "ood_validation": {
+    "in_distribution_false_positive_rate": 0.0,
+    "synthetic_extreme_ood_detection_rate": 1.0,
+    "z_threshold": 2.6
+  },
   "real_world_des_validation": {
     "dataset": "unified_india_apy.csv (Real DES District Crop Records)",
-    "task": "Predict dominant cultivated crop per (state, district, season, year) across top 25 crops",
+    "task": "Predict dominant cultivated crop per (state, district, season, year) across top 25 crops using spatial coordinates + training-only state-season priors",
     "geographic_holdout_unseen_districts": {
-      "rows_train": 39786,
-      "rows_test": 10109,
-      "accuracy": 0.4285,
-      "macro_f1": 0.2345
+      "selected_model": "ExtraTrees",
+      "rows_train": 39379,
+      "rows_test": 10516,
+      "districts_train": 564,
+      "districts_test_unseen": 141,
+      "accuracy": 0.6891,
+      "macro_f1": 0.4556,
+      "weighted_f1": 0.7093,
+      "top3_accuracy": 0.9265,
+      "group_cv_leaderboard": [
+        {
+          "model": "ExtraTrees",
+          "group_cv_accuracy": 0.7014,
+          "group_cv_macro_f1": 0.5153
+        },
+        {
+          "model": "XGBoost",
+          "group_cv_accuracy": 0.7373,
+          "group_cv_macro_f1": 0.5105
+        },
+        {
+          "model": "RandomForest (Baseline)",
+          "group_cv_accuracy": 0.7228,
+          "group_cv_macro_f1": 0.5078
+        },
+        {
+          "model": "HistGradientBoosting",
+          "group_cv_accuracy": 0.7071,
+          "group_cv_macro_f1": 0.4532
+        }
+      ]
     },
     "temporal_holdout_unseen_years": {
       "rows_train": 44827,
       "rows_test": 5068,
-      "accuracy": 0.8445,
-      "macro_f1": 0.7175
+      "cutoff_year": 2018,
+      "accuracy": 0.7903,
+      "macro_f1": 0.638
     }
   },
-  "note": "Benchmark metrics are on Crop_recommendation.csv (synthetic/clean). Real-world farm accuracy depends on soil test quality, micro-climate, and agronomic constraints. See real_world_des_validation for geographic & temporal holdout performance on DES records."
+  "note": "Benchmark metrics are on Crop_recommendation.csv (synthetic/clean). Cluster-holdout F1 drops because KMeans clusters isolate entire crops from training folds; within_crop_regime_extrapolation_f1 tests unseen thermal-moisture extremes with all 22 classes present. Real-world DES geographic holdout uses spatial district coordinates and training-only state-season priors."
 }
