@@ -7,6 +7,8 @@ const SAAS_T = {
   "nav.groupTools": ["AI Decision Engines", "AI निर्णय उपकरण", "AI నిర్ణయ సాధనాలు"],
   "nav.groupEcon": ["Economics & Policy", "अर्थशास्त्र और योजनाएँ", "ఆర్థిక & పథకాలు"],
   "nav.groupSystem": ["Workspace", "कार्यक्षेत्र", "వర్క్‌స్పేస్"],
+  "nav.schemes": ["Govt. Schemes", "सरकारी योजनाएँ", "ప్రభుత్వ పథకాలు"],
+  "nav.coverage": ["Data Coverage", "डेटा कवरेज", "డేటా కవరేజ్"],
   "nav.searchPlaceholder": ["Search modules, crops, regions…", "मॉड्यूल, फसल, क्षेत्र खोजें…", "మాడ్యూల్స్, పంటలు, ప్రాంతాలు వెతకండి…"],
   "nav.themeLight": ["Light mode", "लाइट मोड", "లైట్ మోడ్"],
   "nav.themeDark": ["Dark mode", "डार्क मोड", "డార్క్ మోడ్"],

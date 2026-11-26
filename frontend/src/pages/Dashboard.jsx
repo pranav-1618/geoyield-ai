@@ -169,6 +169,13 @@ export default function Dashboard() {
               >
                 <Link to="/yield-prediction">{t("nav.yield")}</Link>
               </Button>
+              <Button
+                asChild
+                variant="outline"
+                className="border-white/25 bg-white/10 text-white hover:bg-white/20 hover:text-white"
+              >
+                <Link to="/data-coverage">Data Coverage</Link>
+              </Button>
             </div>
           </div>
         </section>

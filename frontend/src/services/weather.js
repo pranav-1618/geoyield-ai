@@ -1,32 +1,49 @@
-// Live weather from Open-Meteo (free, no API key, needs internet). Only used to pre-fill the weather fields.
-async function getJson(url) {
-  const r = await fetch(url);
-  if (!r.ok) throw new Error("HTTP " + r.status);
-  return r.json();
-}
-
-async function locate(name, state) {
-  const d = await getJson("https://geocoding-api.open-meteo.com/v1/search?name=" + encodeURIComponent(name) + "&count=10&language=en&format=json");
-  const inIndia = (d.results || []).filter((x) => x.country_code === "IN");
-  return inIndia.find((x) => state && x.admin1 === state) || inIndia[0] || null;
-}
+import { api } from "./api.js";
 
 const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
 
-// Returns { temperature, humidity, rainfall, place }. rainfall = total of the last 30 days (mm).
-export async function fetchWeather(district, state) {
-  let hit = null;
-  if (district) hit = await locate(district, state);
-  if (!hit && state) hit = await locate(state, state);
-  if (!hit) throw new Error("place not found");
-  const w = await getJson(
-    "https://api.open-meteo.com/v1/forecast?latitude=" + hit.latitude + "&longitude=" + hit.longitude +
-    "&current=temperature_2m,relative_humidity_2m&daily=precipitation_sum&past_days=30&forecast_days=1&timezone=auto");
-  const past = (w.daily?.precipitation_sum || []).slice(0, 30).reduce((a, b) => a + (b || 0), 0);
+/**
+ * Fetch 3-tier Climate Intelligence from the backend for verified farm/district/state coordinates:
+ * 1) Live Weather + 24h / 30d rain (Open-Meteo current)
+ * 2) 16-day Operational Forecast & dry/heat/extreme-weather risks (Open-Meteo forecast)
+ * 3) Historical Seasonal & Monthly Climatology (NASA POWER AG)
+ */
+export async function fetchClimateIntelligence({ state, district, season, latitude, longitude }) {
+  if (!state) {
+    throw new Error("Select a State / Union Territory first before fetching weather.");
+  }
+  return api.climateSummary({ state, district, season, latitude, longitude });
+}
+
+/**
+ * Pre-fill form weather inputs from coordinate-verified Climate Intelligence, while keeping
+ * historical seasonal normal rainfall strictly distinct from recent 30-day observed rain.
+ */
+export async function fetchWeather(district, state, season, latitude, longitude) {
+  const climate = await fetchClimateIntelligence({ state, district, season, latitude, longitude });
+  const live = climate.live || {};
+  const hist = climate.historical || {};
+  const selHist = hist.selected_season_climate || {};
+  const recCl = climate.recommended_crop_climate || {};
+  const loc = climate.location || {};
+
+  const temp = (live.status === "available" ? live.temperature_c : null) ?? recCl.temperature_c ?? selHist.avg_temp_c ?? null;
+  const hum = (live.status === "available" ? live.humidity_pct : null) ?? recCl.humidity_pct ?? selHist.avg_humidity_pct ?? null;
+  const seasonalRain = recCl.seasonal_rainfall_mm ?? selHist.seasonal_rainfall_mm ?? null;
+  const recentRain30d = live.status === "available" ? live.rainfall_30d_mm : null;
+
+  if (temp === null && hum === null) {
+    throw new Error(live.reason || hist.reason || "Weather services temporarily unavailable. Enter values manually.");
+  }
+
   return {
-    temperature: clamp(Math.round(w.current.temperature_2m * 10) / 10, 0, 55),
-    humidity: clamp(Math.round(w.current.relative_humidity_2m), 0, 100),
-    rainfall: clamp(Math.round(past * 10) / 10, 0, 500),
-    place: hit.name + (hit.admin1 ? ", " + hit.admin1 : ""),
+    temperature: temp !== null ? clamp(Math.round(temp * 10) / 10, -10, 55) : "",
+    humidity: hum !== null ? clamp(Math.round(hum), 0, 100) : "",
+    // Prefer monthly/seasonal benchmark rainfall for model scale while separating full seasonal normal
+    rainfall: recentRain30d !== null && recentRain30d !== undefined ? Math.round(recentRain30d * 10) / 10 : recCl.monthly_avg_rainfall_mm ?? "",
+    seasonal_rainfall_mm: seasonalRain,
+    rainfall_last_30d_mm: recentRain30d,
+    place: loc.place_label || [loc.district, loc.state].filter(Boolean).join(", ") || [district, state].filter(Boolean).join(", "),
+    climate,
   };
 }

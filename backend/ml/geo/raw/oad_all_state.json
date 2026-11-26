@@ -1,0 +1,1223 @@
+[
+  {
+    "id": "IN01",
+    "level": 1,
+    "level_name": {
+      "local": "राज्य/केंद्र शासित प्रदेश",
+      "en": "State/UT"
+    },
+    "name": {
+      "local": "लक्षद्वीप",
+      "en": "Lakshadweep",
+      "slug": "lakshadweep-in01"
+    },
+    "code": {
+      "id": "IN01",
+      "iso": null
+    },
+    "parent": null,
+    "ancestors": [],
+    "children_count": {
+      "district": 1
+    },
+    "zip_codes": [],
+    "geo": {
+      "lat": "11.277",
+      "lon": "74.043"
+    },
+    "metadata": {},
+    "source": {
+      "name": "Open Admin Data",
+      "url": "https://openadmindata.org/in/states/lakshadweep-in01/",
+      "api": "https://openadmindata.org/api/in/"
+    }
+  },
+  {
+    "id": "IN02",
+    "level": 1,
+    "level_name": {
+      "local": "राज्य/केंद्र शासित प्रदेश",
+      "en": "State/UT"
+    },
+    "name": {
+      "local": "चंडीगढ़",
+      "en": "Chandigarh",
+      "slug": "chandigarh-in02"
+    },
+    "code": {
+      "id": "IN02",
+      "iso": null
+    },
+    "parent": null,
+    "ancestors": [],
+    "children_count": {
+      "district": 1
+    },
+    "zip_codes": [],
+    "geo": {
+      "lat": "30.728",
+      "lon": "76.778"
+    },
+    "metadata": {},
+    "source": {
+      "name": "Open Admin Data",
+      "url": "https://openadmindata.org/in/states/chandigarh-in02/",
+      "api": "https://openadmindata.org/api/in/"
+    }
+  },
+  {
+    "id": "IN03",
+    "level": 1,
+    "level_name": {
+      "local": "राज्य/केंद्र शासित प्रदेश",
+      "en": "State/UT"
+    },
+    "name": {
+      "local": "दिल्ली",
+      "en": "Delhi",
+      "slug": "delhi-in03"
+    },
+    "code": {
+      "id": "IN03",
+      "iso": null
+    },
+    "parent": null,
+    "ancestors": [],
+    "children_count": {
+      "district": 9
+    },
+    "zip_codes": [],
+    "geo": {
+      "lat": "28.666",
+      "lon": "77.115"
+    },
+    "metadata": {},
+    "source": {
+      "name": "Open Admin Data",
+      "url": "https://openadmindata.org/in/states/delhi-in03/",
+      "api": "https://openadmindata.org/api/in/"
+    }
+  },
+  {
+    "id": "IN04",
+    "level": 1,
+    "level_name": {
+      "local": "राज्य/केंद्र शासित प्रदेश",
+      "en": "State/UT"
+    },
+    "name": {
+      "local": "हिमाचल प्रदेश",
+      "en": "Himachal Pradesh",
+      "slug": "himachal-pradesh-in04"
+    },
+    "code": {
+      "id": "IN04",
+      "iso": null
+    },
+    "parent": null,
+    "ancestors": [],
+    "children_count": {
+      "district": 11
+    },
+    "zip_codes": [],
+    "geo": {
+      "lat": "31.904",
+      "lon": "77.271"
+    },
+    "metadata": {},
+    "source": {
+      "name": "Open Admin Data",
+      "url": "https://openadmindata.org/in/states/himachal-pradesh-in04/",
+      "api": "https://openadmindata.org/api/in/"
+    }
+  },
+  {
+    "id": "IN05",
+    "level": 1,
+    "level_name": {
+      "local": "राज्य/केंद्र शासित प्रदेश",
+      "en": "State/UT"
+    },
+    "name": {
+      "local": "हरियाणा",
+      "en": "Haryana",
+      "slug": "haryana-in05"
+    },
+    "code": {
+      "id": "IN05",
+      "iso": null
+    },
+    "parent": null,
+    "ancestors": [],
+    "children_count": {
+      "district": 21
+    },
+    "zip_codes": [],
+    "geo": {
+      "lat": "29.143",
+      "lon": "76.343"
+    },
+    "metadata": {},
+    "source": {
+      "name": "Open Admin Data",
+      "url": "https://openadmindata.org/in/states/haryana-in05/",
+      "api": "https://openadmindata.org/api/in/"
+    }
+  },
+  {
+    "id": "IN06",
+    "level": 1,
+    "level_name": {
+      "local": "राज्य/केंद्र शासित प्रदेश",
+      "en": "State/UT"
+    },
+    "name": {
+      "local": "आन्ध्र प्रदेश",
+      "en": "Andhra Pradesh",
+      "slug": "andhra-pradesh-in06"
+    },
+    "code": {
+      "id": "IN06",
+      "iso": null
+    },
+    "parent": null,
+    "ancestors": [],
+    "children_count": {
+      "district": 15
+    },
+    "zip_codes": [],
+    "geo": {
+      "lat": "14.762",
+      "lon": "78.875"
+    },
+    "metadata": {},
+    "source": {
+      "name": "Open Admin Data",
+      "url": "https://openadmindata.org/in/states/andhra-pradesh-in06/",
+      "api": "https://openadmindata.org/api/in/"
+    }
+  },
+  {
+    "id": "IN07",
+    "level": 1,
+    "level_name": {
+      "local": "राज्य/केंद्र शासित प्रदेश",
+      "en": "State/UT"
+    },
+    "name": {
+      "local": "केरल",
+      "en": "Kerala",
+      "slug": "kerala-in07"
+    },
+    "code": {
+      "id": "IN07",
+      "iso": null
+    },
+    "parent": null,
+    "ancestors": [],
+    "children_count": {
+      "district": 15
+    },
+    "zip_codes": [],
+    "geo": {
+      "lat": "9.791",
+      "lon": "76.747"
+    },
+    "metadata": {},
+    "source": {
+      "name": "Open Admin Data",
+      "url": "https://openadmindata.org/in/states/kerala-in07/",
+      "api": "https://openadmindata.org/api/in/"
+    }
+  },
+  {
+    "id": "IN08",
+    "level": 1,
+    "level_name": {
+      "local": "राज्य/केंद्र शासित प्रदेश",
+      "en": "State/UT"
+    },
+    "name": {
+      "local": "ओडिशा",
+      "en": "Odisha",
+      "slug": "odisha-in08"
+    },
+    "code": {
+      "id": "IN08",
+      "iso": null
+    },
+    "parent": null,
+    "ancestors": [],
+    "children_count": {
+      "district": 30
+    },
+    "zip_codes": [],
+    "geo": {
+      "lat": "20.776",
+      "lon": "84.638"
+    },
+    "metadata": {},
+    "source": {
+      "name": "Open Admin Data",
+      "url": "https://openadmindata.org/in/states/odisha-in08/",
+      "api": "https://openadmindata.org/api/in/"
+    }
+  },
+  {
+    "id": "IN09",
+    "level": 1,
+    "level_name": {
+      "local": "राज्य/केंद्र शासित प्रदेश",
+      "en": "State/UT"
+    },
+    "name": {
+      "local": "Dadra and Nagar Haveli",
+      "en": "Dadra and Nagar Haveli",
+      "slug": "dadra-and-nagar-haveli-in09"
+    },
+    "code": {
+      "id": "IN09",
+      "iso": null
+    },
+    "parent": null,
+    "ancestors": [],
+    "children_count": {
+      "district": 1
+    },
+    "zip_codes": [],
+    "geo": {
+      "lat": "20.242",
+      "lon": "73.017"
+    },
+    "metadata": {},
+    "source": {
+      "name": "Open Admin Data",
+      "url": "https://openadmindata.org/in/states/dadra-and-nagar-haveli-in09/",
+      "api": "https://openadmindata.org/api/in/"
+    }
+  },
+  {
+    "id": "IN10",
+    "level": 1,
+    "level_name": {
+      "local": "राज्य/केंद्र शासित प्रदेश",
+      "en": "State/UT"
+    },
+    "name": {
+      "local": "कर्नाटक",
+      "en": "Karnataka",
+      "slug": "karnataka-in10"
+    },
+    "code": {
+      "id": "IN10",
+      "iso": null
+    },
+    "parent": null,
+    "ancestors": [],
+    "children_count": {
+      "district": 29
+    },
+    "zip_codes": [],
+    "geo": {
+      "lat": "14.882",
+      "lon": "75.575"
+    },
+    "metadata": {},
+    "source": {
+      "name": "Open Admin Data",
+      "url": "https://openadmindata.org/in/states/karnataka-in10/",
+      "api": "https://openadmindata.org/api/in/"
+    }
+  },
+  {
+    "id": "IN11",
+    "level": 1,
+    "level_name": {
+      "local": "राज्य/केंद्र शासित प्रदेश",
+      "en": "State/UT"
+    },
+    "name": {
+      "local": "महाराष्ट्र",
+      "en": "Maharashtra",
+      "slug": "maharashtra-in11"
+    },
+    "code": {
+      "id": "IN11",
+      "iso": null
+    },
+    "parent": null,
+    "ancestors": [],
+    "children_count": {
+      "district": 33
+    },
+    "zip_codes": [],
+    "geo": {
+      "lat": "19.406",
+      "lon": "75.702"
+    },
+    "metadata": {},
+    "source": {
+      "name": "Open Admin Data",
+      "url": "https://openadmindata.org/in/states/maharashtra-in11/",
+      "api": "https://openadmindata.org/api/in/"
+    }
+  },
+  {
+    "id": "IN12",
+    "level": 1,
+    "level_name": {
+      "local": "राज्य/केंद्र शासित प्रदेश",
+      "en": "State/UT"
+    },
+    "name": {
+      "local": "अण्डमान और निकोबार द्वीपसमूह",
+      "en": "Andaman and Nicobar Islands",
+      "slug": "andaman-and-nicobar-islands-in12"
+    },
+    "code": {
+      "id": "IN12",
+      "iso": null
+    },
+    "parent": null,
+    "ancestors": [],
+    "children_count": {
+      "district": 3
+    },
+    "zip_codes": [],
+    "geo": {
+      "lat": "13.214",
+      "lon": "92.943"
+    },
+    "metadata": {},
+    "source": {
+      "name": "Open Admin Data",
+      "url": "https://openadmindata.org/in/states/andaman-and-nicobar-islands-in12/",
+      "api": "https://openadmindata.org/api/in/"
+    }
+  },
+  {
+    "id": "IN13",
+    "level": 1,
+    "level_name": {
+      "local": "राज्य/केंद्र शासित प्रदेश",
+      "en": "State/UT"
+    },
+    "name": {
+      "local": "असम",
+      "en": "Assam",
+      "slug": "assam-in13"
+    },
+    "code": {
+      "id": "IN13",
+      "iso": null
+    },
+    "parent": null,
+    "ancestors": [],
+    "children_count": {
+      "district": 27
+    },
+    "zip_codes": [],
+    "geo": {
+      "lat": "26.273",
+      "lon": "92.877"
+    },
+    "metadata": {},
+    "source": {
+      "name": "Open Admin Data",
+      "url": "https://openadmindata.org/in/states/assam-in13/",
+      "api": "https://openadmindata.org/api/in/"
+    }
+  },
+  {
+    "id": "IN14",
+    "level": 1,
+    "level_name": {
+      "local": "राज्य/केंद्र शासित प्रदेश",
+      "en": "State/UT"
+    },
+    "name": {
+      "local": "मणिपुर",
+      "en": "Manipur",
+      "slug": "manipur-in14"
+    },
+    "code": {
+      "id": "IN14",
+      "iso": null
+    },
+    "parent": null,
+    "ancestors": [],
+    "children_count": {
+      "district": 9
+    },
+    "zip_codes": [],
+    "geo": {
+      "lat": "24.65",
+      "lon": "93.81"
+    },
+    "metadata": {},
+    "source": {
+      "name": "Open Admin Data",
+      "url": "https://openadmindata.org/in/states/manipur-in14/",
+      "api": "https://openadmindata.org/api/in/"
+    }
+  },
+  {
+    "id": "IN15",
+    "level": 1,
+    "level_name": {
+      "local": "राज्य/केंद्र शासित प्रदेश",
+      "en": "State/UT"
+    },
+    "name": {
+      "local": "नागालैण्ड",
+      "en": "Nagaland",
+      "slug": "nagaland-in15"
+    },
+    "code": {
+      "id": "IN15",
+      "iso": null
+    },
+    "parent": null,
+    "ancestors": [],
+    "children_count": {
+      "district": 11
+    },
+    "zip_codes": [],
+    "geo": {
+      "lat": "26.099",
+      "lon": "94.564"
+    },
+    "metadata": {},
+    "source": {
+      "name": "Open Admin Data",
+      "url": "https://openadmindata.org/in/states/nagaland-in15/",
+      "api": "https://openadmindata.org/api/in/"
+    }
+  },
+  {
+    "id": "IN16",
+    "level": 1,
+    "level_name": {
+      "local": "राज्य/केंद्र शासित प्रदेश",
+      "en": "State/UT"
+    },
+    "name": {
+      "local": "मेघालय",
+      "en": "Meghalaya",
+      "slug": "meghalaya-in16"
+    },
+    "code": {
+      "id": "IN16",
+      "iso": null
+    },
+    "parent": null,
+    "ancestors": [],
+    "children_count": {
+      "district": 7
+    },
+    "zip_codes": [],
+    "geo": {
+      "lat": "25.5",
+      "lon": "91.457"
+    },
+    "metadata": {},
+    "source": {
+      "name": "Open Admin Data",
+      "url": "https://openadmindata.org/in/states/meghalaya-in16/",
+      "api": "https://openadmindata.org/api/in/"
+    }
+  },
+  {
+    "id": "IN17",
+    "level": 1,
+    "level_name": {
+      "local": "राज्य/केंद्र शासित प्रदेश",
+      "en": "State/UT"
+    },
+    "name": {
+      "local": "पंजाब",
+      "en": "Punjab",
+      "slug": "punjab-in17"
+    },
+    "code": {
+      "id": "IN17",
+      "iso": null
+    },
+    "parent": null,
+    "ancestors": [],
+    "children_count": {
+      "district": 20
+    },
+    "zip_codes": [],
+    "geo": {
+      "lat": "30.754",
+      "lon": "75.522"
+    },
+    "metadata": {},
+    "source": {
+      "name": "Open Admin Data",
+      "url": "https://openadmindata.org/in/states/punjab-in17/",
+      "api": "https://openadmindata.org/api/in/"
+    }
+  },
+  {
+    "id": "IN18",
+    "level": 1,
+    "level_name": {
+      "local": "राज्य/केंद्र शासित प्रदेश",
+      "en": "State/UT"
+    },
+    "name": {
+      "local": "राजस्थान",
+      "en": "Rajasthan",
+      "slug": "rajasthan-in18"
+    },
+    "code": {
+      "id": "IN18",
+      "iso": null
+    },
+    "parent": null,
+    "ancestors": [],
+    "children_count": {
+      "district": 33
+    },
+    "zip_codes": [],
+    "geo": {
+      "lat": "26.951",
+      "lon": "73.787"
+    },
+    "metadata": {},
+    "source": {
+      "name": "Open Admin Data",
+      "url": "https://openadmindata.org/in/states/rajasthan-in18/",
+      "api": "https://openadmindata.org/api/in/"
+    }
+  },
+  {
+    "id": "IN19",
+    "level": 1,
+    "level_name": {
+      "local": "राज्य/केंद्र शासित प्रदेश",
+      "en": "State/UT"
+    },
+    "name": {
+      "local": "उत्तर प्रदेश",
+      "en": "Uttar Pradesh",
+      "slug": "uttar-pradesh-in19"
+    },
+    "code": {
+      "id": "IN19",
+      "iso": null
+    },
+    "parent": null,
+    "ancestors": [],
+    "children_count": {
+      "district": 69
+    },
+    "zip_codes": [],
+    "geo": {
+      "lat": "26.88",
+      "lon": "80.57"
+    },
+    "metadata": {},
+    "source": {
+      "name": "Open Admin Data",
+      "url": "https://openadmindata.org/in/states/uttar-pradesh-in19/",
+      "api": "https://openadmindata.org/api/in/"
+    }
+  },
+  {
+    "id": "IN20",
+    "level": 1,
+    "level_name": {
+      "local": "राज्य/केंद्र शासित प्रदेश",
+      "en": "State/UT"
+    },
+    "name": {
+      "local": "उत्तराखण्ड",
+      "en": "Uttarakhand",
+      "slug": "uttarakhand-in20"
+    },
+    "code": {
+      "id": "IN20",
+      "iso": null
+    },
+    "parent": null,
+    "ancestors": [],
+    "children_count": {
+      "district": 13
+    },
+    "zip_codes": [],
+    "geo": {
+      "lat": "30.217",
+      "lon": "79.233"
+    },
+    "metadata": {},
+    "source": {
+      "name": "Open Admin Data",
+      "url": "https://openadmindata.org/in/states/uttarakhand-in20/",
+      "api": "https://openadmindata.org/api/in/"
+    }
+  },
+  {
+    "id": "IN21",
+    "level": 1,
+    "level_name": {
+      "local": "राज्य/केंद्र शासित प्रदेश",
+      "en": "State/UT"
+    },
+    "name": {
+      "local": "झारखण्ड",
+      "en": "Jharkhand",
+      "slug": "jharkhand-in21"
+    },
+    "code": {
+      "id": "IN21",
+      "iso": null
+    },
+    "parent": null,
+    "ancestors": [],
+    "children_count": {
+      "district": 24
+    },
+    "zip_codes": [],
+    "geo": {
+      "lat": "23.664",
+      "lon": "85.144"
+    },
+    "metadata": {},
+    "source": {
+      "name": "Open Admin Data",
+      "url": "https://openadmindata.org/in/states/jharkhand-in21/",
+      "api": "https://openadmindata.org/api/in/"
+    }
+  },
+  {
+    "id": "IN22",
+    "level": 1,
+    "level_name": {
+      "local": "राज्य/केंद्र शासित प्रदेश",
+      "en": "State/UT"
+    },
+    "name": {
+      "local": "पश्चिम बंगाल",
+      "en": "West Bengal",
+      "slug": "west-bengal-in22"
+    },
+    "code": {
+      "id": "IN22",
+      "iso": null
+    },
+    "parent": null,
+    "ancestors": [],
+    "children_count": {
+      "district": 19
+    },
+    "zip_codes": [],
+    "geo": {
+      "lat": "23.27",
+      "lon": "87.816"
+    },
+    "metadata": {},
+    "source": {
+      "name": "Open Admin Data",
+      "url": "https://openadmindata.org/in/states/west-bengal-in22/",
+      "api": "https://openadmindata.org/api/in/"
+    }
+  },
+  {
+    "id": "IN23",
+    "level": 1,
+    "level_name": {
+      "local": "राज्य/केंद्र शासित प्रदेश",
+      "en": "State/UT"
+    },
+    "name": {
+      "local": "बिहार",
+      "en": "Bihar",
+      "slug": "bihar-in23"
+    },
+    "code": {
+      "id": "IN23",
+      "iso": null
+    },
+    "parent": null,
+    "ancestors": [],
+    "children_count": {
+      "district": 38
+    },
+    "zip_codes": [],
+    "geo": {
+      "lat": "25.708",
+      "lon": "85.573"
+    },
+    "metadata": {},
+    "source": {
+      "name": "Open Admin Data",
+      "url": "https://openadmindata.org/in/states/bihar-in23/",
+      "api": "https://openadmindata.org/api/in/"
+    }
+  },
+  {
+    "id": "IN24",
+    "level": 1,
+    "level_name": {
+      "local": "राज्य/केंद्र शासित प्रदेश",
+      "en": "State/UT"
+    },
+    "name": {
+      "local": "सिक्किम",
+      "en": "Sikkim",
+      "slug": "sikkim-in24"
+    },
+    "code": {
+      "id": "IN24",
+      "iso": null
+    },
+    "parent": null,
+    "ancestors": [],
+    "children_count": {
+      "district": 4
+    },
+    "zip_codes": [],
+    "geo": {
+      "lat": "27.585",
+      "lon": "88.469"
+    },
+    "metadata": {},
+    "source": {
+      "name": "Open Admin Data",
+      "url": "https://openadmindata.org/in/states/sikkim-in24/",
+      "api": "https://openadmindata.org/api/in/"
+    }
+  },
+  {
+    "id": "IN25",
+    "level": 1,
+    "level_name": {
+      "local": "राज्य/केंद्र शासित प्रदेश",
+      "en": "State/UT"
+    },
+    "name": {
+      "local": "छत्तीसगढ़",
+      "en": "Chhattisgarh",
+      "slug": "chhattisgarh-in25"
+    },
+    "code": {
+      "id": "IN25",
+      "iso": null
+    },
+    "parent": null,
+    "ancestors": [],
+    "children_count": {
+      "district": 18
+    },
+    "zip_codes": [],
+    "geo": {
+      "lat": "21.652",
+      "lon": "81.871"
+    },
+    "metadata": {},
+    "source": {
+      "name": "Open Admin Data",
+      "url": "https://openadmindata.org/in/states/chhattisgarh-in25/",
+      "api": "https://openadmindata.org/api/in/"
+    }
+  },
+  {
+    "id": "IN26",
+    "level": 1,
+    "level_name": {
+      "local": "राज्य/केंद्र शासित प्रदेश",
+      "en": "State/UT"
+    },
+    "name": {
+      "local": "मध्य प्रदेश",
+      "en": "Madhya Pradesh",
+      "slug": "madhya-pradesh-in26"
+    },
+    "code": {
+      "id": "IN26",
+      "iso": null
+    },
+    "parent": null,
+    "ancestors": [],
+    "children_count": {
+      "district": 50
+    },
+    "zip_codes": [],
+    "geo": {
+      "lat": "22.953",
+      "lon": "78.358"
+    },
+    "metadata": {},
+    "source": {
+      "name": "Open Admin Data",
+      "url": "https://openadmindata.org/in/states/madhya-pradesh-in26/",
+      "api": "https://openadmindata.org/api/in/"
+    }
+  },
+  {
+    "id": "IN27",
+    "level": 1,
+    "level_name": {
+      "local": "राज्य/केंद्र शासित प्रदेश",
+      "en": "State/UT"
+    },
+    "name": {
+      "local": "पुदुच्चेरी",
+      "en": "Puducherry",
+      "slug": "puducherry-in27"
+    },
+    "code": {
+      "id": "IN27",
+      "iso": null
+    },
+    "parent": null,
+    "ancestors": [],
+    "children_count": {
+      "district": 2
+    },
+    "zip_codes": [],
+    "geo": {
+      "lat": "10.944",
+      "lon": "79.796"
+    },
+    "metadata": {},
+    "source": {
+      "name": "Open Admin Data",
+      "url": "https://openadmindata.org/in/states/puducherry-in27/",
+      "api": "https://openadmindata.org/api/in/"
+    }
+  },
+  {
+    "id": "IN28",
+    "level": 1,
+    "level_name": {
+      "local": "राज्य/केंद्र शासित प्रदेश",
+      "en": "State/UT"
+    },
+    "name": {
+      "local": "तमिलनाडु",
+      "en": "Tamil Nadu",
+      "slug": "tamil-nadu-in28"
+    },
+    "code": {
+      "id": "IN28",
+      "iso": null
+    },
+    "parent": null,
+    "ancestors": [],
+    "children_count": {
+      "district": 32
+    },
+    "zip_codes": [],
+    "geo": {
+      "lat": "11.052",
+      "lon": "78.409"
+    },
+    "metadata": {},
+    "source": {
+      "name": "Open Admin Data",
+      "url": "https://openadmindata.org/in/states/tamil-nadu-in28/",
+      "api": "https://openadmindata.org/api/in/"
+    }
+  },
+  {
+    "id": "IN29",
+    "level": 1,
+    "level_name": {
+      "local": "राज्य/केंद्र शासित प्रदेश",
+      "en": "State/UT"
+    },
+    "name": {
+      "local": "गुजरात",
+      "en": "Gujarat",
+      "slug": "gujarat-in29"
+    },
+    "code": {
+      "id": "IN29",
+      "iso": null
+    },
+    "parent": null,
+    "ancestors": [],
+    "children_count": {
+      "district": 26
+    },
+    "zip_codes": [],
+    "geo": {
+      "lat": "23.362",
+      "lon": "71.649"
+    },
+    "metadata": {},
+    "source": {
+      "name": "Open Admin Data",
+      "url": "https://openadmindata.org/in/states/gujarat-in29/",
+      "api": "https://openadmindata.org/api/in/"
+    }
+  },
+  {
+    "id": "IN30",
+    "level": 1,
+    "level_name": {
+      "local": "राज्य/केंद्र शासित प्रदेश",
+      "en": "State/UT"
+    },
+    "name": {
+      "local": "गोवा",
+      "en": "Goa",
+      "slug": "goa-in30"
+    },
+    "code": {
+      "id": "IN30",
+      "iso": null
+    },
+    "parent": null,
+    "ancestors": [],
+    "children_count": {
+      "district": 2
+    },
+    "zip_codes": [],
+    "geo": {
+      "lat": "15.353",
+      "lon": "74.104"
+    },
+    "metadata": {},
+    "source": {
+      "name": "Open Admin Data",
+      "url": "https://openadmindata.org/in/states/goa-in30/",
+      "api": "https://openadmindata.org/api/in/"
+    }
+  },
+  {
+    "id": "IN31",
+    "level": 1,
+    "level_name": {
+      "local": "राज्य/केंद्र शासित प्रदेश",
+      "en": "State/UT"
+    },
+    "name": {
+      "local": "अरुणाचल प्रदेश",
+      "en": "Arunachal Pradesh",
+      "slug": "arunachal-pradesh-in31"
+    },
+    "code": {
+      "id": "IN31",
+      "iso": null
+    },
+    "parent": null,
+    "ancestors": [],
+    "children_count": {
+      "district": 16
+    },
+    "zip_codes": [],
+    "geo": {
+      "lat": "28.485",
+      "lon": "94.679"
+    },
+    "metadata": {},
+    "source": {
+      "name": "Open Admin Data",
+      "url": "https://openadmindata.org/in/states/arunachal-pradesh-in31/",
+      "api": "https://openadmindata.org/api/in/"
+    }
+  },
+  {
+    "id": "IN32",
+    "level": 1,
+    "level_name": {
+      "local": "राज्य/केंद्र शासित प्रदेश",
+      "en": "State/UT"
+    },
+    "name": {
+      "local": "मिज़ोरम",
+      "en": "Mizoram",
+      "slug": "mizoram-in32"
+    },
+    "code": {
+      "id": "IN32",
+      "iso": null
+    },
+    "parent": null,
+    "ancestors": [],
+    "children_count": {
+      "district": 8
+    },
+    "zip_codes": [],
+    "geo": {
+      "lat": "23.544",
+      "lon": "92.885"
+    },
+    "metadata": {},
+    "source": {
+      "name": "Open Admin Data",
+      "url": "https://openadmindata.org/in/states/mizoram-in32/",
+      "api": "https://openadmindata.org/api/in/"
+    }
+  },
+  {
+    "id": "IN33",
+    "level": 1,
+    "level_name": {
+      "local": "राज्य/केंद्र शासित प्रदेश",
+      "en": "State/UT"
+    },
+    "name": {
+      "local": "त्रिपुरा",
+      "en": "Tripura",
+      "slug": "tripura-in33"
+    },
+    "code": {
+      "id": "IN33",
+      "iso": null
+    },
+    "parent": null,
+    "ancestors": [],
+    "children_count": {
+      "district": 4
+    },
+    "zip_codes": [],
+    "geo": {
+      "lat": "23.687",
+      "lon": "91.587"
+    },
+    "metadata": {},
+    "source": {
+      "name": "Open Admin Data",
+      "url": "https://openadmindata.org/in/states/tripura-in33/",
+      "api": "https://openadmindata.org/api/in/"
+    }
+  },
+  {
+    "id": "IN34",
+    "level": 1,
+    "level_name": {
+      "local": "राज्य/केंद्र शासित प्रदेश",
+      "en": "State/UT"
+    },
+    "name": {
+      "local": "Daman and Diu",
+      "en": "Daman and Diu",
+      "slug": "daman-and-diu-in34"
+    },
+    "code": {
+      "id": "IN34",
+      "iso": null
+    },
+    "parent": null,
+    "ancestors": [],
+    "children_count": {
+      "district": 2
+    },
+    "zip_codes": [],
+    "geo": {
+      "lat": "20.397",
+      "lon": "72.856"
+    },
+    "metadata": {},
+    "source": {
+      "name": "Open Admin Data",
+      "url": "https://openadmindata.org/in/states/daman-and-diu-in34/",
+      "api": "https://openadmindata.org/api/in/"
+    }
+  },
+  {
+    "id": "IN35",
+    "level": 1,
+    "level_name": {
+      "local": "राज्य/केंद्र शासित प्रदेश",
+      "en": "State/UT"
+    },
+    "name": {
+      "local": "तेलंगाना",
+      "en": "Telangana",
+      "slug": "telangana-in35"
+    },
+    "code": {
+      "id": "IN35",
+      "iso": null
+    },
+    "parent": null,
+    "ancestors": [],
+    "children_count": {
+      "district": 9
+    },
+    "zip_codes": [],
+    "geo": {
+      "lat": "17.794",
+      "lon": "79.03"
+    },
+    "metadata": {},
+    "source": {
+      "name": "Open Admin Data",
+      "url": "https://openadmindata.org/in/states/telangana-in35/",
+      "api": "https://openadmindata.org/api/in/"
+    }
+  },
+  {
+    "id": "IN36",
+    "level": 1,
+    "level_name": {
+      "local": "राज्य/केंद्र शासित प्रदेश",
+      "en": "State/UT"
+    },
+    "name": {
+      "local": "लद्दाख",
+      "en": "Ladakh",
+      "slug": "ladakh-in36"
+    },
+    "code": {
+      "id": "IN36",
+      "iso": null
+    },
+    "parent": null,
+    "ancestors": [],
+    "children_count": {
+      "district": 3
+    },
+    "zip_codes": [],
+    "geo": {
+      "lat": "33.99",
+      "lon": "77.495"
+    },
+    "metadata": {},
+    "source": {
+      "name": "Open Admin Data",
+      "url": "https://openadmindata.org/in/states/ladakh-in36/",
+      "api": "https://openadmindata.org/api/in/"
+    }
+  },
+  {
+    "id": "IN37",
+    "level": 1,
+    "level_name": {
+      "local": "राज्य/केंद्र शासित प्रदेश",
+      "en": "State/UT"
+    },
+    "name": {
+      "local": "जम्मू और कश्मीर",
+      "en": "Jammu and Kashmir",
+      "slug": "jammu-and-kashmir-in37"
+    },
+    "code": {
+      "id": "IN37",
+      "iso": null
+    },
+    "parent": null,
+    "ancestors": [],
+    "children_count": {
+      "district": 20
+    },
+    "zip_codes": [],
+    "geo": {
+      "lat": "33.558",
+      "lon": "75.102"
+    },
+    "metadata": {},
+    "source": {
+      "name": "Open Admin Data",
+      "url": "https://openadmindata.org/in/states/jammu-and-kashmir-in37/",
+      "api": "https://openadmindata.org/api/in/"
+    }
+  }
+]

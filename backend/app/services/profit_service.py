@@ -1,47 +1,77 @@
-"""Profit mode: expected income = predicted yield x price, for several crops side by side.
+"""Farm Profitability, Break-Even & Scenario Analysis Engine (Section 8).
 
-Uses the trained yield model already in the project. Price comes from (1) the farmer, or
-(2) live Agmarknet price when a DATA_GOV_API_KEY is set. Costs are optional; without costs
-the result is only an INCOME estimate, never called profit.
+Features:
+- Connects real yield predictions (and P10/P90 quantile bounds) with typed, live Agmarknet,
+  or imported mandi prices across any Pan-India state & district.
+- Itemized cost breakdown (seeds, fertilizers, pesticides, labour, irrigation, machinery,
+  harvesting, transportation, other) OR flat per-acre/per-hectare cost.
+- Separately attaches official CACP MSP benchmarks with explicit non-guarantee warnings.
+- Computes Best / Base / Worst scenario projections, break-even price (Rs/quintal),
+  break-even yield (qtl/acre), ROI%, profit per acre, and profit per hectare.
 """
-from app.i18n import M, _ as tr3, norm, t
-from app.services import prices, registry, soil_service, yield_service
+from __future__ import annotations
 
-ACRE_PER_HA = 2.471
+from app.i18n import M, _ as tr3, norm, t
+from app.services import coverage_service, geo_service, prices, registry, yield_service
+
+ACRE_PER_HA = 2.47105
 LONG_CROPS = {"Sugarcane", "Banana", "Turmeric", "Ginger", "Tapioca", "Papaya", "Mango", "Grapes"}
 DATA_LAST_YEAR = 2020
 
+COST_CATEGORIES = [
+    "seeds",
+    "fertilizers",
+    "pesticides",
+    "labour",
+    "irrigation",
+    "machinery",
+    "harvesting",
+    "transportation",
+    "other",
+]
+
 M["profit_estimate"] = tr3(
     "This is an estimate of INCOME (yield x price). Your costs are not included, so it is not profit. Type your cost per {unit} to see net profit.",
-    "\u092F\u0939 \u0906\u092F \u0915\u093E \u0905\u0928\u0941\u092E\u093E\u0928 \u0939\u0948 (\u0909\u092A\u091C x \u092D\u093E\u0935)\u0964 \u0906\u092A\u0915\u0940 \u0932\u093E\u0917\u0924 \u0936\u093E\u092E\u093F\u0932 \u0928\u0939\u0940\u0902 \u0939\u0948, \u0907\u0938\u0932\u093F\u090F \u092F\u0939 \u092E\u0941\u0928\u093E\u092B\u093C\u093E \u0928\u0939\u0940\u0902 \u0939\u0948\u0964 \u0936\u0941\u0926\u094D\u0927 \u092E\u0941\u0928\u093E\u092B\u093C\u093E \u0926\u0947\u0916\u0928\u0947 \u0915\u0947 \u0932\u093F\u090F \u092A\u094D\u0930\u0924\u093F {unit} \u0905\u092A\u0928\u0940 \u0932\u093E\u0917\u0924 \u0932\u093F\u0916\u0947\u0902\u0964",
-    "\u0C07\u0C26\u0C3F \u0C06\u0C26\u0C3E\u0C2F \u0C05\u0C02\u0C1A\u0C28\u0C3E (\u0C26\u0C3F\u0C17\u0C41\u0C2C\u0C21\u0C3F x \u0C27\u0C30). \u0C2E\u0C40 \u0C16\u0C30\u0C4D\u0C1A\u0C41\u0C32\u0C41 \u0C15\u0C32\u0C2A\u0C32\u0C47\u0C26\u0C41, \u0C15\u0C3E\u0C2C\u0C1F\u0C4D\u0C1F\u0C3F \u0C07\u0C26\u0C3F \u0C32\u0C3E\u0C2D\u0C02 \u0C15\u0C3E\u0C26\u0C41. \u0C28\u0C3F\u0C15\u0C30 \u0C32\u0C3E\u0C2D\u0C02 \u0C1A\u0C42\u0C21\u0C21\u0C3E\u0C28\u0C3F\u0C15\u0C3F {unit}\u0C15\u0C41 \u0C2E\u0C40 \u0C16\u0C30\u0C4D\u0C1A\u0C41 \u0C28\u0C2E\u0C4B\u0C26\u0C41 \u0C1A\u0C47\u0C2F\u0C02\u0C21\u0C3F.")
+    "यह आय का अनुमान है (उपज x भाव)। आपकी लागत शामिल नहीं है, इसलिए यह मुनाफ़ा नहीं है। शुद्ध मुनाफ़ा देखने के लिए प्रति {unit} अपनी लागत लिखें।",
+    "ఇది ఆదాయ అంచనా (దిగుబడి x ధర). మీ ఖర్చులు కలపలేదు, కాబట్టి ఇది లాభం కాదు. నికర లాభం చూడటానికి {unit}కు మీ ఖర్చు నమోదు చేయండి.",
+)
 M["profit_net"] = tr3(
-    "Net profit = expected income minus the cost you typed. Prices change every day, so check your local mandi before you decide.",
-    "\u0936\u0941\u0926\u094D\u0927 \u092E\u0941\u0928\u093E\u092B\u093C\u093E = \u0905\u092A\u0947\u0915\u094D\u0937\u093F\u0924 \u0906\u092F - \u0906\u092A\u0915\u0940 \u0932\u093F\u0916\u0940 \u0932\u093E\u0917\u0924\u0964 \u092D\u093E\u0935 \u0930\u094B\u091C\u093C \u092C\u0926\u0932\u0924\u0947 \u0939\u0948\u0902, \u0907\u0938\u0932\u093F\u090F \u0928\u093F\u0930\u094D\u0923\u092F \u0938\u0947 \u092A\u0939\u0932\u0947 \u0905\u092A\u0928\u0940 \u0938\u094D\u0925\u093E\u0928\u0940\u092F \u092E\u0902\u0921\u0940 \u092E\u0947\u0902 \u091C\u093E\u0901\u091A\u0947\u0902\u0964",
-    "\u0C28\u0C3F\u0C15\u0C30 \u0C32\u0C3E\u0C2D\u0C02 = \u0C05\u0C02\u0C1A\u0C28\u0C3E \u0C06\u0C26\u0C3E\u0C2F\u0C02 - \u0C2E\u0C40\u0C30\u0C41 \u0C28\u0C2E\u0C4B\u0C26\u0C41 \u0C1A\u0C47\u0C38\u0C3F\u0C28 \u0C16\u0C30\u0C4D\u0C1A\u0C41. \u0C27\u0C30\u0C32\u0C41 \u0C30\u0C4B\u0C1C\u0C42 \u0C2E\u0C3E\u0C30\u0C24\u0C3E\u0C2F\u0C3F, \u0C15\u0C3E\u0C2C\u0C1F\u0C4D\u0C1F\u0C3F \u0C28\u0C3F\u0C30\u0C4D\u0C23\u0C2F\u0C3F\u0C02\u0C1A\u0C47 \u0C2E\u0C41\u0C02\u0C26\u0C41 \u0C2E\u0C40 \u0C38\u0C4D\u0C25\u0C3E\u0C28\u0C3F\u0C15 \u0C2E\u0C02\u0C21\u0C3F\u0C32\u0C4B \u0C1A\u0C42\u0C21\u0C02\u0C21\u0C3F.")
+    "Net profit = expected income minus itemized cultivation costs. Market prices fluctuate daily; verify mandi rates before selling.",
+    "शुद्ध मुनाफ़ा = अपेक्षित आय - कुल खेती लागत। मंडी भाव रोज़ बदलते हैं; बेचने से पहले स्थानीय मंडी में जाँच करें।",
+    "నికర లాభం = అంచనా ఆదాయం - సాగు ఖర్చులు. మార్కెట్ ధరలు రోజురోజుకు మారతాయి; విక్రయించే ముందు స్థానిక మండిలో నిర్ధారించుకోండి.",
+)
 M["profit_costmix"] = tr3(
-    "Costs were typed for only some crops, so the list is ranked by income, not by net profit.",
-    "\u0932\u093E\u0917\u0924 \u0915\u0947\u0935\u0932 \u0915\u0941\u091B \u092B\u0938\u0932\u094B\u0902 \u0915\u0947 \u0932\u093F\u090F \u0932\u093F\u0916\u0940 \u0917\u0908 \u0939\u0948, \u0907\u0938\u0932\u093F\u090F \u0938\u0942\u091A\u0940 \u0906\u092F \u0915\u0947 \u0905\u0928\u0941\u0938\u093E\u0930 \u0939\u0948, \u0936\u0941\u0926\u094D\u0927 \u092E\u0941\u0928\u093E\u092B\u093C\u0947 \u0915\u0947 \u0905\u0928\u0941\u0938\u093E\u0930 \u0928\u0939\u0940\u0902\u0964",
-    "\u0C15\u0C4A\u0C28\u0C4D\u0C28\u0C3F \u0C2A\u0C02\u0C1F\u0C32\u0C15\u0C41 \u0C2E\u0C3E\u0C24\u0C4D\u0C30\u0C2E\u0C47 \u0C16\u0C30\u0C4D\u0C1A\u0C41 \u0C28\u0C2E\u0C4B\u0C26\u0C41 \u0C1A\u0C47\u0C36\u0C3E\u0C30\u0C41, \u0C15\u0C3E\u0C2C\u0C1F\u0C4D\u0C1F\u0C3F \u0C1C\u0C3E\u0C2C\u0C3F\u0C24\u0C3E \u0C06\u0C26\u0C3E\u0C2F\u0C02 \u0C2A\u0C4D\u0C30\u0C15\u0C3E\u0C30\u0C02 \u0C09\u0C02\u0C26\u0C3F, \u0C28\u0C3F\u0C15\u0C30 \u0C32\u0C3E\u0C2D\u0C02 \u0C2A\u0C4D\u0C30\u0C15\u0C3E\u0C30\u0C02 \u0C15\u0C3E\u0C26\u0C41.")
+    "Costs were entered for only some crops, so the list is ranked by gross income rather than net profit.",
+    "लागत केवल कुछ फसलों के लिए लिखी गई है, इसलिए सूची आय के अनुसार है, शुद्ध मुनाफ़े के अनुसार नहीं।",
+    "కొన్ని పంటలకు మాత్రమే ఖర్చు నమోదు చేశారు, కాబట్టి జాబితా ఆదాయం ప్రకారం ఉంది, నికర లాభం ప్రకారం కాదు.",
+)
 M["profit_long"] = tr3(
     "{crop} takes much longer than one season, so it cannot be compared directly with seasonal crops.",
-    "{crop} \u090F\u0915 \u0938\u0940\u091C\u093C\u0928 \u0938\u0947 \u092C\u0939\u0941\u0924 \u0932\u0902\u092C\u0940 \u0905\u0935\u0927\u093F \u0915\u0940 \u092B\u0938\u0932 \u0939\u0948, \u0907\u0938\u0932\u093F\u090F \u0907\u0938\u0915\u0940 \u0938\u0940\u0927\u0940 \u0924\u0941\u0932\u0928\u093E \u092E\u094C\u0938\u092E\u0940 \u092B\u0938\u0932\u094B\u0902 \u0938\u0947 \u0928\u0939\u0940\u0902 \u0939\u094B \u0938\u0915\u0924\u0940\u0964",
-    "{crop} \u0C12\u0C15 \u0C38\u0C40\u0C1C\u0C28\u0C4D \u0C15\u0C02\u0C1F\u0C47 \u0C1A\u0C3E\u0C32\u0C3E \u0C0E\u0C15\u0C4D\u0C15\u0C41\u0C35 \u0C15\u0C3E\u0C32\u0C02 \u0C2A\u0C02\u0C1F, \u0C15\u0C3E\u0C2C\u0C1F\u0C4D\u0C1F\u0C3F \u0C38\u0C40\u0C1C\u0C28\u0C4D \u0C2A\u0C02\u0C1F\u0C32\u0C24\u0C4B \u0C28\u0C47\u0C30\u0C41\u0C17\u0C3E \u0C2A\u0C4B\u0C32\u0C4D\u0C1A\u0C32\u0C47\u0C2E\u0C41.")
+    "{crop} एक सीज़न से बहुत लंबी अवधि की फसल है, इसलिए इसकी सीधी तुलना मौसमी फसलों से नहीं हो सकती।",
+    "{crop} ఒక సీజన్ కంటే చాలా ఎక్కువ కాలం పంట, కాబట్టి సీజన్ పంటలతో నేరుగా పోల్చలేము.",
+)
 M["profit_noprice"] = tr3(
-    "No price found for {crop}. Type today's mandi price (Rs per quintal) to include it in the ranking.",
-    "{crop} \u0915\u093E \u092D\u093E\u0935 \u0928\u0939\u0940\u0902 \u092E\u093F\u0932\u093E\u0964 \u0907\u0938\u0947 \u0938\u0942\u091A\u0940 \u092E\u0947\u0902 \u091C\u094B\u0921\u093C\u0928\u0947 \u0915\u0947 \u0932\u093F\u090F \u0906\u091C \u0915\u093E \u092E\u0902\u0921\u0940 \u092D\u093E\u0935 (\u20B9 \u092A\u094D\u0930\u0924\u093F \u0915\u094D\u0935\u093F\u0902\u091F\u0932) \u0932\u093F\u0916\u0947\u0902\u0964",
-    "{crop} \u0C27\u0C30 \u0C26\u0C4A\u0C30\u0C15\u0C32\u0C47\u0C26\u0C41. \u0C30\u0C4D\u0C2F\u0C3E\u0C02\u0C15\u0C3F\u0C02\u0C17\u0C4D\u200C\u0C32\u0C4B \u0C1A\u0C47\u0C30\u0C4D\u0C1A\u0C21\u0C3E\u0C28\u0C3F\u0C15\u0C3F \u0C08 \u0C30\u0C4B\u0C1C\u0C41 \u0C2E\u0C02\u0C21\u0C3F \u0C27\u0C30 (\u0C15\u0C4D\u0C35\u0C3F\u0C02\u0C1F\u0C3E\u0C32\u0C41\u0C15\u0C41 \u20B9) \u0C28\u0C2E\u0C4B\u0C26\u0C41 \u0C1A\u0C47\u0C2F\u0C02\u0C21\u0C3F.")
+    "No mandi price available for {crop}. Enter expected mandi price (Rs/quintal) to compute revenue scenarios.",
+    "{crop} का मंडी भाव उपलब्ध नहीं है। गणना के लिए अपेक्षित मंडी भाव (₹/क्विंटल) दर्ज करें।",
+    "{crop} మండి ధర అందుబాటులో లేదు. లెక్కించడానికి ఆశించిన మండి ధర (₹/క్వింటాల్) నమోదు చేయండి.",
+)
 M["profit_cotton"] = tr3(
-    "Cotton is not included: government records give cotton in bales, which the yield model cannot use.",
-    "\u0915\u092A\u093E\u0938 \u0936\u093E\u092E\u093F\u0932 \u0928\u0939\u0940\u0902 \u0939\u0948: \u0938\u0930\u0915\u093E\u0930\u0940 \u0930\u093F\u0915\u0949\u0930\u094D\u0921 \u092E\u0947\u0902 \u0915\u092A\u093E\u0938 \u0917\u093E\u0901\u0920\u094B\u0902 \u092E\u0947\u0902 \u0939\u0948, \u091C\u093F\u0938\u0947 \u0909\u092A\u091C \u092E\u0949\u0921\u0932 \u0907\u0938\u094D\u0924\u0947\u092E\u093E\u0932 \u0928\u0939\u0940\u0902 \u0915\u0930 \u0938\u0915\u0924\u093E\u0964",
-    "\u0C2A\u0C24\u0C4D\u0C24\u0C3F \u0C1A\u0C47\u0C30\u0C4D\u0C1A\u0C32\u0C47\u0C26\u0C41: \u0C2A\u0C4D\u0C30\u0C2D\u0C41\u0C24\u0C4D\u0C35 \u0C30\u0C3F\u0C15\u0C3E\u0C30\u0C4D\u0C21\u0C41\u0C32\u0C4D\u0C32\u0C4B \u0C2A\u0C24\u0C4D\u0C24\u0C3F \u0C2C\u0C47\u0C33\u0C4D\u0C32\u0C32\u0C4B \u0C09\u0C02\u0C26\u0C3F, \u0C26\u0C40\u0C28\u0C4D\u0C28\u0C3F \u0C26\u0C3F\u0C17\u0C41\u0C2C\u0C21\u0C3F \u0C2E\u0C4B\u0C21\u0C32\u0C4D \u0C35\u0C3E\u0C21\u0C32\u0C47\u0C26\u0C41.")
+    "Cotton (lint) is excluded from automated yield weight comparison because government statistics record it in bales (170 kg) rather than loose quintals.",
+    "कपास को स्वचालित तुलना में शामिल नहीं किया गया है क्योंकि सरकारी आंकड़े इसे गांठों (bales) में दर्ज करते हैं।",
+    "ప్రభుత్వ రికార్డుల్లో పత్తిని బేళ్లలో నమోదు చేయడం వల్ల స్వయంచాలక తులనలో కలపలేదు.",
+)
 M["profit_olddata"] = tr3(
-    "Yields come from government records up to {year}. Newer varieties and better farming can give more, so real yields may be higher.",
-    "\u0909\u092A\u091C {year} \u0924\u0915 \u0915\u0947 \u0938\u0930\u0915\u093E\u0930\u0940 \u0930\u093F\u0915\u0949\u0930\u094D\u0921 \u0938\u0947 \u0939\u0948\u0964 \u0928\u0908 \u0915\u093F\u0938\u094D\u092E\u0947\u0902 \u0914\u0930 \u092C\u0947\u0939\u0924\u0930 \u0916\u0947\u0924\u0940 \u0938\u0947 \u091C\u093C\u094D\u092F\u093E\u0926\u093E \u0909\u092A\u091C \u092E\u093F\u0932 \u0938\u0915\u0924\u0940 \u0939\u0948, \u0907\u0938\u0932\u093F\u090F \u0905\u0938\u0932\u0940 \u0909\u092A\u091C \u0905\u0927\u093F\u0915 \u0939\u094B \u0938\u0915\u0924\u0940 \u0939\u0948\u0964",
-    "\u0C26\u0C3F\u0C17\u0C41\u0C2C\u0C21\u0C41\u0C32\u0C41 {year} \u0C35\u0C30\u0C15\u0C41 \u0C09\u0C28\u0C4D\u0C28 \u0C2A\u0C4D\u0C30\u0C2D\u0C41\u0C24\u0C4D\u0C35 \u0C30\u0C3F\u0C15\u0C3E\u0C30\u0C4D\u0C21\u0C41\u0C32 \u0C28\u0C41\u0C02\u0C21\u0C3F. \u0C15\u0C4A\u0C24\u0C4D\u0C24 \u0C30\u0C15\u0C3E\u0C32\u0C41, \u0C2E\u0C46\u0C30\u0C41\u0C17\u0C48\u0C28 \u0C38\u0C3E\u0C17\u0C41\u0C24\u0C4B \u0C0E\u0C15\u0C4D\u0C15\u0C41\u0C35 \u0C30\u0C3E\u0C35\u0C1A\u0C4D\u0C1A\u0C41, \u0C15\u0C3E\u0C2C\u0C1F\u0C4D\u0C1F\u0C3F \u0C28\u0C3F\u0C1C\u0C2E\u0C48\u0C28 \u0C26\u0C3F\u0C17\u0C41\u0C2C\u0C21\u0C3F \u0C0E\u0C15\u0C4D\u0C15\u0C41\u0C35 \u0C09\u0C02\u0C21\u0C35\u0C1A\u0C4D\u0C1A\u0C41.")
-M["unit_acre"] = tr3("acre", "\u090F\u0915\u0921\u093C", "\u0C0E\u0C15\u0C30\u0C3E")
-M["unit_hectare"] = tr3("hectare", "\u0939\u0947\u0915\u094D\u091F\u0947\u092F\u0930", "\u0C39\u0C46\u0C15\u0C4D\u0C1F\u0C3E\u0C30\u0C41")
-M["sum_profit"] = tr3("Profit comparison: best income {crop}", "\u092E\u0941\u0928\u093E\u092B\u093C\u093E \u0924\u0941\u0932\u0928\u093E: \u0938\u092C\u0938\u0947 \u0905\u0927\u093F\u0915 \u0906\u092F {crop}", "\u0C32\u0C3E\u0C2D\u0C02 \u0C2A\u0C4B\u0C32\u0C3F\u0C15: \u0C0E\u0C15\u0C4D\u0C15\u0C41\u0C35 \u0C06\u0C26\u0C3E\u0C2F\u0C02 {crop}")
+    "Yield predictions use official DES district historical series plus calibrated P10/P90 bounds; local hybrids and weather shocks cause real variation.",
+    "उपज अनुमान आधिकारिक DES जिला आंकड़ों पर आधारित हैं; स्थानीय किस्म और मौसम के अनुसार वास्तविक उपज बदल सकती है।",
+    "దిగుబడి అంచనాలు అధికారిక DES జిల్లా రికార్డులపై ఆధారపడి ఉంటాయి; వాతావరణం, రకాల ఆధారంగా మారవచ్చు.",
+)
+M["unit_acre"] = tr3("acre", "एकड़", "ఎకరా")
+M["unit_hectare"] = tr3("hectare", "हेक्टेयर", "हेक्टेयर" if False else "హెక్టారు")
+M["sum_profit"] = tr3(
+    "Profit comparison: best income {crop}",
+    "मुनाफ़ा तुलना: सबसे अधिक आय {crop}",
+    "లాభం పోలిక: ఎక్కువ ఆదాయం {crop}",
+)
 
 
 def _known_crops() -> set[str]:
@@ -55,21 +85,30 @@ def addable_crops() -> list[str]:
 
 
 def candidates(state: str, district: str | None, season: str | None, limit: int = 8) -> list[str]:
-    """Priced crops that the government data shows are really grown in this district/state and season."""
-    rows = soil_service._prod()
-    rows = rows[rows.State_Name.str.lower() == state.strip().lower()]
-    if district:
-        dd = rows[rows.District_Name.str.lower() == district.strip().lower()]
-        if not dd.empty:
-            rows = dd
-    if season:
-        ss = rows[rows.Season.str.lower().isin([season.strip().lower(), "whole year"])]
-        if not ss.empty:
-            rows = ss
-    top = rows.groupby("Crop").Area.sum().sort_values(ascending=False)
+    """Priced crops backed by real DES district/state records in unified_india_apy."""
+    loc = geo_service.resolve_location(state, district, allow_pre_bifurcation=True)
+    c_st = loc["state"] if loc.get("matched") and loc.get("state") else state
+    c_di = loc["district"] if loc.get("district_matched") and loc.get("district") else district
+    hist = coverage_service.district_crop_history(c_st, c_di, season)
     ok = set(addable_crops()) - {"Sugarcane"}
-    out = [c for c in top.index if c in ok]
+    crops_map = hist.get("crops") or {}
+    sorted_crops = sorted(crops_map.items(), key=lambda kv: kv[1].get("total_area_ha", 0), reverse=True)
+    out = [k for k, _ in sorted_crops if k in ok]
     return out[:limit]
+
+
+def _sum_itemized(item_dict: dict | None) -> tuple[float | None, dict]:
+    if not isinstance(item_dict, dict) or not item_dict:
+        return None, {}
+    cleaned = {}
+    for k, v in item_dict.items():
+        if v not in (None, ""):
+            val = float(v)
+            if val >= 0:
+                cleaned[k] = round(val, 2)
+    if not cleaned:
+        return None, {}
+    return round(sum(cleaned.values()), 2), cleaned
 
 
 def compare(inp: dict) -> dict:
@@ -77,18 +116,35 @@ def compare(inp: dict) -> dict:
     unit = "hectare" if inp.get("area_unit") == "hectare" else "acre"
     area = float(inp["area"])
     area_ha = area if unit == "hectare" else area / ACRE_PER_HA
-    state, district, season = inp["state"], inp.get("district"), inp["season"]
+    area_acres = area * ACRE_PER_HA if unit == "hectare" else area
+
+    loc = geo_service.resolve_location(inp.get("state"), inp.get("district"), allow_pre_bifurcation=True)
+    state = loc["state"] if loc.get("matched") and loc.get("state") else inp["state"]
+    district = loc["district"] if loc.get("district_matched") and loc.get("district") else inp.get("district")
+    season = inp["season"]
+
     typed = {k: float(v) for k, v in (inp.get("prices") or {}).items() if v not in (None, "") and float(v) > 0}
     crops = inp.get("crops")
-    if not crops:  # auto list + any crop the farmer typed a price for
+    if not crops:
         crops = list(dict.fromkeys(candidates(state, district, season) + [c for c in typed if c in _known_crops()]))
-    costs = {k: float(v) for k, v in (inp.get("costs") or {}).items() if v not in (None, "") and float(v) >= 0}
+
+    flat_costs = {k: float(v) for k, v in (inp.get("costs") or {}).items() if v not in (None, "") and float(v) >= 0}
+    itemized_map = inp.get("cost_items") or {}
+    default_cost_sum, default_cost_items = _sum_itemized(inp.get("default_cost_items"))
+
     if not crops:
         return {"model_status": "trained", "rows": [], "notes": [], "error": "no_crops"}
+
     rows, notes = [], []
     for crop in crops:
-        r = yield_service.predict({"state": state, "district": district, "season": season, "crop": crop,
-                                   "area_acres": area_ha * 2.47105, "lang": lang})
+        r = yield_service.predict({
+            "state": state,
+            "district": district,
+            "season": season,
+            "crop": crop,
+            "area_acres": area_acres,
+            "lang": lang,
+        })
         if r.get("model_status") == "unavailable":
             return r
         row = {"crop": crop, "long_duration": crop in LONG_CROPS}
@@ -96,26 +152,103 @@ def compare(inp: dict) -> dict:
             row["error"] = r["error"]
             rows.append(row)
             continue
+
         y_acre = r["predicted_yield"]
+        y_ha = r["predicted_yield_t_ha"]
+        lo_ha = r.get("lower_bound_t_ha", y_ha * 0.8)
+        hi_ha = r.get("upper_bound_t_ha", y_ha * 1.2)
         prod_tonnes = r["expected_total_production"]
-        row.update(yield_t_per_ha=round(y_acre * yield_service.ACRES_PER_HECTARE, 3),
-                   production_tonnes=prod_tonnes,
-                   production_quintals=round(prod_tonnes * 10, 1), warnings=r.get("warnings", []))
-        price, src, live = None, None, None
+        prod_qtl = round(prod_tonnes * 10.0, 1)
+        lo_qtl = round(lo_ha * area_ha * 10.0, 1)
+        hi_qtl = round(hi_ha * area_ha * 10.0, 1)
+
+        msp_ref = prices.msp_for_crop(crop)
+        row.update(
+            yield_t_per_ha=round(y_ha, 3),
+            yield_t_per_acre=round(y_acre, 3),
+            yield_bounds_t_ha=[round(lo_ha, 3), round(hi_ha, 3)],
+            production_tonnes=prod_tonnes,
+            production_quintals=prod_qtl,
+            msp_reference=msp_ref,
+            warnings=r.get("warnings", []),
+        )
+
+        price, src, src_detail, live = None, None, None, None
         if crop in typed:
-            price, src = typed[crop], "typed"
+            price, src, src_detail = typed[crop], "typed", "Farmer entered"
         else:
             live = prices.latest_price(crop, state, district)
             if live:
-                price, src = live["price"], "live"
-        row.update(price=price, price_source=src, live=live)
+                price, src, src_detail = live["price"], "live", live.get("source", "Agmarknet")
+        row.update(price=price, price_source=src, price_source_detail=src_detail, live=live)
+
+        # Cost resolution: per-crop itemized -> per-crop flat -> shared itemized default
+        crop_item_sum, crop_items_clean = _sum_itemized(itemized_map.get(crop))
+        unit_cost = None
+        cost_breakdown = None
+        if crop_item_sum is not None:
+            unit_cost = crop_item_sum
+            cost_breakdown = crop_items_clean
+        elif crop in flat_costs:
+            unit_cost = flat_costs[crop]
+        elif default_cost_sum is not None:
+            unit_cost = default_cost_sum
+            cost_breakdown = default_cost_items
+
+        total_cost = round(unit_cost * area) if unit_cost is not None else None
+        if total_cost is not None:
+            row["cost"] = total_cost
+            row["cost_per_unit"] = round(unit_cost, 2)
+            row["cost_per_acre"] = round(total_cost / area_acres, 2)
+            row["cost_per_hectare"] = round(total_cost / area_ha, 2)
+            row["cost_breakdown_per_unit"] = cost_breakdown
+
         if price:
-            row["income"] = round(row["production_quintals"] * price)
+            row["income"] = round(prod_qtl * price)
             row["income_per_unit"] = round(row["income"] / area)
-        if crop in costs:  # cost is typed per acre/hectare, as the farmer chose
-            row["cost"] = round(costs[crop] * area)
+            row["income_per_acre"] = round(row["income"] / area_acres)
+            row["income_per_hectare"] = round(row["income"] / area_ha)
+
+        if total_cost is not None and prod_qtl > 0:
+            be_price = round(total_cost / prod_qtl, 1)
+            row["break_even_price_rs_quintal"] = be_price
             if price:
-                row["net"] = row["income"] - row["cost"]
+                net_val = row["income"] - total_cost
+                row["net"] = net_val
+                row["profit_per_acre"] = round(net_val / area_acres)
+                row["profit_per_hectare"] = round(net_val / area_ha)
+                row["roi_pct"] = round((net_val / total_cost) * 100, 1) if total_cost > 0 else None
+                row["break_even_yield_qtl_total"] = round(total_cost / price, 1)
+
+        if price:
+            c = total_cost or 0
+            # Scenario modeling: Worst = P10 yield x 0.85 price; Base = predicted x price; Best = P90 yield x 1.15 price
+            w_inc = round(lo_qtl * (price * 0.85))
+            b_inc = row["income"]
+            hi_inc = round(hi_qtl * (price * 1.15))
+            row["scenarios"] = {
+                "worst": {
+                    "yield_qtl": lo_qtl,
+                    "price_rs_qtl": round(price * 0.85, 1),
+                    "income": w_inc,
+                    "net_profit": (w_inc - c) if total_cost is not None else None,
+                    "assumption": "P10 conservative yield & 15% market price dip",
+                },
+                "base": {
+                    "yield_qtl": prod_qtl,
+                    "price_rs_qtl": price,
+                    "income": b_inc,
+                    "net_profit": (b_inc - c) if total_cost is not None else None,
+                    "assumption": "Expected DES yield model & current/entered mandi price",
+                },
+                "best": {
+                    "yield_qtl": hi_qtl,
+                    "price_rs_qtl": round(price * 1.15, 1),
+                    "income": hi_inc,
+                    "net_profit": (hi_inc - c) if total_cost is not None else None,
+                    "assumption": "P90 upper yield & 15% favourable mandi realization",
+                },
+            }
         rows.append(row)
 
     priced = [r for r in rows if r.get("income") is not None]
@@ -140,7 +273,19 @@ def compare(inp: dict) -> dict:
             notes.append(t("profit_noprice", lang, crop=r["crop"]))
     notes.append(t("profit_cotton", lang))
     notes.append(t("profit_olddata", lang, year=DATA_LAST_YEAR))
-    return {"model_status": "trained", "rows": ordered, "ranked_by": key if priced else None,
-            "best": priced[0]["crop"] if priced else None, "area": area, "area_unit": unit,
-            "area_ha": round(area_ha, 3), "live_prices_enabled": prices.has_key(),
-            "notes": list(dict.fromkeys(notes)), "disclaimer": t("yield_disclaimer", lang)}
+
+    return {
+        "model_status": "trained",
+        "rows": ordered,
+        "ranked_by": key if priced else None,
+        "best": priced[0]["crop"] if priced else None,
+        "area": area,
+        "area_unit": unit,
+        "area_acres": round(area_acres, 3),
+        "area_ha": round(area_ha, 3),
+        "cost_categories": COST_CATEGORIES,
+        "live_prices_enabled": prices.has_key(),
+        "notes": list(dict.fromkeys(notes)),
+        "msp_disclaimer": "Official CACP MSP benchmarks are listed for policy awareness ONLY; actual farm realization depends on procurement access and FAQ grading.",
+        "disclaimer": t("yield_disclaimer", lang),
+    }

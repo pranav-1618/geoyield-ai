@@ -1,24 +1,32 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { FlaskConical, RotateCcw, Sparkles } from "lucide-react";
+import { BookOpen, FlaskConical, RotateCcw, Sparkles } from "lucide-react";
 import { api, cleanPayload } from "../services/api.js";
 import { PageHeader, Field, NumberInput, Alert, Spinner, List, Badge, SpeakButton, EmptyState, cap } from "../components/ui.jsx";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "../components/ui/card.jsx";
 import { Button } from "../components/ui/button.jsx";
-import { Select } from "../components/ui/input.jsx";
+import { Input, Select } from "../components/ui/input.jsx";
 import { CardSkeleton } from "../components/ui/skeleton.jsx";
 import { PageTransition } from "../components/ui/animated.jsx";
 import LocationFields from "../components/LocationFields.jsx";
-import { SOIL_TYPES } from "../data/locations.js";
+import { SOIL_TYPES, SEASONS } from "../data/locations.js";
 import { useLang } from "../i18n/LanguageContext.jsx";
 import { useSpeechText, useVoiceEvents } from "../voice/VoiceContext.jsx";
 import { useRelang } from "../i18n/useRelang.js";
 import { useToast } from "../components/ToastProvider.jsx";
 
-const NUM = ["ph", "N", "P", "K"];
+const NUM = ["ph", "ec", "organic_carbon", "N", "P", "K", "area"];
 const INIT = {
   crop: "",
+  variety: "",
+  season: "",
+  growth_stage: "",
+  irrigation: "irrigated",
+  area: "1",
+  area_unit: "acre",
   soil_type: "",
   ph: "",
+  ec: "",
+  organic_carbon: "",
   N: "",
   P: "",
   K: "",
@@ -48,11 +56,13 @@ const STATUS_COLOR = {
 export default function FertilizerEvaluation() {
   const { t, lang } = useLang();
   const { toast } = useToast();
+  const [tab, setTab] = useState("recommend"); // "recommend" | "evaluate"
   const [v, setV] = useState(INIT);
   const [custom, setCustom] = useState(["", "", ""]);
-  const [lists, setLists] = useState({ fertilizers: [], crops: [] });
+  const [lists, setLists] = useState({ fertilizers: [], crops: [], icar_pop_crops: [] });
   const [problems, setProblems] = useState([]);
-  const [res, setRes] = useState(null);
+  const [evalRes, setEvalRes] = useState(null);
+  const [schedRes, setSchedRes] = useState(null);
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
   const lastRun = useRef(null);
@@ -71,12 +81,13 @@ export default function FertilizerEvaluation() {
   const reset = useCallback(() => {
     setV(INIT);
     setCustom(["", "", ""]);
-    setRes(null);
+    setEvalRes(null);
+    setSchedRes(null);
     setError("");
     lastRun.current = null;
   }, []);
 
-  useRelang(lastRun, setRes);
+  useRelang(lastRun, tab === "evaluate" ? setEvalRes : setSchedRes);
 
   const onFill = useCallback((f) => {
     const keys = Object.keys(f).filter((k) => NUM.includes(k));
@@ -95,6 +106,10 @@ export default function FertilizerEvaluation() {
     setV((p) => ({
       ...p,
       crop: "rice",
+      season: "Kharif",
+      irrigation: "irrigated",
+      area: "2",
+      area_unit: "acre",
       ph: "6.5",
       N: "80",
       P: "20",
@@ -107,7 +122,30 @@ export default function FertilizerEvaluation() {
     e.preventDefault();
     setBusy(true);
     setError("");
-    setRes(null);
+    setEvalRes(null);
+    setSchedRes(null);
+
+    if (tab === "recommend") {
+      const payload = cleanPayload(
+        {
+          ...v,
+          has_soil_health_card: Boolean(v.N || v.P || v.K),
+        },
+        NUM
+      );
+      lastRun.current = (re) => api.recommendFertilizer({ ...payload, relocalize: !!re });
+      try {
+        const result = await lastRun.current(false);
+        setSchedRes(result);
+        toast({ kind: "success", title: t("toast.predSuccess") });
+      } catch (err) {
+        setError(err.message);
+      } finally {
+        setBusy(false);
+      }
+      return;
+    }
+
     const payload = cleanPayload(
       { ...v, fertilizer: v.fertilizer === OTHER ? "Custom fertilizer" : v.fertilizer },
       NUM
@@ -123,7 +161,7 @@ export default function FertilizerEvaluation() {
     lastRun.current = (re) => api.evaluateFertilizer({ ...payload, relocalize: !!re });
     try {
       const result = await lastRun.current(false);
-      setRes(result);
+      setEvalRes(result);
       toast({ kind: "success", title: t("toast.predSuccess") });
     } catch (err) {
       setError(err.message);
@@ -132,16 +170,18 @@ export default function FertilizerEvaluation() {
     }
   }
 
-  const [tone, labelKey] = res ? VERDICT[res.verdict] || ["gray", "fert.cannot"] : [];
+  const [tone, labelKey] = evalRes ? VERDICT[evalRes.verdict] || ["gray", "fert.cannot"] : [];
   const speech =
-    res && res.verdict !== "cannot_evaluate"
+    evalRes && evalRes.verdict !== "cannot_evaluate"
       ? t("fert.speak", {
-          f: res.fertilizer,
-          c: res.crop_label,
+          f: evalRes.fertilizer,
+          c: evalRes.crop_label,
           v: t(labelKey),
-          r: res.reasons.slice(-1)[0] || "",
-          alt: res.alternative ? t("fert.speakAlt", { a: res.alternative.fertilizer }) : "",
+          r: evalRes.reasons.slice(-1)[0] || "",
+          alt: evalRes.alternative ? t("fert.speakAlt", { a: evalRes.alternative.fertilizer }) : "",
         })
+      : schedRes
+      ? `Recommended Urea ${schedRes.carriers_per_acre_kg?.urea_46_0_0} kg per acre, DAP ${schedRes.carriers_per_acre_kg?.dap_18_46_0} kg per acre, MOP ${schedRes.carriers_per_acre_kg?.mop_0_0_60} kg per acre.`
       : "";
   useSpeechText(speech);
 
@@ -149,15 +189,41 @@ export default function FertilizerEvaluation() {
     <PageTransition>
       <PageHeader
         icon={<FlaskConical className="h-5 w-5" />}
-        title={t("fert.title")}
-        subtitle={t("fert.sub")}
-        badge="Soil Nutrient Matching"
+        title="Fertilizer Advisory & Soil Nutrient Intelligence"
+        subtitle="ICAR/SAU Package-of-Practices dosage & split-application schedules plus commercial grade suitability verification."
+        badge="ICAR PoP + SHC Grading"
       />
 
       <div className="mx-auto grid max-w-[1320px] gap-6 px-4 py-6 sm:px-6 sm:py-8 lg:grid-cols-[1.08fr_1fr] lg:items-start">
         <Card>
           <CardHeader>
-            <CardTitle>{t("fert.cropSoil")}</CardTitle>
+            <div className="inline-flex flex-wrap gap-2 rounded-xl border bg-secondary/45 p-1 mb-2">
+              <button
+                type="button"
+                onClick={() => {
+                  setTab("recommend");
+                  setError("");
+                }}
+                className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
+                  tab === "recommend" ? "bg-primary text-primary-foreground shadow-sm" : "text-muted-foreground hover:text-foreground"
+                }`}
+              >
+                ICAR / SAU Dosage & Split Schedule
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setTab("evaluate");
+                  setError("");
+                }}
+                className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
+                  tab === "evaluate" ? "bg-primary text-primary-foreground shadow-sm" : "text-muted-foreground hover:text-foreground"
+                }`}
+              >
+                Check Commercial Fertilizer Match
+              </button>
+            </div>
+            <CardTitle>{tab === "recommend" ? "ICAR Package-of-Practices Nutrient Planner" : t("fert.cropSoil")}</CardTitle>
             <CardDescription>{t("soil.tip")}</CardDescription>
           </CardHeader>
           <CardContent>
@@ -183,18 +249,63 @@ export default function FertilizerEvaluation() {
                     ))}
                   </Select>
                 </Field>
+
                 <LocationFields value={v} onChange={(loc) => setV((p) => ({ ...p, ...loc }))} />
+
+                {tab === "recommend" && (
+                  <>
+                    <Field label="Crop Area" required>
+                      <div className="flex gap-2">
+                        <NumberInput required min={0.01} value={v.area} onChange={set("area")} />
+                        <Select value={v.area_unit} onChange={(e) => set("area_unit")(e.target.value)} className="w-28 shrink-0">
+                          <option value="acre">Acres</option>
+                          <option value="hectare">Hectares</option>
+                        </Select>
+                      </div>
+                    </Field>
+                    <Field label="Irrigation Regime">
+                      <Select {...sel("irrigation")}>
+                        <option value="irrigated">Irrigated (Standard RDF)</option>
+                        <option value="rainfed">Rainfed (Reduced Safe Dose)</option>
+                      </Select>
+                    </Field>
+                    <Field label="Season (Optional)">
+                      <Select {...sel("season")}>
+                        <option value="">{t("common.select")}</option>
+                        {SEASONS.map(([val, k]) => (
+                          <option key={val} value={val}>
+                            {t(k)}
+                          </option>
+                        ))}
+                      </Select>
+                    </Field>
+                    <Field label="Current Crop Growth Stage (Optional)">
+                      <Input value={v.growth_stage} onChange={(e) => set("growth_stage")(e.target.value)} placeholder="e.g. Basal, Tillering, Flowering" />
+                    </Field>
+                  </>
+                )}
+
                 <Field label={t("fert.ph")} tooltip="Optimal pH for most crops is 6.0 to 7.5">
-                  <NumberInput min={3} max={10} value={v.ph} onChange={set("ph")} />
+                  <NumberInput min={3} max={10.5} step="0.1" value={v.ph} onChange={set("ph")} />
                 </Field>
+                {tab === "recommend" && (
+                  <>
+                    <Field label="EC (dS/m) Optional">
+                      <NumberInput min={0} max={20} step="0.01" value={v.ec} onChange={set("ec")} placeholder="e.g. 0.45" />
+                    </Field>
+                    <Field label="Organic Carbon (%) Optional">
+                      <NumberInput min={0} max={5} step="0.01" value={v.organic_carbon} onChange={set("organic_carbon")} placeholder="e.g. 0.60" />
+                    </Field>
+                  </>
+                )}
                 <Field label={t("fert.N")} hint={t("fert.fromTest")}>
-                  <NumberInput min={0} max={300} value={v.N} onChange={set("N")} />
+                  <NumberInput min={0} max={1000} value={v.N} onChange={set("N")} />
                 </Field>
                 <Field label={t("fert.P")}>
-                  <NumberInput min={0} max={300} value={v.P} onChange={set("P")} />
+                  <NumberInput min={0} max={500} value={v.P} onChange={set("P")} />
                 </Field>
                 <Field label={t("fert.K")}>
-                  <NumberInput min={0} max={400} value={v.K} onChange={set("K")} />
+                  <NumberInput min={0} max={1200} value={v.K} onChange={set("K")} />
                 </Field>
               </div>
 
@@ -218,52 +329,56 @@ export default function FertilizerEvaluation() {
                 </div>
               </div>
 
-              <Field label={t("fert.problem")}>
-                <Select {...sel("problem")}>
-                  <option value="">{t("fert.problemNone")}</option>
-                  {problems.map((p) => (
-                    <option key={p.id} value={p.id}>
-                      {p.name}
-                    </option>
-                  ))}
-                </Select>
-              </Field>
+              {tab === "evaluate" && (
+                <>
+                  <Field label={t("fert.problem")}>
+                    <Select {...sel("problem")}>
+                      <option value="">{t("fert.problemNone")}</option>
+                      {problems.map((p) => (
+                        <option key={p.id} value={p.id}>
+                          {p.name}
+                        </option>
+                      ))}
+                    </Select>
+                  </Field>
 
-              <div className="space-y-4 border-t pt-5">
-                <h4 className="text-sm font-semibold text-foreground">{t("fert.yours")}</h4>
-                <Field label={t("fert.selected")} required>
-                  <Select required {...sel("fertilizer")}>
-                    <option value="">{t("fert.selectFert")}</option>
-                    {lists.fertilizers.map((f) => (
-                      <option key={f.name} value={f.name}>
-                        {f.name} ({f.npk.join("-")})
-                      </option>
-                    ))}
-                    <option value={OTHER}>{t("fert.other")}</option>
-                  </Select>
-                </Field>
+                  <div className="space-y-4 border-t pt-5">
+                    <h4 className="text-sm font-semibold text-foreground">{t("fert.yours")}</h4>
+                    <Field label={t("fert.selected")} required>
+                      <Select required {...sel("fertilizer")}>
+                        <option value="">{t("fert.selectFert")}</option>
+                        {lists.fertilizers.map((f) => (
+                          <option key={f.name} value={f.name}>
+                            {f.name} ({f.npk.join("-")})
+                          </option>
+                        ))}
+                        <option value={OTHER}>{t("fert.other")}</option>
+                      </Select>
+                    </Field>
 
-                {v.fertilizer === OTHER && (
-                  <div className="grid gap-3 sm:grid-cols-3">
-                    {["N %", "P₂O₅ %", "K₂O %"].map((l, i) => (
-                      <Field key={l} label={l} required>
-                        <NumberInput
-                          required
-                          min={0}
-                          max={100}
-                          value={custom[i]}
-                          onChange={(x) => setCustom((c) => c.map((y, j) => (j === i ? x : y)))}
-                        />
-                      </Field>
-                    ))}
+                    {v.fertilizer === OTHER && (
+                      <div className="grid gap-3 sm:grid-cols-3">
+                        {["N %", "P₂O₅ %", "K₂O %"].map((l, i) => (
+                          <Field key={l} label={l} required>
+                            <NumberInput
+                              required
+                              min={0}
+                              max={100}
+                              value={custom[i]}
+                              onChange={(x) => setCustom((c) => c.map((y, j) => (j === i ? x : y)))}
+                            />
+                          </Field>
+                        ))}
+                      </div>
+                    )}
                   </div>
-                )}
-              </div>
+                </>
+              )}
 
               <div className="flex flex-wrap items-center gap-2.5 pt-2">
                 <Button type="submit" size="lg" disabled={busy}>
                   <Sparkles className="h-4 w-4" />
-                  {busy ? t("fert.evaluating") : t("fert.btn")}
+                  {busy ? t("fert.evaluating") : tab === "recommend" ? "Calculate ICAR Schedule" : t("fert.btn")}
                 </Button>
                 <Button type="button" variant="outline" onClick={example}>
                   {t("common.example")}
@@ -277,6 +392,7 @@ export default function FertilizerEvaluation() {
           </CardContent>
         </Card>
 
+        {/* Results Column */}
         <div className="space-y-4">
           {busy && (
             <div className="space-y-3">
@@ -285,24 +401,120 @@ export default function FertilizerEvaluation() {
             </div>
           )}
           <Alert title={t("common.problem")}>{error}</Alert>
-          {!res && !busy && !error && (
-            <EmptyState
-              icon={<FlaskConical className="h-6 w-6" />}
-              title={t("fert.title")}
-              description={t("common.resultsHere")}
-            />
+          {!evalRes && !schedRes && !busy && !error && (
+            <EmptyState icon={<FlaskConical className="h-6 w-6" />} title={t("fert.title")} description={t("common.resultsHere")} />
           )}
-          {res && res.verdict === "cannot_evaluate" && (
-            <Alert kind="warn" title={t("fert.cannot")}>{res.explanation}</Alert>
+
+          {/* ICAR Schedule Results */}
+          {schedRes && (
+            <div className="space-y-4">
+              <Card className="border-primary/35 bg-gradient-to-br from-emerald-500/10 via-card to-card">
+                <CardHeader>
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                      <CardTitle className="text-lg">{schedRes.crop} — ICAR/SAU Fertilizer Plan</CardTitle>
+                      <CardDescription>
+                        {schedRes.irrigation_regime} · Area: {schedRes.area_acres} acres ({schedRes.area_hectares} ha)
+                      </CardDescription>
+                    </div>
+                    <SpeakButton text={speech} />
+                  </div>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                  <div className="grid grid-cols-3 gap-3 text-center">
+                    <div className="rounded-xl border bg-background p-3">
+                      <div className="text-xs text-muted-foreground">Urea (46-0-0)</div>
+                      <div className="text-lg font-bold text-primary">{schedRes.carriers_per_acre_kg.urea_46_0_0} kg/ac</div>
+                      <div className="text-[11px] text-muted-foreground">
+                        {schedRes.carriers_per_hectare_kg.urea_46_0_0} kg/ha · {schedRes.bags_50kg_total_farm.urea_bags} bags (45kg)
+                      </div>
+                    </div>
+                    <div className="rounded-xl border bg-background p-3">
+                      <div className="text-xs text-muted-foreground">DAP (18-46-0)</div>
+                      <div className="text-lg font-bold text-primary">{schedRes.carriers_per_acre_kg.dap_18_46_0} kg/ac</div>
+                      <div className="text-[11px] text-muted-foreground">
+                        {schedRes.carriers_per_hectare_kg.dap_18_46_0} kg/ha · {schedRes.bags_50kg_total_farm.dap_bags} bags (50kg)
+                      </div>
+                    </div>
+                    <div className="rounded-xl border bg-background p-3">
+                      <div className="text-xs text-muted-foreground">MOP (0-0-60)</div>
+                      <div className="text-lg font-bold text-primary">{schedRes.carriers_per_acre_kg.mop_0_0_60} kg/ac</div>
+                      <div className="text-[11px] text-muted-foreground">
+                        {schedRes.carriers_per_hectare_kg.mop_0_0_60} kg/ha · {schedRes.bags_50kg_total_farm.mop_bags} bags (50kg)
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="rounded-xl border bg-background p-3 text-xs flex flex-wrap items-center justify-between gap-2">
+                    <span>
+                      Adjusted Nutrient Target: <b>N={schedRes.adjusted_nutrient_kg_acre.N}</b>, <b>P2O5={schedRes.adjusted_nutrient_kg_acre.P2O5}</b>,{" "}
+                      <b>K2O={schedRes.adjusted_nutrient_kg_acre.K2O} kg/acre</b>
+                    </span>
+                    <span className="text-muted-foreground">({schedRes.source_citation})</span>
+                  </div>
+
+                  {schedRes.warnings?.length > 0 && <List items={schedRes.warnings} tone="warn" />}
+                </CardContent>
+              </Card>
+
+              {schedRes.split_schedule?.length > 0 && (
+                <Card>
+                  <CardHeader className="pb-2">
+                    <CardTitle className="text-base">Split Application Schedule by Crop Stage</CardTitle>
+                  </CardHeader>
+                  <CardContent className="overflow-x-auto">
+                    <table className="w-full text-xs">
+                      <thead>
+                        <tr className="border-b text-left text-muted-foreground">
+                          <th className="py-2 pr-2">Growth Stage</th>
+                          <th className="py-2 px-2">Split % (N/P/K)</th>
+                          <th className="py-2 px-2">Urea (kg/ac)</th>
+                          <th className="py-2 px-2">DAP (kg/ac)</th>
+                          <th className="py-2 pl-2">MOP (kg/ac)</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {schedRes.split_schedule.map((sp) => (
+                          <tr key={sp.stage} className={`border-b last:border-0 ${sp.is_requested_stage ? "bg-emerald-500/10 font-semibold" : ""}`}>
+                            <td className="py-2 pr-2">{sp.stage}</td>
+                            <td className="py-2 px-2 tabular-nums">
+                              {sp.nutrient_share_pct.N}% / {sp.nutrient_share_pct.P}% / {sp.nutrient_share_pct.K}%
+                            </td>
+                            <td className="py-2 px-2 tabular-nums">{sp.kg_per_acre.urea}</td>
+                            <td className="py-2 px-2 tabular-nums">{sp.kg_per_acre.dap}</td>
+                            <td className="py-2 pl-2 tabular-nums">{sp.kg_per_acre.mop}</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </CardContent>
+                </Card>
+              )}
+
+              <Card>
+                <CardContent className="p-4 text-xs space-y-2">
+                  <div className="font-semibold flex items-center gap-1.5 text-foreground">
+                    <BookOpen className="h-3.5 w-3.5 text-primary" />
+                    Calculation Assumptions & Source Citation
+                  </div>
+                  <List items={schedRes.calculation_assumptions} />
+                  <p className="text-muted-foreground">{schedRes.alternative_p_source?.note} (SSP alt: {schedRes.alternative_p_source?.kg_per_acre} kg/ac)</p>
+                  <Alert kind="warn" className="mb-0">{schedRes.verification_note}</Alert>
+                </CardContent>
+              </Card>
+            </div>
           )}
-          {res && res.verdict !== "cannot_evaluate" && (
+
+          {/* Suitability Evaluator Results */}
+          {evalRes && evalRes.verdict === "cannot_evaluate" && <Alert kind="warn" title={t("fert.cannot")}>{evalRes.explanation}</Alert>}
+          {evalRes && evalRes.verdict !== "cannot_evaluate" && (
             <div className="space-y-4">
               <Card>
                 <CardContent className="space-y-4 p-6">
                   <div className="flex flex-wrap items-start justify-between gap-3">
                     <div>
                       <div className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-                        {t("fert.for", { f: res.fertilizer, c: cap(res.crop_label) })}
+                        {t("fert.for", { f: evalRes.fertilizer, c: cap(evalRes.crop_label) })}
                       </div>
                       <div className="mt-2">
                         <Badge tone={tone} className="px-3.5 py-1 text-sm">
@@ -314,16 +526,12 @@ export default function FertilizerEvaluation() {
                   </div>
 
                   <div className="space-y-2 border-t pt-4">
-                    <h4 className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-                      {t("fert.soilStatus")}
-                    </h4>
+                    <h4 className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">{t("fert.soilStatus")}</h4>
                     <div className="grid grid-cols-3 gap-3">
-                      {Object.entries(res.soil_status).map(([k, s]) => (
+                      {Object.entries(evalRes.soil_status).map(([k, s]) => (
                         <div key={k} className="rounded-xl border bg-secondary/45 p-3 text-center">
                           <div className="text-xs text-muted-foreground">{t(NUT_KEY[k])}</div>
-                          <div className={`mt-0.5 text-base font-bold capitalize ${STATUS_COLOR[s] || ""}`}>
-                            {t("fert." + s)}
-                          </div>
+                          <div className={`mt-0.5 text-base font-bold capitalize ${STATUS_COLOR[s] || ""}`}>{t("fert." + s)}</div>
                         </div>
                       ))}
                     </div>
@@ -331,31 +539,29 @@ export default function FertilizerEvaluation() {
 
                   <div className="space-y-1 border-t pt-4">
                     <h4 className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">{t("fert.why")}</h4>
-                    <List items={res.reasons} />
+                    <List items={evalRes.reasons} />
                   </div>
 
-                  {res.ph_note && <Alert kind="warn">{res.ph_note}</Alert>}
-                  {res.estimated?.length > 0 && <Alert kind="warn">{t("crop.estNote")}</Alert>}
-                  {res.problem_note && (
+                  {evalRes.ph_note && <Alert kind="warn">{evalRes.ph_note}</Alert>}
+                  {evalRes.estimated?.length > 0 && <Alert kind="warn">{t("crop.estNote")}</Alert>}
+                  {evalRes.problem_note && (
                     <Alert kind="info" className="mb-0">
-                      {t("prob." + res.problem_note.group, { name: res.problem_note.name })}
-                      {res.problem_note.missing ? " " + t("prob.missing", { nut: t(NUT_KEY[res.problem_note.missing]) }) : ""}
+                      {t("prob." + evalRes.problem_note.group, { name: evalRes.problem_note.name })}
+                      {evalRes.problem_note.missing ? " " + t("prob.missing", { nut: t(NUT_KEY[evalRes.problem_note.missing]) }) : ""}
                     </Alert>
                   )}
                 </CardContent>
               </Card>
 
-              {res.alternative && (
+              {evalRes.alternative && (
                 <Card className="border-primary/40 bg-gradient-to-br from-emerald-500/10 via-card to-card">
                   <CardContent className="space-y-1.5 p-5">
                     <div className="text-xs font-semibold uppercase tracking-wider text-primary">{t("fert.alt")}</div>
                     <h3 className="text-xl font-bold text-foreground">
-                      {res.alternative.fertilizer}{" "}
-                      <span className="text-sm font-semibold text-muted-foreground">
-                        ({res.alternative.npk.join("-")})
-                      </span>
+                      {evalRes.alternative.fertilizer}{" "}
+                      <span className="text-sm font-semibold text-muted-foreground">({evalRes.alternative.npk.join("-")})</span>
                     </h3>
-                    <p className="text-sm text-muted-foreground">{res.alternative.why}</p>
+                    <p className="text-sm text-muted-foreground">{evalRes.alternative.why}</p>
                   </CardContent>
                 </Card>
               )}
@@ -363,8 +569,8 @@ export default function FertilizerEvaluation() {
               <Card>
                 <CardContent className="space-y-3 p-5">
                   <h4 className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">{t("fert.use")}</h4>
-                  <List items={res.guidance} tone="ok" />
-                  <p className="text-xs text-muted-foreground">{t("fert.src", { s: res.npk_source, m: res.method })}</p>
+                  <List items={evalRes.guidance} tone="ok" />
+                  <p className="text-xs text-muted-foreground">{t("fert.src", { s: evalRes.npk_source, m: evalRes.method })}</p>
                 </CardContent>
               </Card>
             </div>

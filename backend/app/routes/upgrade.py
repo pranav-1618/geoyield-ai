@@ -1,4 +1,4 @@
-"""New endpoints: profit mode, government schemes, 'was this right?' feedback, WhatsApp/SMS bot."""
+"""Upgraded endpoints: profit mode (itemized costs + scenarios + MSP), pan-India schemes, feedback, WhatsApp/SMS bot."""
 import base64
 import hashlib
 import hmac
@@ -12,26 +12,41 @@ from pydantic import BaseModel, Field
 from app.database import db
 from app.i18n import norm, t
 from app.schemas.schemas import Location
-from app.services import bot_service, feedback_service, prices, profit_service, schemes_service
+from app.services import bot_service, feedback_service, geo_service, prices, profit_service, schemes_service
 
 router = APIRouter(prefix="/api")
 
 
 # ---------------- profit mode ----------------
 class ProfitIn(Location):
-    season: str = Field(..., min_length=2, max_length=20)
+    season: str = Field(..., min_length=2, max_length=30)
     area: float = Field(..., gt=0, le=100000)
     area_unit: Literal["acre", "hectare"] = "acre"
     crops: Optional[list[str]] = Field(None, max_length=15)
     prices: dict[str, float] = Field(default_factory=dict, description="crop -> Rs per quintal typed by the farmer")
-    costs: dict[str, float] = Field(default_factory=dict, description="crop -> cost per acre/hectare typed by the farmer")
+    costs: dict[str, float] = Field(default_factory=dict, description="crop -> flat cost per acre/hectare typed by the farmer")
+    cost_items: dict[str, dict[str, float]] = Field(default_factory=dict, description="crop -> itemized cost dict per acre/hectare")
+    default_cost_items: dict[str, float] = Field(default_factory=dict, description="shared itemized cost dict per acre/hectare")
 
 
 @router.get("/profit/options")
-def profit_options(state: str = Query(..., max_length=60), district: str | None = Query(None, max_length=60),
-                   season: str | None = Query(None, max_length=20)):
-    return {"candidates": profit_service.candidates(state, district, season), "all_crops": profit_service.addable_crops(),
-            "live_prices_enabled": prices.has_key()}
+def profit_options(
+    state: str = Query(..., max_length=80),
+    district: str | None = Query(None, max_length=80),
+    season: str | None = Query(None, max_length=30),
+):
+    loc = geo_service.resolve_location(state, district)
+    st = loc["state"] if loc.get("matched") and loc.get("state") else state
+    di = loc["district"] if loc.get("district_matched") and loc.get("district") else district
+    cands = profit_service.candidates(st, di, season)
+    msp_map = {c: prices.msp_for_crop(c) for c in set(cands + profit_service.addable_crops()) if prices.msp_for_crop(c)}
+    return {
+        "candidates": cands,
+        "all_crops": profit_service.addable_crops(),
+        "cost_categories": profit_service.COST_CATEGORIES,
+        "msp_benchmarks": msp_map,
+        "live_prices_enabled": prices.has_key(),
+    }
 
 
 @router.post("/profit/compare")
@@ -48,16 +63,35 @@ def profit_compare(body: ProfitIn):
         raise HTTPException(422, "No crops to compare. Pick at least one crop.")
     best = res.get("best") or "-"
     res["history_id"] = None if body.relocalize else db.save_analysis(
-        "profit_comparison", {k: v for k, v in inp.items() if k != "relocalize"}, res,
-        t("sum_profit", lang, crop=best), {"model": "yield model x price", "status": "trained"})
+        "profit_comparison",
+        {k: v for k, v in inp.items() if k != "relocalize"},
+        res,
+        t("sum_profit", lang, crop=best),
+        {"model": "yield model x price", "status": "trained"},
+    )
     return res
 
 
 # ---------------- government schemes ----------------
 @router.get("/schemes")
-def schemes(state: str | None = Query(None, max_length=60), crop: str | None = Query(None, max_length=60),
-            season: str | None = Query(None, max_length=20), lang: str = Query("en")):
-    return schemes_service.for_farmer(state, crop, season, norm(lang))
+def schemes(
+    state: str | None = Query(None, max_length=80),
+    district: str | None = Query(None, max_length=80),
+    crop: str | None = Query(None, max_length=80),
+    season: str | None = Query(None, max_length=30),
+    landholding_category: str | None = Query(None, max_length=30),
+    irrigation_category: str | None = Query(None, max_length=30),
+    lang: str = Query("en"),
+):
+    return schemes_service.for_farmer(
+        state=state,
+        crop=crop,
+        season=season,
+        lang=norm(lang),
+        district=district,
+        landholding_category=landholding_category,
+        irrigation_category=irrigation_category,
+    )
 
 
 # ---------------- "Was this right?" ----------------
@@ -73,8 +107,15 @@ class FeedbackIn(BaseModel):
 
 @router.post("/feedback")
 def feedback(body: FeedbackIn):
-    return feedback_service.submit(body.module, body.history_id, body.correct, body.actual_yield,
-                                   body.actual_crop, body.actual_price, body.comment)
+    return feedback_service.submit(
+        body.module,
+        body.history_id,
+        body.correct,
+        body.actual_yield,
+        body.actual_crop,
+        body.actual_price,
+        body.comment,
+    )
 
 
 @router.get("/feedback/summary")
@@ -84,8 +125,11 @@ def feedback_summary():
 
 @router.get("/feedback/export")
 def feedback_export():
-    return Response(content=feedback_service.export_csv(), media_type="text/csv",
-                    headers={"Content-Disposition": "attachment; filename=geoyield_feedback.csv"})
+    return Response(
+        content=feedback_service.export_csv(),
+        media_type="text/csv",
+        headers={"Content-Disposition": "attachment; filename=geoyield_feedback.csv"},
+    )
 
 
 # ---------------- WhatsApp / SMS bot ----------------
@@ -109,7 +153,7 @@ def twilio_signature(token: str, url: str, params: dict) -> str:
 async def bot_twilio(request: Request, From: str = Form(""), Body: str = Form("")):
     """Twilio webhook (WhatsApp and SMS use the same format). Replies with TwiML."""
     token, public = os.getenv("TWILIO_AUTH_TOKEN", ""), os.getenv("BOT_PUBLIC_URL", "").rstrip("/")
-    if token and public:  # check the message really comes from Twilio
+    if token and public:
         form = dict((await request.form()).items())
         sent = request.headers.get("X-Twilio-Signature", "")
         if not hmac.compare_digest(sent, twilio_signature(token, public + "/api/bot/twilio", form)):

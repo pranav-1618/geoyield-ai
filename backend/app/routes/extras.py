@@ -11,6 +11,9 @@ def problems(lang: str = Query("en")):
 
 
 @router.get("/area/crops")
-def area_crops(state: str = Query(..., max_length=60), district: str | None = Query(None, max_length=60),
-               season: str | None = Query(None, max_length=20)):
+def area_crops(
+    state: str = Query(..., max_length=80),
+    district: str | None = Query(None, max_length=80),
+    season: str | None = Query(None, max_length=30),
+):
     return soil_service.common_crops(state, district, season)

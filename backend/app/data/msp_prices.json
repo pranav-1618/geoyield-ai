@@ -1,0 +1,33 @@
+{
+  "_source": "Commission for Agricultural Costs and Prices (CACP) / Department of Agriculture & Farmers Welfare / Press Information Bureau (PIB)",
+  "_url": "https://desagri.gov.in/",
+  "_last_verified": "2026-11-26",
+  "_disclaimer": "Minimum Support Price (MSP) is an official Government of India procurement benchmark for 22 mandated crops (plus FRP for sugarcane). It is NOT a guaranteed mandi transaction price; actual prices depend on local procurement centres, FAQ quality norms, and open-market demand.",
+  "unit": "Rs per quintal",
+  "crops": {
+    "Rice": {"commodity": "Paddy (Common)", "season": "Kharif", "msp_2024_25": 2300, "msp_2025_26": 2369, "msp_2026_27": 2441},
+    "Paddy": {"commodity": "Paddy (Common)", "season": "Kharif", "msp_2024_25": 2300, "msp_2025_26": 2369, "msp_2026_27": 2441},
+    "Jowar": {"commodity": "Jowar (Hybrid)", "season": "Kharif", "msp_2024_25": 3371, "msp_2025_26": 3699, "msp_2026_27": 4023},
+    "Bajra": {"commodity": "Bajra", "season": "Kharif", "msp_2024_25": 2625, "msp_2025_26": 2775, "msp_2026_27": 2900},
+    "Ragi": {"commodity": "Ragi", "season": "Kharif", "msp_2024_25": 4290, "msp_2025_26": 4886, "msp_2026_27": 5205},
+    "Maize": {"commodity": "Maize", "season": "Kharif", "msp_2024_25": 2225, "msp_2025_26": 2400, "msp_2026_27": 2410},
+    "Arhar/Tur": {"commodity": "Tur / Arhar", "season": "Kharif", "msp_2024_25": 7550, "msp_2025_26": 8000, "msp_2026_27": 8450},
+    "Moong (Green Gram)": {"commodity": "Moong", "season": "Kharif", "msp_2024_25": 8682, "msp_2025_26": 8768, "msp_2026_27": 8780},
+    "Moong(Green Gram)": {"commodity": "Moong", "season": "Kharif", "msp_2024_25": 8682, "msp_2025_26": 8768, "msp_2026_27": 8780},
+    "Urad": {"commodity": "Urad", "season": "Kharif", "msp_2024_25": 7400, "msp_2025_26": 7800, "msp_2026_27": 8200},
+    "Groundnut": {"commodity": "Groundnut", "season": "Kharif", "msp_2024_25": 6783, "msp_2025_26": 7263, "msp_2026_27": 7517},
+    "Sunflower": {"commodity": "Sunflower Seed", "season": "Kharif", "msp_2024_25": 7280, "msp_2025_26": 7721, "msp_2026_27": 8343},
+    "Soyabean": {"commodity": "Soybean (Yellow)", "season": "Kharif", "msp_2024_25": 4892, "msp_2025_26": 5328, "msp_2026_27": 5708},
+    "Sesamum": {"commodity": "Sesamum", "season": "Kharif", "msp_2024_25": 9267, "msp_2025_26": 9846, "msp_2026_27": null},
+    "Niger seed": {"commodity": "Nigerseed", "season": "Kharif", "msp_2024_25": 8717, "msp_2025_26": 9537, "msp_2026_27": null},
+    "Wheat": {"commodity": "Wheat", "season": "Rabi", "msp_2024_25": 2275, "msp_2025_26": 2425, "msp_2026_27": 2585},
+    "Barley": {"commodity": "Barley", "season": "Rabi", "msp_2024_25": 1980, "msp_2025_26": 2150, "msp_2026_27": null},
+    "Gram": {"commodity": "Gram (Chana)", "season": "Rabi", "msp_2024_25": 5650, "msp_2025_26": 5875, "msp_2026_27": null},
+    "Masoor": {"commodity": "Lentil (Masur)", "season": "Rabi", "msp_2024_25": 6700, "msp_2025_26": 7000, "msp_2026_27": null},
+    "Rapeseed & Mustard": {"commodity": "Rapeseed & Mustard", "season": "Rabi", "msp_2024_25": 5950, "msp_2025_26": 6200, "msp_2026_27": null},
+    "Rapeseed &Mustard": {"commodity": "Rapeseed & Mustard", "season": "Rabi", "msp_2024_25": 5950, "msp_2025_26": 6200, "msp_2026_27": null},
+    "Safflower": {"commodity": "Safflower", "season": "Rabi", "msp_2024_25": 5940, "msp_2025_26": 6540, "msp_2026_27": null},
+    "Jute": {"commodity": "Jute", "season": "Kharif", "msp_2024_25": 5335, "msp_2025_26": 5650, "msp_2026_27": null},
+    "Copra": {"commodity": "Copra (Milling)", "season": "Whole Year", "msp_2024_25": 11160, "msp_2025_26": 11582, "msp_2026_27": null}
+  }
+}

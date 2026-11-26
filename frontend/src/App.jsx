@@ -11,6 +11,7 @@ import History from "./pages/History.jsx";
 import About from "./pages/About.jsx";
 import ProfitMode from "./pages/ProfitMode.jsx";
 import Schemes from "./pages/Schemes.jsx";
+import DataCoverage from "./pages/DataCoverage.jsx";
 import "./i18n/translations_upgrade.js";
 import "./i18n/translations_saas.js";
 import VoiceAssistant from "./voice/VoiceAssistant.jsx";
@@ -36,6 +37,7 @@ export default function App() {
         <Route path="/fertilizer" element={<FertilizerEvaluation />} />
         <Route path="/profit" element={<ProfitMode />} />
         <Route path="/schemes" element={<Schemes />} />
+        <Route path="/data-coverage" element={<DataCoverage />} />
         <Route path="/history" element={<History />} />
         <Route path="/about" element={<About />} />
         <Route path="*" element={<Navigate to="/" replace />} />

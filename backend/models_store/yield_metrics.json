@@ -1,17 +1,70 @@
 {
-  "dataset": "india_agriculture_crop_production.csv + crop_production.csv",
-  "rows_in_file": 345260,
-  "train_rows": 305057,
-  "test_rows": 34785,
-  "total_clean_rows": 340161,
-  "n_crops": 122,
-  "split": "time-based: train years < 2018, test years 2018..2019",
-  "MAE": 1.0292,
-  "RMSE": 3.1855,
-  "R2": 0.94,
-  "baseline_crop_average_MAE": 2.3034,
+  "model_version": "2.0.0",
+  "trained_at": "2026-11-26T18:08:27+00:00",
+  "selected_model": "HistGradientBoostingRegressor",
+  "dataset": "unified_india_apy.csv",
+  "rows_in_file": 353282,
+  "total_clean_rows": 335436,
+  "train_rows": 300365,
+  "test_rows": 34752,
+  "n_crops": 120,
+  "n_states": 35,
+  "n_districts": 710,
+  "split": "Temporal holdout (train < 2018, test 2018..2019) + 20% Geographic district holdout",
+  "MAE": 1.0461,
+  "RMSE": 3.2217,
+  "R2": 0.9386,
+  "prediction_interval_80_coverage": 0.7396,
+  "geographic_holdout": {
+    "unseen_districts": 142,
+    "test_rows": 68501,
+    "MAE": 1.1371,
+    "RMSE": 3.7669,
+    "R2": 0.9084
+  },
+  "model_comparison": {
+    "HistGradientBoostingRegressor": {
+      "temporal": {
+        "MAE": 1.0461,
+        "RMSE": 3.2217,
+        "R2": 0.9386
+      },
+      "geographic": {
+        "MAE": 1.1371,
+        "RMSE": 3.7669,
+        "R2": 0.9084
+      }
+    },
+    "XGBRegressor": {
+      "temporal": {
+        "MAE": 1.0885,
+        "RMSE": 3.2545,
+        "R2": 0.9373
+      },
+      "geographic": {
+        "MAE": 1.3469,
+        "RMSE": 4.1885,
+        "R2": 0.8867
+      }
+    },
+    "BaselineCropAverage": {
+      "temporal": {
+        "MAE": 2.3028,
+        "RMSE": 6.6094,
+        "R2": 0.7416
+      }
+    }
+  },
+  "baseline_crop_average_MAE": 2.3028,
   "baseline_crop_average_R2": 0.7416,
+  "feature_importance": {
+    "state": 0.1394,
+    "district": 0.013,
+    "season": 0.0016,
+    "crop": 0.846,
+    "crop_year": 0.0
+  },
   "unit": "tonnes per hectare",
   "latest_full_year": 2019,
-  "note": "Uses state, district, season, crop and year (auto-filled to latest year) with recency weighting."
+  "note": "Real DES tonnes/hectare without artificial scaling multipliers. Intervals are 10th-90th quantile predictions."
 }

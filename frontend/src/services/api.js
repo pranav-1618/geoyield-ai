@@ -2,10 +2,12 @@ export const BASE = import.meta.env.VITE_API_URL || "http://localhost:8000";
 let LANG = "en";
 const NO_BACKEND = {
   en: "Cannot reach the GeoYield backend. Start it with .\\run-backend.ps1 and check it is running at ",
-  hi: "GeoYield \u092C\u0948\u0915\u090F\u0902\u0921 \u0938\u0947 \u0938\u0902\u092A\u0930\u094D\u0915 \u0928\u0939\u0940\u0902 \u0939\u094B \u092A\u093E \u0930\u0939\u093E\u0964 \u0907\u0938\u0947 .\\run-backend.ps1 \u0938\u0947 \u0936\u0941\u0930\u0942 \u0915\u0930\u0947\u0902 \u0914\u0930 \u091C\u093E\u0901\u091A\u0947\u0902 \u0915\u093F \u092F\u0939 \u092F\u0939\u093E\u0901 \u091A\u0932 \u0930\u0939\u093E \u0939\u0948: ",
-  te: "GeoYield \u0C2C\u0C4D\u0C2F\u0C3E\u0C15\u0C46\u0C02\u0C21\u0C4D\u200C\u0C28\u0C41 \u0C1A\u0C47\u0C30\u0C41\u0C15\u0C4B\u0C32\u0C47\u0C15\u0C2A\u0C4B\u0C24\u0C41\u0C28\u0C4D\u0C28\u0C3E\u0C02. \u0C26\u0C40\u0C28\u0C4D\u0C28\u0C3F .\\run-backend.ps1 \u0C24\u0C4B \u0C2A\u0C4D\u0C30\u0C3E\u0C30\u0C02\u0C2D\u0C3F\u0C02\u0C1A\u0C3F \u0C07\u0C15\u0C4D\u0C15\u0C21 \u0C28\u0C21\u0C41\u0C38\u0C4D\u0C24\u0C4B\u0C02\u0C26\u0C4B \u0C1A\u0C42\u0C21\u0C02\u0C21\u0C3F: ",
+  hi: "GeoYield बैकएंड से संपर्क नहीं हो पा रहा। इसे .\\run-backend.ps1 से शुरू करें और जाँचें कि यह यहाँ चल रहा है: ",
+  te: "GeoYield బ్యాకెండ్‌ను చేరుకోలేకపోతున్నాం. దీన్ని .\\run-backend.ps1 తో ప్రారంభించి ఇక్కడ నడుస్తుందో చూడండి: ",
 };
-export const setApiLang = (l) => { LANG = l; };
+export const setApiLang = (l) => {
+  LANG = l;
+};
 
 async function request(path, options = {}) {
   let res;
@@ -24,8 +26,7 @@ async function request(path, options = {}) {
     const d = data?.detail;
     let msg = "Request failed (" + res.status + ")";
     if (typeof d === "string") msg = d;
-    else if (Array.isArray(d))
-      msg = d.map((e) => `${(e.loc || []).slice(1).join(".")}: ${e.msg}`).join("; ");
+    else if (Array.isArray(d)) msg = d.map((e) => `${(e.loc || []).slice(1).join(".")}: ${e.msg}`).join("; ");
     const err = new Error(msg);
     err.status = res.status;
     throw err;
@@ -41,6 +42,38 @@ const json = (body) => ({
 
 export const api = {
   status: () => request("/api/status"),
+
+  // Pan-India Geography
+  geoStates: () => request("/api/geo/states"),
+  geoDistricts: (state, q = "") =>
+    request(`/api/geo/districts?state=${encodeURIComponent(state)}${q ? `&q=${encodeURIComponent(q)}` : ""}`),
+  geoSubdistricts: (state, district, q = "") =>
+    request(
+      `/api/geo/subdistricts?state=${encodeURIComponent(state)}&district=${encodeURIComponent(district)}${
+        q ? `&q=${encodeURIComponent(q)}` : ""
+      }`
+    ),
+  geoResolve: (state, district) =>
+    request(`/api/geo/resolve?state=${encodeURIComponent(state)}${district ? `&district=${encodeURIComponent(district)}` : ""}`),
+
+  // Climate Intelligence Engine (coordinate-verified)
+  climateSummary: ({ state, district, season, latitude, longitude }) => {
+    const qs = new URLSearchParams({ state });
+    if (district) qs.set("district", district);
+    if (season) qs.set("season", season);
+    if (latitude !== "" && latitude !== null && latitude !== undefined) qs.set("latitude", String(latitude));
+    if (longitude !== "" && longitude !== null && longitude !== undefined) qs.set("longitude", String(longitude));
+    return request(`/api/climate/summary?${qs.toString()}`);
+  },
+
+  // Data Coverage Dashboard
+  coverageSummary: () => request("/api/coverage/summary"),
+  coverageByState: (state) => request(`/api/coverage/state/${encodeURIComponent(state)}`),
+  coverageByDistrict: (state, district) =>
+    request(`/api/coverage/district?state=${encodeURIComponent(state)}${district ? `&district=${encodeURIComponent(district)}` : ""}`),
+
+  // Soil Health, Crop Recommendation, Yield, Health
+  soilAnalyze: (b) => request("/api/soil/analyze", json(b)),
   recommendCrop: (b) => request("/api/crop/recommend", json(b)),
   yieldOptions: () => request("/api/yield/options"),
   predictYield: (b) => request("/api/yield/predict", json(b)),
@@ -51,20 +84,42 @@ export const api = {
     const q = `?lang=${LANG}` + (crop ? `&crop=${encodeURIComponent(crop)}` : "") + (relocalize ? "&relocalize=true" : "");
     return request(`/api/health/image${q}`, { method: "POST", body: fd });
   },
+
+  // Fertilizers
   fertilizers: () => request(`/api/fertilizers?lang=${LANG}`),
   problems: () => request(`/api/problems?lang=${LANG}`),
-  areaCrops: (state, district, season) => request(`/api/area/crops?state=${encodeURIComponent(state)}`
-    + (district ? `&district=${encodeURIComponent(district)}` : "") + (season ? `&season=${encodeURIComponent(season)}` : "")),
+  areaCrops: (state, district, season) =>
+    request(
+      `/api/area/crops?state=${encodeURIComponent(state)}` +
+        (district ? `&district=${encodeURIComponent(district)}` : "") +
+        (season ? `&season=${encodeURIComponent(season)}` : "")
+    ),
   evaluateFertilizer: (b) => request("/api/fertilizer/evaluate", json(b)),
-  profitOptions: (state, district, season) => request(`/api/profit/options?state=${encodeURIComponent(state)}`
-    + (district ? `&district=${encodeURIComponent(district)}` : "") + (season ? `&season=${encodeURIComponent(season)}` : "")),
+  recommendFertilizer: (b) => request("/api/fertilizer/recommend", json(b)),
+
+  // Profit & Schemes
+  profitOptions: (state, district, season) =>
+    request(
+      `/api/profit/options?state=${encodeURIComponent(state)}` +
+        (district ? `&district=${encodeURIComponent(district)}` : "") +
+        (season ? `&season=${encodeURIComponent(season)}` : "")
+    ),
   profitCompare: (b) => request("/api/profit/compare", json(b)),
-  schemes: (state, crop, season) => request(`/api/schemes?lang=${LANG}` + (state ? `&state=${encodeURIComponent(state)}` : "")
-    + (crop ? `&crop=${encodeURIComponent(crop)}` : "") + (season ? `&season=${encodeURIComponent(season)}` : "")),
+  schemes: (state, crop, season, opts = {}) => {
+    const qs = new URLSearchParams({ lang: LANG });
+    if (state) qs.set("state", state);
+    if (opts.district) qs.set("district", opts.district);
+    if (crop) qs.set("crop", crop);
+    if (season) qs.set("season", season);
+    if (opts.landholding_category) qs.set("landholding_category", opts.landholding_category);
+    if (opts.irrigation_category) qs.set("irrigation_category", opts.irrigation_category);
+    return request(`/api/schemes?${qs.toString()}`);
+  },
+
+  // Feedback & History
   sendFeedback: (b) => request("/api/feedback", json(b)),
   feedbackSummary: () => request("/api/feedback/summary"),
-  history: (module, limit = 50) =>
-    request(`/api/history?limit=${limit}${module ? `&module=${module}` : ""}`),
+  history: (module, limit = 50) => request(`/api/history?limit=${limit}${module ? `&module=${module}` : ""}`),
 };
 
 /** Convert form strings into a clean payload: numbers parsed, empty values dropped. */
@@ -81,10 +136,22 @@ export function cleanPayload(values, numericKeys) {
 export async function ttsBlob(text, lang) {
   let res;
   try {
-    res = await fetch(`${BASE}/api/tts`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ text, lang }) });
+    res = await fetch(`${BASE}/api/tts`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ text, lang }),
+    });
   } catch {
     throw new Error(NO_BACKEND[LANG] || NO_BACKEND.en);
   }
-  if (!res.ok) { let d = ""; try { d = (await res.json()).detail; } catch { /* ignore */ } throw new Error(d || "TTS failed"); }
+  if (!res.ok) {
+    let d = "";
+    try {
+      d = (await res.json()).detail;
+    } catch {
+      /* ignore */
+    }
+    throw new Error(d || "TTS failed");
+  }
   return res.blob();
 }

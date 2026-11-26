@@ -1,0 +1,8143 @@
+{
+  "_attribution": "Data from Open Admin Data (https://openadmindata.org/in/) — CC-BY-4.0. Please cite: https://github.com/open-admin-data/india-administrative-divisions",
+  "data": [
+    {
+      "id": "IN01",
+      "name": {
+        "local": "लक्षद्वीप",
+        "en": "Lakshadweep",
+        "slug": "lakshadweep-in01"
+      },
+      "code": {
+        "id": "IN01",
+        "iso": null
+      },
+      "district": [
+        {
+          "id": "IN01D001",
+          "name": {
+            "local": "Lakshadweep",
+            "en": "Lakshadweep",
+            "slug": "lakshadweep-in01d001"
+          },
+          "code": {
+            "id": "IN01D001",
+            "iso": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "IN02",
+      "name": {
+        "local": "चंडीगढ़",
+        "en": "Chandigarh",
+        "slug": "chandigarh-in02"
+      },
+      "code": {
+        "id": "IN02",
+        "iso": null
+      },
+      "district": [
+        {
+          "id": "IN02D001",
+          "name": {
+            "local": "Chandigarh",
+            "en": "Chandigarh",
+            "slug": "chandigarh-in02d001"
+          },
+          "code": {
+            "id": "IN02D001",
+            "iso": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "IN03",
+      "name": {
+        "local": "दिल्ली",
+        "en": "Delhi",
+        "slug": "delhi-in03"
+      },
+      "code": {
+        "id": "IN03",
+        "iso": null
+      },
+      "district": [
+        {
+          "id": "IN03D001",
+          "name": {
+            "local": "North Delhi",
+            "en": "North Delhi",
+            "slug": "north-delhi-in03d001"
+          },
+          "code": {
+            "id": "IN03D001",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN03D002",
+          "name": {
+            "local": "West Delhi",
+            "en": "West Delhi",
+            "slug": "west-delhi-in03d002"
+          },
+          "code": {
+            "id": "IN03D002",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN03D003",
+          "name": {
+            "local": "North West Delhi",
+            "en": "North West Delhi",
+            "slug": "north-west-delhi-in03d003"
+          },
+          "code": {
+            "id": "IN03D003",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN03D004",
+          "name": {
+            "local": "Central",
+            "en": "Central",
+            "slug": "central-in03d004"
+          },
+          "code": {
+            "id": "IN03D004",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN03D005",
+          "name": {
+            "local": "East Delhi",
+            "en": "East Delhi",
+            "slug": "east-delhi-in03d005"
+          },
+          "code": {
+            "id": "IN03D005",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN03D006",
+          "name": {
+            "local": "South Delhi",
+            "en": "South Delhi",
+            "slug": "south-delhi-in03d006"
+          },
+          "code": {
+            "id": "IN03D006",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN03D007",
+          "name": {
+            "local": "New Delhi",
+            "en": "New Delhi",
+            "slug": "new-delhi-in03d007"
+          },
+          "code": {
+            "id": "IN03D007",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN03D008",
+          "name": {
+            "local": "North East Delhi",
+            "en": "North East Delhi",
+            "slug": "north-east-delhi-in03d008"
+          },
+          "code": {
+            "id": "IN03D008",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN03D009",
+          "name": {
+            "local": "South West Delhi",
+            "en": "South West Delhi",
+            "slug": "south-west-delhi-in03d009"
+          },
+          "code": {
+            "id": "IN03D009",
+            "iso": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "IN04",
+      "name": {
+        "local": "हिमाचल प्रदेश",
+        "en": "Himachal Pradesh",
+        "slug": "himachal-pradesh-in04"
+      },
+      "code": {
+        "id": "IN04",
+        "iso": null
+      },
+      "district": [
+        {
+          "id": "IN04D001",
+          "name": {
+            "local": "Una",
+            "en": "Una",
+            "slug": "una-in04d001"
+          },
+          "code": {
+            "id": "IN04D001",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN04D002",
+          "name": {
+            "local": "Mandi",
+            "en": "Mandi",
+            "slug": "mandi-in04d002"
+          },
+          "code": {
+            "id": "IN04D002",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN04D003",
+          "name": {
+            "local": "Sirmaur",
+            "en": "Sirmaur",
+            "slug": "sirmaur-in04d003"
+          },
+          "code": {
+            "id": "IN04D003",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN04D004",
+          "name": {
+            "local": "Kangra",
+            "en": "Kangra",
+            "slug": "kangra-in04d004"
+          },
+          "code": {
+            "id": "IN04D004",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN04D005",
+          "name": {
+            "local": "Kullu",
+            "en": "Kullu",
+            "slug": "kullu-in04d005"
+          },
+          "code": {
+            "id": "IN04D005",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN04D006",
+          "name": {
+            "local": "Solan",
+            "en": "Solan",
+            "slug": "solan-in04d006"
+          },
+          "code": {
+            "id": "IN04D006",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN04D007",
+          "name": {
+            "local": "Shimla",
+            "en": "Shimla",
+            "slug": "shimla-in04d007"
+          },
+          "code": {
+            "id": "IN04D007",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN04D008",
+          "name": {
+            "local": "Kinnaur",
+            "en": "Kinnaur",
+            "slug": "kinnaur-in04d008"
+          },
+          "code": {
+            "id": "IN04D008",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN04D009",
+          "name": {
+            "local": "Chamba",
+            "en": "Chamba",
+            "slug": "chamba-in04d009"
+          },
+          "code": {
+            "id": "IN04D009",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN04D010",
+          "name": {
+            "local": "Lahul & Spiti",
+            "en": "Lahul & Spiti",
+            "slug": "lahul-spiti-in04d010"
+          },
+          "code": {
+            "id": "IN04D010",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN04D011",
+          "name": {
+            "local": "Hamirpur",
+            "en": "Hamirpur",
+            "slug": "hamirpur-in04d011"
+          },
+          "code": {
+            "id": "IN04D011",
+            "iso": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "IN05",
+      "name": {
+        "local": "हरियाणा",
+        "en": "Haryana",
+        "slug": "haryana-in05"
+      },
+      "code": {
+        "id": "IN05",
+        "iso": null
+      },
+      "district": [
+        {
+          "id": "IN05D001",
+          "name": {
+            "local": "Panipat",
+            "en": "Panipat",
+            "slug": "panipat-in05d001"
+          },
+          "code": {
+            "id": "IN05D001",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN05D002",
+          "name": {
+            "local": "Mahendragarh",
+            "en": "Mahendragarh",
+            "slug": "mahendragarh-in05d002"
+          },
+          "code": {
+            "id": "IN05D002",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN05D003",
+          "name": {
+            "local": "Kaithal",
+            "en": "Kaithal",
+            "slug": "kaithal-in05d003"
+          },
+          "code": {
+            "id": "IN05D003",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN05D004",
+          "name": {
+            "local": "Karnal",
+            "en": "Karnal",
+            "slug": "karnal-in05d004"
+          },
+          "code": {
+            "id": "IN05D004",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN05D005",
+          "name": {
+            "local": "Jind",
+            "en": "Jind",
+            "slug": "jind-in05d005"
+          },
+          "code": {
+            "id": "IN05D005",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN05D006",
+          "name": {
+            "local": "Rohtak",
+            "en": "Rohtak",
+            "slug": "rohtak-in05d006"
+          },
+          "code": {
+            "id": "IN05D006",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN05D007",
+          "name": {
+            "local": "Panchkula",
+            "en": "Panchkula",
+            "slug": "panchkula-in05d007"
+          },
+          "code": {
+            "id": "IN05D007",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN05D008",
+          "name": {
+            "local": "Faridabad",
+            "en": "Faridabad",
+            "slug": "faridabad-in05d008"
+          },
+          "code": {
+            "id": "IN05D008",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN05D009",
+          "name": {
+            "local": "Sirsa",
+            "en": "Sirsa",
+            "slug": "sirsa-in05d009"
+          },
+          "code": {
+            "id": "IN05D009",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN05D010",
+          "name": {
+            "local": "Hisar",
+            "en": "Hisar",
+            "slug": "hisar-in05d010"
+          },
+          "code": {
+            "id": "IN05D010",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN05D011",
+          "name": {
+            "local": "Yamunanagar",
+            "en": "Yamunanagar",
+            "slug": "yamunanagar-in05d011"
+          },
+          "code": {
+            "id": "IN05D011",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN05D012",
+          "name": {
+            "local": "Sonipat",
+            "en": "Sonipat",
+            "slug": "sonipat-in05d012"
+          },
+          "code": {
+            "id": "IN05D012",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN05D013",
+          "name": {
+            "local": "Kurukshetra",
+            "en": "Kurukshetra",
+            "slug": "kurukshetra-in05d013"
+          },
+          "code": {
+            "id": "IN05D013",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN05D014",
+          "name": {
+            "local": "Rewari",
+            "en": "Rewari",
+            "slug": "rewari-in05d014"
+          },
+          "code": {
+            "id": "IN05D014",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN05D015",
+          "name": {
+            "local": "Gurugram",
+            "en": "Gurugram",
+            "slug": "gurugram-in05d015"
+          },
+          "code": {
+            "id": "IN05D015",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN05D016",
+          "name": {
+            "local": "Ambala",
+            "en": "Ambala",
+            "slug": "ambala-in05d016"
+          },
+          "code": {
+            "id": "IN05D016",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN05D017",
+          "name": {
+            "local": "Fatehabad",
+            "en": "Fatehabad",
+            "slug": "fatehabad-in05d017"
+          },
+          "code": {
+            "id": "IN05D017",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN05D018",
+          "name": {
+            "local": "Bhiwani",
+            "en": "Bhiwani",
+            "slug": "bhiwani-in05d018"
+          },
+          "code": {
+            "id": "IN05D018",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN05D019",
+          "name": {
+            "local": "Jhajjar",
+            "en": "Jhajjar",
+            "slug": "jhajjar-in05d019"
+          },
+          "code": {
+            "id": "IN05D019",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN05D020",
+          "name": {
+            "local": "Mewat",
+            "en": "Mewat",
+            "slug": "mewat-in05d020"
+          },
+          "code": {
+            "id": "IN05D020",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN05D021",
+          "name": {
+            "local": "Palwal",
+            "en": "Palwal",
+            "slug": "palwal-in05d021"
+          },
+          "code": {
+            "id": "IN05D021",
+            "iso": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "IN06",
+      "name": {
+        "local": "आन्ध्र प्रदेश",
+        "en": "Andhra Pradesh",
+        "slug": "andhra-pradesh-in06"
+      },
+      "code": {
+        "id": "IN06",
+        "iso": null
+      },
+      "district": [
+        {
+          "id": "IN06D001",
+          "name": {
+            "local": "Kurnool",
+            "en": "Kurnool",
+            "slug": "kurnool-in06d001"
+          },
+          "code": {
+            "id": "IN06D001",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN06D002",
+          "name": {
+            "local": "Visakhapatnam",
+            "en": "Visakhapatnam",
+            "slug": "visakhapatnam-in06d002"
+          },
+          "code": {
+            "id": "IN06D002",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN06D003",
+          "name": {
+            "local": "East Godavari",
+            "en": "East Godavari",
+            "slug": "east-godavari-in06d003"
+          },
+          "code": {
+            "id": "IN06D003",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN06D004",
+          "name": {
+            "local": "Prakasam",
+            "en": "Prakasam",
+            "slug": "prakasam-in06d004"
+          },
+          "code": {
+            "id": "IN06D004",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN06D005",
+          "name": {
+            "local": "Krishna",
+            "en": "Krishna",
+            "slug": "krishna-in06d005"
+          },
+          "code": {
+            "id": "IN06D005",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN06D006",
+          "name": {
+            "local": "Guntur",
+            "en": "Guntur",
+            "slug": "guntur-in06d006"
+          },
+          "code": {
+            "id": "IN06D006",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN06D007",
+          "name": {
+            "local": "Anantapur",
+            "en": "Anantapur",
+            "slug": "anantapur-in06d007"
+          },
+          "code": {
+            "id": "IN06D007",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN06D008",
+          "name": {
+            "local": "Chittoor",
+            "en": "Chittoor",
+            "slug": "chittoor-in06d008"
+          },
+          "code": {
+            "id": "IN06D008",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN06D009",
+          "name": {
+            "local": "Vizianagaram",
+            "en": "Vizianagaram",
+            "slug": "vizianagaram-in06d009"
+          },
+          "code": {
+            "id": "IN06D009",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN06D010",
+          "name": {
+            "local": "Hyderabad",
+            "en": "Hyderabad",
+            "slug": "hyderabad-in06d010"
+          },
+          "code": {
+            "id": "IN06D010",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN06D011",
+          "name": {
+            "local": "Srikakulam",
+            "en": "Srikakulam",
+            "slug": "srikakulam-in06d011"
+          },
+          "code": {
+            "id": "IN06D011",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN06D012",
+          "name": {
+            "local": "West Godavari",
+            "en": "West Godavari",
+            "slug": "west-godavari-in06d012"
+          },
+          "code": {
+            "id": "IN06D012",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN06D013",
+          "name": {
+            "local": "Sri Potti Sriramulu Nellore",
+            "en": "Sri Potti Sriramulu Nellore",
+            "slug": "sri-potti-sriramulu-nellore-in06d013"
+          },
+          "code": {
+            "id": "IN06D013",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN06D014",
+          "name": {
+            "local": "Y.s.r.",
+            "en": "Y.s.r.",
+            "slug": "y-s-r-in06d014"
+          },
+          "code": {
+            "id": "IN06D014",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN06D015",
+          "name": {
+            "local": "Yanam",
+            "en": "Yanam",
+            "slug": "yanam-in06d015"
+          },
+          "code": {
+            "id": "IN06D015",
+            "iso": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "IN07",
+      "name": {
+        "local": "केरल",
+        "en": "Kerala",
+        "slug": "kerala-in07"
+      },
+      "code": {
+        "id": "IN07",
+        "iso": null
+      },
+      "district": [
+        {
+          "id": "IN07D001",
+          "name": {
+            "local": "Malappuram",
+            "en": "Malappuram",
+            "slug": "malappuram-in07d001"
+          },
+          "code": {
+            "id": "IN07D001",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN07D002",
+          "name": {
+            "local": "Kannur",
+            "en": "Kannur",
+            "slug": "kannur-in07d002"
+          },
+          "code": {
+            "id": "IN07D002",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN07D003",
+          "name": {
+            "local": "Kollam",
+            "en": "Kollam",
+            "slug": "kollam-in07d003"
+          },
+          "code": {
+            "id": "IN07D003",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN07D004",
+          "name": {
+            "local": "Palakkad",
+            "en": "Palakkad",
+            "slug": "palakkad-in07d004"
+          },
+          "code": {
+            "id": "IN07D004",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN07D005",
+          "name": {
+            "local": "Pathanamthitta",
+            "en": "Pathanamthitta",
+            "slug": "pathanamthitta-in07d005"
+          },
+          "code": {
+            "id": "IN07D005",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN07D006",
+          "name": {
+            "local": "Wayanad",
+            "en": "Wayanad",
+            "slug": "wayanad-in07d006"
+          },
+          "code": {
+            "id": "IN07D006",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN07D007",
+          "name": {
+            "local": "Thiruvananthapuram",
+            "en": "Thiruvananthapuram",
+            "slug": "thiruvananthapuram-in07d007"
+          },
+          "code": {
+            "id": "IN07D007",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN07D008",
+          "name": {
+            "local": "Thrissur",
+            "en": "Thrissur",
+            "slug": "thrissur-in07d008"
+          },
+          "code": {
+            "id": "IN07D008",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN07D009",
+          "name": {
+            "local": "Alappuzha",
+            "en": "Alappuzha",
+            "slug": "alappuzha-in07d009"
+          },
+          "code": {
+            "id": "IN07D009",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN07D010",
+          "name": {
+            "local": "Kasaragod",
+            "en": "Kasaragod",
+            "slug": "kasaragod-in07d010"
+          },
+          "code": {
+            "id": "IN07D010",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN07D011",
+          "name": {
+            "local": "Kozhikode",
+            "en": "Kozhikode",
+            "slug": "kozhikode-in07d011"
+          },
+          "code": {
+            "id": "IN07D011",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN07D012",
+          "name": {
+            "local": "Idukki",
+            "en": "Idukki",
+            "slug": "idukki-in07d012"
+          },
+          "code": {
+            "id": "IN07D012",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN07D013",
+          "name": {
+            "local": "Ernakulam",
+            "en": "Ernakulam",
+            "slug": "ernakulam-in07d013"
+          },
+          "code": {
+            "id": "IN07D013",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN07D014",
+          "name": {
+            "local": "Kottayam",
+            "en": "Kottayam",
+            "slug": "kottayam-in07d014"
+          },
+          "code": {
+            "id": "IN07D014",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN07D015",
+          "name": {
+            "local": "Mahe",
+            "en": "Mahe",
+            "slug": "mahe-in07d015"
+          },
+          "code": {
+            "id": "IN07D015",
+            "iso": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "IN08",
+      "name": {
+        "local": "ओडिशा",
+        "en": "Odisha",
+        "slug": "odisha-in08"
+      },
+      "code": {
+        "id": "IN08",
+        "iso": null
+      },
+      "district": [
+        {
+          "id": "IN08D001",
+          "name": {
+            "local": "Sambalpur",
+            "en": "Sambalpur",
+            "slug": "sambalpur-in08d001"
+          },
+          "code": {
+            "id": "IN08D001",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN08D002",
+          "name": {
+            "local": "Cuttack",
+            "en": "Cuttack",
+            "slug": "cuttack-in08d002"
+          },
+          "code": {
+            "id": "IN08D002",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN08D003",
+          "name": {
+            "local": "Bhadrak",
+            "en": "Bhadrak",
+            "slug": "bhadrak-in08d003"
+          },
+          "code": {
+            "id": "IN08D003",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN08D004",
+          "name": {
+            "local": "Jagatsinghapur",
+            "en": "Jagatsinghapur",
+            "slug": "jagatsinghapur-in08d004"
+          },
+          "code": {
+            "id": "IN08D004",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN08D005",
+          "name": {
+            "local": "Mayurbhanj",
+            "en": "Mayurbhanj",
+            "slug": "mayurbhanj-in08d005"
+          },
+          "code": {
+            "id": "IN08D005",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN08D006",
+          "name": {
+            "local": "Rayagada",
+            "en": "Rayagada",
+            "slug": "rayagada-in08d006"
+          },
+          "code": {
+            "id": "IN08D006",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN08D007",
+          "name": {
+            "local": "Ganjam",
+            "en": "Ganjam",
+            "slug": "ganjam-in08d007"
+          },
+          "code": {
+            "id": "IN08D007",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN08D008",
+          "name": {
+            "local": "Koraput",
+            "en": "Koraput",
+            "slug": "koraput-in08d008"
+          },
+          "code": {
+            "id": "IN08D008",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN08D009",
+          "name": {
+            "local": "Puri",
+            "en": "Puri",
+            "slug": "puri-in08d009"
+          },
+          "code": {
+            "id": "IN08D009",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN08D010",
+          "name": {
+            "local": "Bargarh",
+            "en": "Bargarh",
+            "slug": "bargarh-in08d010"
+          },
+          "code": {
+            "id": "IN08D010",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN08D011",
+          "name": {
+            "local": "Khordha",
+            "en": "Khordha",
+            "slug": "khordha-in08d011"
+          },
+          "code": {
+            "id": "IN08D011",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN08D012",
+          "name": {
+            "local": "Baleshwar",
+            "en": "Baleshwar",
+            "slug": "baleshwar-in08d012"
+          },
+          "code": {
+            "id": "IN08D012",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN08D013",
+          "name": {
+            "local": "Jharsuguda",
+            "en": "Jharsuguda",
+            "slug": "jharsuguda-in08d013"
+          },
+          "code": {
+            "id": "IN08D013",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN08D014",
+          "name": {
+            "local": "Debagarh",
+            "en": "Debagarh",
+            "slug": "debagarh-in08d014"
+          },
+          "code": {
+            "id": "IN08D014",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN08D015",
+          "name": {
+            "local": "Sundargarh",
+            "en": "Sundargarh",
+            "slug": "sundargarh-in08d015"
+          },
+          "code": {
+            "id": "IN08D015",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN08D016",
+          "name": {
+            "local": "Kendujhar",
+            "en": "Kendujhar",
+            "slug": "kendujhar-in08d016"
+          },
+          "code": {
+            "id": "IN08D016",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN08D017",
+          "name": {
+            "local": "Kendrapara",
+            "en": "Kendrapara",
+            "slug": "kendrapara-in08d017"
+          },
+          "code": {
+            "id": "IN08D017",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN08D018",
+          "name": {
+            "local": "Jajapur",
+            "en": "Jajapur",
+            "slug": "jajapur-in08d018"
+          },
+          "code": {
+            "id": "IN08D018",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN08D019",
+          "name": {
+            "local": "Dhenkanal",
+            "en": "Dhenkanal",
+            "slug": "dhenkanal-in08d019"
+          },
+          "code": {
+            "id": "IN08D019",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN08D020",
+          "name": {
+            "local": "Anugul",
+            "en": "Anugul",
+            "slug": "anugul-in08d020"
+          },
+          "code": {
+            "id": "IN08D020",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN08D021",
+          "name": {
+            "local": "Nayagarh",
+            "en": "Nayagarh",
+            "slug": "nayagarh-in08d021"
+          },
+          "code": {
+            "id": "IN08D021",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN08D022",
+          "name": {
+            "local": "Gajapati",
+            "en": "Gajapati",
+            "slug": "gajapati-in08d022"
+          },
+          "code": {
+            "id": "IN08D022",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN08D023",
+          "name": {
+            "local": "Kandhamal",
+            "en": "Kandhamal",
+            "slug": "kandhamal-in08d023"
+          },
+          "code": {
+            "id": "IN08D023",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN08D024",
+          "name": {
+            "local": "Bauda",
+            "en": "Bauda",
+            "slug": "bauda-in08d024"
+          },
+          "code": {
+            "id": "IN08D024",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN08D025",
+          "name": {
+            "local": "Subarnapur",
+            "en": "Subarnapur",
+            "slug": "subarnapur-in08d025"
+          },
+          "code": {
+            "id": "IN08D025",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN08D026",
+          "name": {
+            "local": "Balangir",
+            "en": "Balangir",
+            "slug": "balangir-in08d026"
+          },
+          "code": {
+            "id": "IN08D026",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN08D027",
+          "name": {
+            "local": "Nuapada",
+            "en": "Nuapada",
+            "slug": "nuapada-in08d027"
+          },
+          "code": {
+            "id": "IN08D027",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN08D028",
+          "name": {
+            "local": "Kalahandi",
+            "en": "Kalahandi",
+            "slug": "kalahandi-in08d028"
+          },
+          "code": {
+            "id": "IN08D028",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN08D029",
+          "name": {
+            "local": "Nabarangapur",
+            "en": "Nabarangapur",
+            "slug": "nabarangapur-in08d029"
+          },
+          "code": {
+            "id": "IN08D029",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN08D030",
+          "name": {
+            "local": "Malkangiri",
+            "en": "Malkangiri",
+            "slug": "malkangiri-in08d030"
+          },
+          "code": {
+            "id": "IN08D030",
+            "iso": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "IN09",
+      "name": {
+        "local": "Dadra and Nagar Haveli",
+        "en": "Dadra and Nagar Haveli",
+        "slug": "dadra-and-nagar-haveli-in09"
+      },
+      "code": {
+        "id": "IN09",
+        "iso": null
+      },
+      "district": [
+        {
+          "id": "IN09D001",
+          "name": {
+            "local": "Dadra & Nagar Haveli",
+            "en": "Dadra & Nagar Haveli",
+            "slug": "dadra-nagar-haveli-in09d001"
+          },
+          "code": {
+            "id": "IN09D001",
+            "iso": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "IN10",
+      "name": {
+        "local": "कर्नाटक",
+        "en": "Karnataka",
+        "slug": "karnataka-in10"
+      },
+      "code": {
+        "id": "IN10",
+        "iso": null
+      },
+      "district": [
+        {
+          "id": "IN10D001",
+          "name": {
+            "local": "Udupi",
+            "en": "Udupi",
+            "slug": "udupi-in10d001"
+          },
+          "code": {
+            "id": "IN10D001",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN10D002",
+          "name": {
+            "local": "Kodagu",
+            "en": "Kodagu",
+            "slug": "kodagu-in10d002"
+          },
+          "code": {
+            "id": "IN10D002",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN10D003",
+          "name": {
+            "local": "Bangalore Rural",
+            "en": "Bangalore Rural",
+            "slug": "bangalore-rural-in10d003"
+          },
+          "code": {
+            "id": "IN10D003",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN10D004",
+          "name": {
+            "local": "Kolar",
+            "en": "Kolar",
+            "slug": "kolar-in10d004"
+          },
+          "code": {
+            "id": "IN10D004",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN10D005",
+          "name": {
+            "local": "Mandya",
+            "en": "Mandya",
+            "slug": "mandya-in10d005"
+          },
+          "code": {
+            "id": "IN10D005",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN10D006",
+          "name": {
+            "local": "Davanagere",
+            "en": "Davanagere",
+            "slug": "davanagere-in10d006"
+          },
+          "code": {
+            "id": "IN10D006",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN10D007",
+          "name": {
+            "local": "Shimoga",
+            "en": "Shimoga",
+            "slug": "shimoga-in10d007"
+          },
+          "code": {
+            "id": "IN10D007",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN10D008",
+          "name": {
+            "local": "Chikmagalur",
+            "en": "Chikmagalur",
+            "slug": "chikmagalur-in10d008"
+          },
+          "code": {
+            "id": "IN10D008",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN10D009",
+          "name": {
+            "local": "Bellary",
+            "en": "Bellary",
+            "slug": "bellary-in10d009"
+          },
+          "code": {
+            "id": "IN10D009",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN10D010",
+          "name": {
+            "local": "Chitradurga",
+            "en": "Chitradurga",
+            "slug": "chitradurga-in10d010"
+          },
+          "code": {
+            "id": "IN10D010",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN10D011",
+          "name": {
+            "local": "Bagalkot",
+            "en": "Bagalkot",
+            "slug": "bagalkot-in10d011"
+          },
+          "code": {
+            "id": "IN10D011",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN10D012",
+          "name": {
+            "local": "Dharwad",
+            "en": "Dharwad",
+            "slug": "dharwad-in10d012"
+          },
+          "code": {
+            "id": "IN10D012",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN10D013",
+          "name": {
+            "local": "Hassan",
+            "en": "Hassan",
+            "slug": "hassan-in10d013"
+          },
+          "code": {
+            "id": "IN10D013",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN10D014",
+          "name": {
+            "local": "Uttara Kannada",
+            "en": "Uttara Kannada",
+            "slug": "uttara-kannada-in10d014"
+          },
+          "code": {
+            "id": "IN10D014",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN10D015",
+          "name": {
+            "local": "Tumkur",
+            "en": "Tumkur",
+            "slug": "tumkur-in10d015"
+          },
+          "code": {
+            "id": "IN10D015",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN10D016",
+          "name": {
+            "local": "Raichur",
+            "en": "Raichur",
+            "slug": "raichur-in10d016"
+          },
+          "code": {
+            "id": "IN10D016",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN10D017",
+          "name": {
+            "local": "Dakshina Kannada",
+            "en": "Dakshina Kannada",
+            "slug": "dakshina-kannada-in10d017"
+          },
+          "code": {
+            "id": "IN10D017",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN10D018",
+          "name": {
+            "local": "Koppal",
+            "en": "Koppal",
+            "slug": "koppal-in10d018"
+          },
+          "code": {
+            "id": "IN10D018",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN10D019",
+          "name": {
+            "local": "Mysore",
+            "en": "Mysore",
+            "slug": "mysore-in10d019"
+          },
+          "code": {
+            "id": "IN10D019",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN10D020",
+          "name": {
+            "local": "Gadag",
+            "en": "Gadag",
+            "slug": "gadag-in10d020"
+          },
+          "code": {
+            "id": "IN10D020",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN10D021",
+          "name": {
+            "local": "Bangalore",
+            "en": "Bangalore",
+            "slug": "bangalore-in10d021"
+          },
+          "code": {
+            "id": "IN10D021",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN10D022",
+          "name": {
+            "local": "Ramanagara",
+            "en": "Ramanagara",
+            "slug": "ramanagara-in10d022"
+          },
+          "code": {
+            "id": "IN10D022",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN10D023",
+          "name": {
+            "local": "Chamrajnagar",
+            "en": "Chamrajnagar",
+            "slug": "chamrajnagar-in10d023"
+          },
+          "code": {
+            "id": "IN10D023",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN10D024",
+          "name": {
+            "local": "Belgaum",
+            "en": "Belgaum",
+            "slug": "belgaum-in10d024"
+          },
+          "code": {
+            "id": "IN10D024",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN10D025",
+          "name": {
+            "local": "Bidar",
+            "en": "Bidar",
+            "slug": "bidar-in10d025"
+          },
+          "code": {
+            "id": "IN10D025",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN10D026",
+          "name": {
+            "local": "Haveri",
+            "en": "Haveri",
+            "slug": "haveri-in10d026"
+          },
+          "code": {
+            "id": "IN10D026",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN10D027",
+          "name": {
+            "local": "Gulbarga",
+            "en": "Gulbarga",
+            "slug": "gulbarga-in10d027"
+          },
+          "code": {
+            "id": "IN10D027",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN10D028",
+          "name": {
+            "local": "Yadgir",
+            "en": "Yadgir",
+            "slug": "yadgir-in10d028"
+          },
+          "code": {
+            "id": "IN10D028",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN10D029",
+          "name": {
+            "local": "Chikkaballapura",
+            "en": "Chikkaballapura",
+            "slug": "chikkaballapura-in10d029"
+          },
+          "code": {
+            "id": "IN10D029",
+            "iso": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "IN11",
+      "name": {
+        "local": "महाराष्ट्र",
+        "en": "Maharashtra",
+        "slug": "maharashtra-in11"
+      },
+      "code": {
+        "id": "IN11",
+        "iso": null
+      },
+      "district": [
+        {
+          "id": "IN11D001",
+          "name": {
+            "local": "Jalgaon",
+            "en": "Jalgaon",
+            "slug": "jalgaon-in11d001"
+          },
+          "code": {
+            "id": "IN11D001",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN11D002",
+          "name": {
+            "local": "Thane",
+            "en": "Thane",
+            "slug": "thane-in11d002"
+          },
+          "code": {
+            "id": "IN11D002",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN11D003",
+          "name": {
+            "local": "Jalna",
+            "en": "Jalna",
+            "slug": "jalna-in11d003"
+          },
+          "code": {
+            "id": "IN11D003",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN11D004",
+          "name": {
+            "local": "Satara",
+            "en": "Satara",
+            "slug": "satara-in11d004"
+          },
+          "code": {
+            "id": "IN11D004",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN11D005",
+          "name": {
+            "local": "Akola",
+            "en": "Akola",
+            "slug": "akola-in11d005"
+          },
+          "code": {
+            "id": "IN11D005",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN11D006",
+          "name": {
+            "local": "Buldana",
+            "en": "Buldana",
+            "slug": "buldana-in11d006"
+          },
+          "code": {
+            "id": "IN11D006",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN11D007",
+          "name": {
+            "local": "Mumbai Suburban",
+            "en": "Mumbai Suburban",
+            "slug": "mumbai-suburban-in11d007"
+          },
+          "code": {
+            "id": "IN11D007",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN11D008",
+          "name": {
+            "local": "Dhule",
+            "en": "Dhule",
+            "slug": "dhule-in11d008"
+          },
+          "code": {
+            "id": "IN11D008",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN11D009",
+          "name": {
+            "local": "Sangli",
+            "en": "Sangli",
+            "slug": "sangli-in11d009"
+          },
+          "code": {
+            "id": "IN11D009",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN11D010",
+          "name": {
+            "local": "Kolhapur",
+            "en": "Kolhapur",
+            "slug": "kolhapur-in11d010"
+          },
+          "code": {
+            "id": "IN11D010",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN11D011",
+          "name": {
+            "local": "Gondiya",
+            "en": "Gondiya",
+            "slug": "gondiya-in11d011"
+          },
+          "code": {
+            "id": "IN11D011",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN11D012",
+          "name": {
+            "local": "Yavatmal",
+            "en": "Yavatmal",
+            "slug": "yavatmal-in11d012"
+          },
+          "code": {
+            "id": "IN11D012",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN11D013",
+          "name": {
+            "local": "Nanded",
+            "en": "Nanded",
+            "slug": "nanded-in11d013"
+          },
+          "code": {
+            "id": "IN11D013",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN11D014",
+          "name": {
+            "local": "Nashik",
+            "en": "Nashik",
+            "slug": "nashik-in11d014"
+          },
+          "code": {
+            "id": "IN11D014",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN11D015",
+          "name": {
+            "local": "Solapur",
+            "en": "Solapur",
+            "slug": "solapur-in11d015"
+          },
+          "code": {
+            "id": "IN11D015",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN11D016",
+          "name": {
+            "local": "Bhandara",
+            "en": "Bhandara",
+            "slug": "bhandara-in11d016"
+          },
+          "code": {
+            "id": "IN11D016",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN11D017",
+          "name": {
+            "local": "Nagpur",
+            "en": "Nagpur",
+            "slug": "nagpur-in11d017"
+          },
+          "code": {
+            "id": "IN11D017",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN11D018",
+          "name": {
+            "local": "Mumbai",
+            "en": "Mumbai",
+            "slug": "mumbai-in11d018"
+          },
+          "code": {
+            "id": "IN11D018",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN11D019",
+          "name": {
+            "local": "Chandrapur",
+            "en": "Chandrapur",
+            "slug": "chandrapur-in11d019"
+          },
+          "code": {
+            "id": "IN11D019",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN11D020",
+          "name": {
+            "local": "Pune",
+            "en": "Pune",
+            "slug": "pune-in11d020"
+          },
+          "code": {
+            "id": "IN11D020",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN11D021",
+          "name": {
+            "local": "Ratnagiri",
+            "en": "Ratnagiri",
+            "slug": "ratnagiri-in11d021"
+          },
+          "code": {
+            "id": "IN11D021",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN11D022",
+          "name": {
+            "local": "Ahmadnagar",
+            "en": "Ahmadnagar",
+            "slug": "ahmadnagar-in11d022"
+          },
+          "code": {
+            "id": "IN11D022",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN11D023",
+          "name": {
+            "local": "Osmanabad",
+            "en": "Osmanabad",
+            "slug": "osmanabad-in11d023"
+          },
+          "code": {
+            "id": "IN11D023",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN11D024",
+          "name": {
+            "local": "Wardha",
+            "en": "Wardha",
+            "slug": "wardha-in11d024"
+          },
+          "code": {
+            "id": "IN11D024",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN11D025",
+          "name": {
+            "local": "Nandurbar",
+            "en": "Nandurbar",
+            "slug": "nandurbar-in11d025"
+          },
+          "code": {
+            "id": "IN11D025",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN11D026",
+          "name": {
+            "local": "Washim",
+            "en": "Washim",
+            "slug": "washim-in11d026"
+          },
+          "code": {
+            "id": "IN11D026",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN11D027",
+          "name": {
+            "local": "Amravati",
+            "en": "Amravati",
+            "slug": "amravati-in11d027"
+          },
+          "code": {
+            "id": "IN11D027",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN11D028",
+          "name": {
+            "local": "Gadchiroli",
+            "en": "Gadchiroli",
+            "slug": "gadchiroli-in11d028"
+          },
+          "code": {
+            "id": "IN11D028",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN11D029",
+          "name": {
+            "local": "Hingoli",
+            "en": "Hingoli",
+            "slug": "hingoli-in11d029"
+          },
+          "code": {
+            "id": "IN11D029",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN11D030",
+          "name": {
+            "local": "Parbhani",
+            "en": "Parbhani",
+            "slug": "parbhani-in11d030"
+          },
+          "code": {
+            "id": "IN11D030",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN11D031",
+          "name": {
+            "local": "Bid",
+            "en": "Bid",
+            "slug": "bid-in11d031"
+          },
+          "code": {
+            "id": "IN11D031",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN11D032",
+          "name": {
+            "local": "Latur",
+            "en": "Latur",
+            "slug": "latur-in11d032"
+          },
+          "code": {
+            "id": "IN11D032",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN11D033",
+          "name": {
+            "local": "Sindhudurg",
+            "en": "Sindhudurg",
+            "slug": "sindhudurg-in11d033"
+          },
+          "code": {
+            "id": "IN11D033",
+            "iso": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "IN12",
+      "name": {
+        "local": "अण्डमान और निकोबार द्वीपसमूह",
+        "en": "Andaman and Nicobar Islands",
+        "slug": "andaman-and-nicobar-islands-in12"
+      },
+      "code": {
+        "id": "IN12",
+        "iso": null
+      },
+      "district": [
+        {
+          "id": "IN12D001",
+          "name": {
+            "local": "Nicobar",
+            "en": "Nicobar",
+            "slug": "nicobar-in12d001"
+          },
+          "code": {
+            "id": "IN12D001",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN12D002",
+          "name": {
+            "local": "North & Middle Andaman",
+            "en": "North & Middle Andaman",
+            "slug": "north-middle-andaman-in12d002"
+          },
+          "code": {
+            "id": "IN12D002",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN12D003",
+          "name": {
+            "local": "South Andaman",
+            "en": "South Andaman",
+            "slug": "south-andaman-in12d003"
+          },
+          "code": {
+            "id": "IN12D003",
+            "iso": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "IN13",
+      "name": {
+        "local": "असम",
+        "en": "Assam",
+        "slug": "assam-in13"
+      },
+      "code": {
+        "id": "IN13",
+        "iso": null
+      },
+      "district": [
+        {
+          "id": "IN13D001",
+          "name": {
+            "local": "Darrang",
+            "en": "Darrang",
+            "slug": "darrang-in13d001"
+          },
+          "code": {
+            "id": "IN13D001",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN13D002",
+          "name": {
+            "local": "Sonitpur",
+            "en": "Sonitpur",
+            "slug": "sonitpur-in13d002"
+          },
+          "code": {
+            "id": "IN13D002",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN13D003",
+          "name": {
+            "local": "Dibrugarh",
+            "en": "Dibrugarh",
+            "slug": "dibrugarh-in13d003"
+          },
+          "code": {
+            "id": "IN13D003",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN13D004",
+          "name": {
+            "local": "Bongaigaon",
+            "en": "Bongaigaon",
+            "slug": "bongaigaon-in13d004"
+          },
+          "code": {
+            "id": "IN13D004",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN13D005",
+          "name": {
+            "local": "Dhubri",
+            "en": "Dhubri",
+            "slug": "dhubri-in13d005"
+          },
+          "code": {
+            "id": "IN13D005",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN13D006",
+          "name": {
+            "local": "Goalpara",
+            "en": "Goalpara",
+            "slug": "goalpara-in13d006"
+          },
+          "code": {
+            "id": "IN13D006",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN13D007",
+          "name": {
+            "local": "Kokrajhar",
+            "en": "Kokrajhar",
+            "slug": "kokrajhar-in13d007"
+          },
+          "code": {
+            "id": "IN13D007",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN13D008",
+          "name": {
+            "local": "Nagaon",
+            "en": "Nagaon",
+            "slug": "nagaon-in13d008"
+          },
+          "code": {
+            "id": "IN13D008",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN13D009",
+          "name": {
+            "local": "Kamrup",
+            "en": "Kamrup",
+            "slug": "kamrup-in13d009"
+          },
+          "code": {
+            "id": "IN13D009",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN13D010",
+          "name": {
+            "local": "Tinsukia",
+            "en": "Tinsukia",
+            "slug": "tinsukia-in13d010"
+          },
+          "code": {
+            "id": "IN13D010",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN13D011",
+          "name": {
+            "local": "Jorhat",
+            "en": "Jorhat",
+            "slug": "jorhat-in13d011"
+          },
+          "code": {
+            "id": "IN13D011",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN13D012",
+          "name": {
+            "local": "Golaghat",
+            "en": "Golaghat",
+            "slug": "golaghat-in13d012"
+          },
+          "code": {
+            "id": "IN13D012",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN13D013",
+          "name": {
+            "local": "Dhemaji",
+            "en": "Dhemaji",
+            "slug": "dhemaji-in13d013"
+          },
+          "code": {
+            "id": "IN13D013",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN13D014",
+          "name": {
+            "local": "Marigaon",
+            "en": "Marigaon",
+            "slug": "marigaon-in13d014"
+          },
+          "code": {
+            "id": "IN13D014",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN13D015",
+          "name": {
+            "local": "Barpeta",
+            "en": "Barpeta",
+            "slug": "barpeta-in13d015"
+          },
+          "code": {
+            "id": "IN13D015",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN13D016",
+          "name": {
+            "local": "Lakhimpur",
+            "en": "Lakhimpur",
+            "slug": "lakhimpur-in13d016"
+          },
+          "code": {
+            "id": "IN13D016",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN13D017",
+          "name": {
+            "local": "Sivasagar",
+            "en": "Sivasagar",
+            "slug": "sivasagar-in13d017"
+          },
+          "code": {
+            "id": "IN13D017",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN13D018",
+          "name": {
+            "local": "Karbi Anglong",
+            "en": "Karbi Anglong",
+            "slug": "karbi-anglong-in13d018"
+          },
+          "code": {
+            "id": "IN13D018",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN13D019",
+          "name": {
+            "local": "Dima Hasao",
+            "en": "Dima Hasao",
+            "slug": "dima-hasao-in13d019"
+          },
+          "code": {
+            "id": "IN13D019",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN13D020",
+          "name": {
+            "local": "Cachar",
+            "en": "Cachar",
+            "slug": "cachar-in13d020"
+          },
+          "code": {
+            "id": "IN13D020",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN13D021",
+          "name": {
+            "local": "Karimganj",
+            "en": "Karimganj",
+            "slug": "karimganj-in13d021"
+          },
+          "code": {
+            "id": "IN13D021",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN13D022",
+          "name": {
+            "local": "Hailakandi",
+            "en": "Hailakandi",
+            "slug": "hailakandi-in13d022"
+          },
+          "code": {
+            "id": "IN13D022",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN13D023",
+          "name": {
+            "local": "Chirang",
+            "en": "Chirang",
+            "slug": "chirang-in13d023"
+          },
+          "code": {
+            "id": "IN13D023",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN13D024",
+          "name": {
+            "local": "Kamrup Metropolitan",
+            "en": "Kamrup Metropolitan",
+            "slug": "kamrup-metropolitan-in13d024"
+          },
+          "code": {
+            "id": "IN13D024",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN13D025",
+          "name": {
+            "local": "Nalbari",
+            "en": "Nalbari",
+            "slug": "nalbari-in13d025"
+          },
+          "code": {
+            "id": "IN13D025",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN13D026",
+          "name": {
+            "local": "Baksa",
+            "en": "Baksa",
+            "slug": "baksa-in13d026"
+          },
+          "code": {
+            "id": "IN13D026",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN13D027",
+          "name": {
+            "local": "Udalguri",
+            "en": "Udalguri",
+            "slug": "udalguri-in13d027"
+          },
+          "code": {
+            "id": "IN13D027",
+            "iso": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "IN14",
+      "name": {
+        "local": "मणिपुर",
+        "en": "Manipur",
+        "slug": "manipur-in14"
+      },
+      "code": {
+        "id": "IN14",
+        "iso": null
+      },
+      "district": [
+        {
+          "id": "IN14D001",
+          "name": {
+            "local": "Imphal West",
+            "en": "Imphal West",
+            "slug": "imphal-west-in14d001"
+          },
+          "code": {
+            "id": "IN14D001",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN14D002",
+          "name": {
+            "local": "Tamenglong",
+            "en": "Tamenglong",
+            "slug": "tamenglong-in14d002"
+          },
+          "code": {
+            "id": "IN14D002",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN14D003",
+          "name": {
+            "local": "Churachandpur",
+            "en": "Churachandpur",
+            "slug": "churachandpur-in14d003"
+          },
+          "code": {
+            "id": "IN14D003",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN14D004",
+          "name": {
+            "local": "Senapati",
+            "en": "Senapati",
+            "slug": "senapati-in14d004"
+          },
+          "code": {
+            "id": "IN14D004",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN14D005",
+          "name": {
+            "local": "Bishnupur",
+            "en": "Bishnupur",
+            "slug": "bishnupur-in14d005"
+          },
+          "code": {
+            "id": "IN14D005",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN14D006",
+          "name": {
+            "local": "Thoubal",
+            "en": "Thoubal",
+            "slug": "thoubal-in14d006"
+          },
+          "code": {
+            "id": "IN14D006",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN14D007",
+          "name": {
+            "local": "Imphal East",
+            "en": "Imphal East",
+            "slug": "imphal-east-in14d007"
+          },
+          "code": {
+            "id": "IN14D007",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN14D008",
+          "name": {
+            "local": "Ukhrul",
+            "en": "Ukhrul",
+            "slug": "ukhrul-in14d008"
+          },
+          "code": {
+            "id": "IN14D008",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN14D009",
+          "name": {
+            "local": "Chandel",
+            "en": "Chandel",
+            "slug": "chandel-in14d009"
+          },
+          "code": {
+            "id": "IN14D009",
+            "iso": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "IN15",
+      "name": {
+        "local": "नागालैण्ड",
+        "en": "Nagaland",
+        "slug": "nagaland-in15"
+      },
+      "code": {
+        "id": "IN15",
+        "iso": null
+      },
+      "district": [
+        {
+          "id": "IN15D001",
+          "name": {
+            "local": "Dimapur",
+            "en": "Dimapur",
+            "slug": "dimapur-in15d001"
+          },
+          "code": {
+            "id": "IN15D001",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN15D002",
+          "name": {
+            "local": "Mon",
+            "en": "Mon",
+            "slug": "mon-in15d002"
+          },
+          "code": {
+            "id": "IN15D002",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN15D003",
+          "name": {
+            "local": "Kohima",
+            "en": "Kohima",
+            "slug": "kohima-in15d003"
+          },
+          "code": {
+            "id": "IN15D003",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN15D004",
+          "name": {
+            "local": "Mokokchung",
+            "en": "Mokokchung",
+            "slug": "mokokchung-in15d004"
+          },
+          "code": {
+            "id": "IN15D004",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN15D005",
+          "name": {
+            "local": "Zunheboto",
+            "en": "Zunheboto",
+            "slug": "zunheboto-in15d005"
+          },
+          "code": {
+            "id": "IN15D005",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN15D006",
+          "name": {
+            "local": "Wokha",
+            "en": "Wokha",
+            "slug": "wokha-in15d006"
+          },
+          "code": {
+            "id": "IN15D006",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN15D007",
+          "name": {
+            "local": "Phek",
+            "en": "Phek",
+            "slug": "phek-in15d007"
+          },
+          "code": {
+            "id": "IN15D007",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN15D008",
+          "name": {
+            "local": "Tuensang",
+            "en": "Tuensang",
+            "slug": "tuensang-in15d008"
+          },
+          "code": {
+            "id": "IN15D008",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN15D009",
+          "name": {
+            "local": "Longleng",
+            "en": "Longleng",
+            "slug": "longleng-in15d009"
+          },
+          "code": {
+            "id": "IN15D009",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN15D010",
+          "name": {
+            "local": "Kiphire",
+            "en": "Kiphire",
+            "slug": "kiphire-in15d010"
+          },
+          "code": {
+            "id": "IN15D010",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN15D011",
+          "name": {
+            "local": "Peren",
+            "en": "Peren",
+            "slug": "peren-in15d011"
+          },
+          "code": {
+            "id": "IN15D011",
+            "iso": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "IN16",
+      "name": {
+        "local": "मेघालय",
+        "en": "Meghalaya",
+        "slug": "meghalaya-in16"
+      },
+      "code": {
+        "id": "IN16",
+        "iso": null
+      },
+      "district": [
+        {
+          "id": "IN16D001",
+          "name": {
+            "local": "Ri Bhoi",
+            "en": "Ri Bhoi",
+            "slug": "ri-bhoi-in16d001"
+          },
+          "code": {
+            "id": "IN16D001",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN16D002",
+          "name": {
+            "local": "West Garo Hills",
+            "en": "West Garo Hills",
+            "slug": "west-garo-hills-in16d002"
+          },
+          "code": {
+            "id": "IN16D002",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN16D003",
+          "name": {
+            "local": "East Garo Hills",
+            "en": "East Garo Hills",
+            "slug": "east-garo-hills-in16d003"
+          },
+          "code": {
+            "id": "IN16D003",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN16D004",
+          "name": {
+            "local": "South Garo Hills",
+            "en": "South Garo Hills",
+            "slug": "south-garo-hills-in16d004"
+          },
+          "code": {
+            "id": "IN16D004",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN16D005",
+          "name": {
+            "local": "West Khasi Hills",
+            "en": "West Khasi Hills",
+            "slug": "west-khasi-hills-in16d005"
+          },
+          "code": {
+            "id": "IN16D005",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN16D006",
+          "name": {
+            "local": "East Khasi Hills",
+            "en": "East Khasi Hills",
+            "slug": "east-khasi-hills-in16d006"
+          },
+          "code": {
+            "id": "IN16D006",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN16D007",
+          "name": {
+            "local": "Jaintia Hills",
+            "en": "Jaintia Hills",
+            "slug": "jaintia-hills-in16d007"
+          },
+          "code": {
+            "id": "IN16D007",
+            "iso": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "IN17",
+      "name": {
+        "local": "पंजाब",
+        "en": "Punjab",
+        "slug": "punjab-in17"
+      },
+      "code": {
+        "id": "IN17",
+        "iso": null
+      },
+      "district": [
+        {
+          "id": "IN17D001",
+          "name": {
+            "local": "Shahid Bhagat Singh Nagar",
+            "en": "Shahid Bhagat Singh Nagar",
+            "slug": "shahid-bhagat-singh-nagar-in17d001"
+          },
+          "code": {
+            "id": "IN17D001",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN17D002",
+          "name": {
+            "local": "Ludhiana",
+            "en": "Ludhiana",
+            "slug": "ludhiana-in17d002"
+          },
+          "code": {
+            "id": "IN17D002",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN17D003",
+          "name": {
+            "local": "Moga",
+            "en": "Moga",
+            "slug": "moga-in17d003"
+          },
+          "code": {
+            "id": "IN17D003",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN17D004",
+          "name": {
+            "local": "Faridkot",
+            "en": "Faridkot",
+            "slug": "faridkot-in17d004"
+          },
+          "code": {
+            "id": "IN17D004",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN17D005",
+          "name": {
+            "local": "Gurdaspur",
+            "en": "Gurdaspur",
+            "slug": "gurdaspur-in17d005"
+          },
+          "code": {
+            "id": "IN17D005",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN17D006",
+          "name": {
+            "local": "Jalandhar",
+            "en": "Jalandhar",
+            "slug": "jalandhar-in17d006"
+          },
+          "code": {
+            "id": "IN17D006",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN17D007",
+          "name": {
+            "local": "Amritsar",
+            "en": "Amritsar",
+            "slug": "amritsar-in17d007"
+          },
+          "code": {
+            "id": "IN17D007",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN17D008",
+          "name": {
+            "local": "Patiala",
+            "en": "Patiala",
+            "slug": "patiala-in17d008"
+          },
+          "code": {
+            "id": "IN17D008",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN17D009",
+          "name": {
+            "local": "Rupnagar",
+            "en": "Rupnagar",
+            "slug": "rupnagar-in17d009"
+          },
+          "code": {
+            "id": "IN17D009",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN17D010",
+          "name": {
+            "local": "Firozpur",
+            "en": "Firozpur",
+            "slug": "firozpur-in17d010"
+          },
+          "code": {
+            "id": "IN17D010",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN17D011",
+          "name": {
+            "local": "Hoshiarpur",
+            "en": "Hoshiarpur",
+            "slug": "hoshiarpur-in17d011"
+          },
+          "code": {
+            "id": "IN17D011",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN17D012",
+          "name": {
+            "local": "Kapurthala",
+            "en": "Kapurthala",
+            "slug": "kapurthala-in17d012"
+          },
+          "code": {
+            "id": "IN17D012",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN17D013",
+          "name": {
+            "local": "Fatehgarh Sahib",
+            "en": "Fatehgarh Sahib",
+            "slug": "fatehgarh-sahib-in17d013"
+          },
+          "code": {
+            "id": "IN17D013",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN17D014",
+          "name": {
+            "local": "Bathinda",
+            "en": "Bathinda",
+            "slug": "bathinda-in17d014"
+          },
+          "code": {
+            "id": "IN17D014",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN17D015",
+          "name": {
+            "local": "Muktsar",
+            "en": "Muktsar",
+            "slug": "muktsar-in17d015"
+          },
+          "code": {
+            "id": "IN17D015",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN17D016",
+          "name": {
+            "local": "Mansa",
+            "en": "Mansa",
+            "slug": "mansa-in17d016"
+          },
+          "code": {
+            "id": "IN17D016",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN17D017",
+          "name": {
+            "local": "Tarn Taran",
+            "en": "Tarn Taran",
+            "slug": "tarn-taran-in17d017"
+          },
+          "code": {
+            "id": "IN17D017",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN17D018",
+          "name": {
+            "local": "Sahibzada Ajit Singh Nagar",
+            "en": "Sahibzada Ajit Singh Nagar",
+            "slug": "sahibzada-ajit-singh-nagar-in17d018"
+          },
+          "code": {
+            "id": "IN17D018",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN17D019",
+          "name": {
+            "local": "Sangrur",
+            "en": "Sangrur",
+            "slug": "sangrur-in17d019"
+          },
+          "code": {
+            "id": "IN17D019",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN17D020",
+          "name": {
+            "local": "Barnala",
+            "en": "Barnala",
+            "slug": "barnala-in17d020"
+          },
+          "code": {
+            "id": "IN17D020",
+            "iso": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "IN18",
+      "name": {
+        "local": "राजस्थान",
+        "en": "Rajasthan",
+        "slug": "rajasthan-in18"
+      },
+      "code": {
+        "id": "IN18",
+        "iso": null
+      },
+      "district": [
+        {
+          "id": "IN18D001",
+          "name": {
+            "local": "Jalor",
+            "en": "Jalor",
+            "slug": "jalor-in18d001"
+          },
+          "code": {
+            "id": "IN18D001",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN18D002",
+          "name": {
+            "local": "Karauli",
+            "en": "Karauli",
+            "slug": "karauli-in18d002"
+          },
+          "code": {
+            "id": "IN18D002",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN18D003",
+          "name": {
+            "local": "Bharatpur",
+            "en": "Bharatpur",
+            "slug": "bharatpur-in18d003"
+          },
+          "code": {
+            "id": "IN18D003",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN18D004",
+          "name": {
+            "local": "Bikaner",
+            "en": "Bikaner",
+            "slug": "bikaner-in18d004"
+          },
+          "code": {
+            "id": "IN18D004",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN18D005",
+          "name": {
+            "local": "Bundi",
+            "en": "Bundi",
+            "slug": "bundi-in18d005"
+          },
+          "code": {
+            "id": "IN18D005",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN18D006",
+          "name": {
+            "local": "Jodhpur",
+            "en": "Jodhpur",
+            "slug": "jodhpur-in18d006"
+          },
+          "code": {
+            "id": "IN18D006",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN18D007",
+          "name": {
+            "local": "Nagaur",
+            "en": "Nagaur",
+            "slug": "nagaur-in18d007"
+          },
+          "code": {
+            "id": "IN18D007",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN18D008",
+          "name": {
+            "local": "Pali",
+            "en": "Pali",
+            "slug": "pali-in18d008"
+          },
+          "code": {
+            "id": "IN18D008",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN18D009",
+          "name": {
+            "local": "Sawai Madhopur",
+            "en": "Sawai Madhopur",
+            "slug": "sawai-madhopur-in18d009"
+          },
+          "code": {
+            "id": "IN18D009",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN18D010",
+          "name": {
+            "local": "Rajsamand",
+            "en": "Rajsamand",
+            "slug": "rajsamand-in18d010"
+          },
+          "code": {
+            "id": "IN18D010",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN18D011",
+          "name": {
+            "local": "Bhilwara",
+            "en": "Bhilwara",
+            "slug": "bhilwara-in18d011"
+          },
+          "code": {
+            "id": "IN18D011",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN18D012",
+          "name": {
+            "local": "Kota",
+            "en": "Kota",
+            "slug": "kota-in18d012"
+          },
+          "code": {
+            "id": "IN18D012",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN18D013",
+          "name": {
+            "local": "Dausa",
+            "en": "Dausa",
+            "slug": "dausa-in18d013"
+          },
+          "code": {
+            "id": "IN18D013",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN18D014",
+          "name": {
+            "local": "Jaisalmer",
+            "en": "Jaisalmer",
+            "slug": "jaisalmer-in18d014"
+          },
+          "code": {
+            "id": "IN18D014",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN18D015",
+          "name": {
+            "local": "Jhunjhunun",
+            "en": "Jhunjhunun",
+            "slug": "jhunjhunun-in18d015"
+          },
+          "code": {
+            "id": "IN18D015",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN18D016",
+          "name": {
+            "local": "Ganganagar",
+            "en": "Ganganagar",
+            "slug": "ganganagar-in18d016"
+          },
+          "code": {
+            "id": "IN18D016",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN18D017",
+          "name": {
+            "local": "Sirohi",
+            "en": "Sirohi",
+            "slug": "sirohi-in18d017"
+          },
+          "code": {
+            "id": "IN18D017",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN18D018",
+          "name": {
+            "local": "Jaipur",
+            "en": "Jaipur",
+            "slug": "jaipur-in18d018"
+          },
+          "code": {
+            "id": "IN18D018",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN18D019",
+          "name": {
+            "local": "Ajmer",
+            "en": "Ajmer",
+            "slug": "ajmer-in18d019"
+          },
+          "code": {
+            "id": "IN18D019",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN18D020",
+          "name": {
+            "local": "Alwar",
+            "en": "Alwar",
+            "slug": "alwar-in18d020"
+          },
+          "code": {
+            "id": "IN18D020",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN18D021",
+          "name": {
+            "local": "Barmer",
+            "en": "Barmer",
+            "slug": "barmer-in18d021"
+          },
+          "code": {
+            "id": "IN18D021",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN18D022",
+          "name": {
+            "local": "Sikar",
+            "en": "Sikar",
+            "slug": "sikar-in18d022"
+          },
+          "code": {
+            "id": "IN18D022",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN18D023",
+          "name": {
+            "local": "Chittaurgarh",
+            "en": "Chittaurgarh",
+            "slug": "chittaurgarh-in18d023"
+          },
+          "code": {
+            "id": "IN18D023",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN18D024",
+          "name": {
+            "local": "Churu",
+            "en": "Churu",
+            "slug": "churu-in18d024"
+          },
+          "code": {
+            "id": "IN18D024",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN18D025",
+          "name": {
+            "local": "Tonk",
+            "en": "Tonk",
+            "slug": "tonk-in18d025"
+          },
+          "code": {
+            "id": "IN18D025",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN18D026",
+          "name": {
+            "local": "Hanumangarh",
+            "en": "Hanumangarh",
+            "slug": "hanumangarh-in18d026"
+          },
+          "code": {
+            "id": "IN18D026",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN18D027",
+          "name": {
+            "local": "Dhaulpur",
+            "en": "Dhaulpur",
+            "slug": "dhaulpur-in18d027"
+          },
+          "code": {
+            "id": "IN18D027",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN18D028",
+          "name": {
+            "local": "Dungarpur",
+            "en": "Dungarpur",
+            "slug": "dungarpur-in18d028"
+          },
+          "code": {
+            "id": "IN18D028",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN18D029",
+          "name": {
+            "local": "Banswara",
+            "en": "Banswara",
+            "slug": "banswara-in18d029"
+          },
+          "code": {
+            "id": "IN18D029",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN18D030",
+          "name": {
+            "local": "Baran",
+            "en": "Baran",
+            "slug": "baran-in18d030"
+          },
+          "code": {
+            "id": "IN18D030",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN18D031",
+          "name": {
+            "local": "Jhalawar",
+            "en": "Jhalawar",
+            "slug": "jhalawar-in18d031"
+          },
+          "code": {
+            "id": "IN18D031",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN18D032",
+          "name": {
+            "local": "Udaipur",
+            "en": "Udaipur",
+            "slug": "udaipur-in18d032"
+          },
+          "code": {
+            "id": "IN18D032",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN18D033",
+          "name": {
+            "local": "Pratapgarh",
+            "en": "Pratapgarh",
+            "slug": "pratapgarh-in18d033"
+          },
+          "code": {
+            "id": "IN18D033",
+            "iso": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "IN19",
+      "name": {
+        "local": "उत्तर प्रदेश",
+        "en": "Uttar Pradesh",
+        "slug": "uttar-pradesh-in19"
+      },
+      "code": {
+        "id": "IN19",
+        "iso": null
+      },
+      "district": [
+        {
+          "id": "IN19D001",
+          "name": {
+            "local": "Kanpur Nagar",
+            "en": "Kanpur Nagar",
+            "slug": "kanpur-nagar-in19d001"
+          },
+          "code": {
+            "id": "IN19D001",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN19D002",
+          "name": {
+            "local": "Saharanpur",
+            "en": "Saharanpur",
+            "slug": "saharanpur-in19d002"
+          },
+          "code": {
+            "id": "IN19D002",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN19D003",
+          "name": {
+            "local": "Lucknow",
+            "en": "Lucknow",
+            "slug": "lucknow-in19d003"
+          },
+          "code": {
+            "id": "IN19D003",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN19D004",
+          "name": {
+            "local": "Kanpur Dehat",
+            "en": "Kanpur Dehat",
+            "slug": "kanpur-dehat-in19d004"
+          },
+          "code": {
+            "id": "IN19D004",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN19D005",
+          "name": {
+            "local": "Sultanpur",
+            "en": "Sultanpur",
+            "slug": "sultanpur-in19d005"
+          },
+          "code": {
+            "id": "IN19D005",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN19D006",
+          "name": {
+            "local": "Muzaffarnagar",
+            "en": "Muzaffarnagar",
+            "slug": "muzaffarnagar-in19d006"
+          },
+          "code": {
+            "id": "IN19D006",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN19D007",
+          "name": {
+            "local": "Jaunpur",
+            "en": "Jaunpur",
+            "slug": "jaunpur-in19d007"
+          },
+          "code": {
+            "id": "IN19D007",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN19D008",
+          "name": {
+            "local": "Mahoba",
+            "en": "Mahoba",
+            "slug": "mahoba-in19d008"
+          },
+          "code": {
+            "id": "IN19D008",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN19D009",
+          "name": {
+            "local": "Gautam Buddha Nagar",
+            "en": "Gautam Buddha Nagar",
+            "slug": "gautam-buddha-nagar-in19d009"
+          },
+          "code": {
+            "id": "IN19D009",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN19D010",
+          "name": {
+            "local": "Meerut",
+            "en": "Meerut",
+            "slug": "meerut-in19d010"
+          },
+          "code": {
+            "id": "IN19D010",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN19D011",
+          "name": {
+            "local": "Agra",
+            "en": "Agra",
+            "slug": "agra-in19d011"
+          },
+          "code": {
+            "id": "IN19D011",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN19D012",
+          "name": {
+            "local": "Bareilly",
+            "en": "Bareilly",
+            "slug": "bareilly-in19d012"
+          },
+          "code": {
+            "id": "IN19D012",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN19D013",
+          "name": {
+            "local": "Budaun",
+            "en": "Budaun",
+            "slug": "budaun-in19d013"
+          },
+          "code": {
+            "id": "IN19D013",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN19D014",
+          "name": {
+            "local": "Rampur",
+            "en": "Rampur",
+            "slug": "rampur-in19d014"
+          },
+          "code": {
+            "id": "IN19D014",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN19D015",
+          "name": {
+            "local": "Rae Bareli",
+            "en": "Rae Bareli",
+            "slug": "rae-bareli-in19d015"
+          },
+          "code": {
+            "id": "IN19D015",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN19D016",
+          "name": {
+            "local": "Etawah",
+            "en": "Etawah",
+            "slug": "etawah-in19d016"
+          },
+          "code": {
+            "id": "IN19D016",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN19D017",
+          "name": {
+            "local": "Jyotiba Phule Nagar",
+            "en": "Jyotiba Phule Nagar",
+            "slug": "jyotiba-phule-nagar-in19d017"
+          },
+          "code": {
+            "id": "IN19D017",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN19D018",
+          "name": {
+            "local": "Ayodhya",
+            "en": "Ayodhya",
+            "slug": "ayodhya-in19d018"
+          },
+          "code": {
+            "id": "IN19D018",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN19D019",
+          "name": {
+            "local": "Varanasi",
+            "en": "Varanasi",
+            "slug": "varanasi-in19d019"
+          },
+          "code": {
+            "id": "IN19D019",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN19D020",
+          "name": {
+            "local": "Jhansi",
+            "en": "Jhansi",
+            "slug": "jhansi-in19d020"
+          },
+          "code": {
+            "id": "IN19D020",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN19D021",
+          "name": {
+            "local": "Kushinagar",
+            "en": "Kushinagar",
+            "slug": "kushinagar-in19d021"
+          },
+          "code": {
+            "id": "IN19D021",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN19D022",
+          "name": {
+            "local": "Aligarh",
+            "en": "Aligarh",
+            "slug": "aligarh-in19d022"
+          },
+          "code": {
+            "id": "IN19D022",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN19D023",
+          "name": {
+            "local": "Chitrakoot",
+            "en": "Chitrakoot",
+            "slug": "chitrakoot-in19d023"
+          },
+          "code": {
+            "id": "IN19D023",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN19D024",
+          "name": {
+            "local": "Firozabad",
+            "en": "Firozabad",
+            "slug": "firozabad-in19d024"
+          },
+          "code": {
+            "id": "IN19D024",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN19D025",
+          "name": {
+            "local": "Ghaziabad",
+            "en": "Ghaziabad",
+            "slug": "ghaziabad-in19d025"
+          },
+          "code": {
+            "id": "IN19D025",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN19D026",
+          "name": {
+            "local": "Gorakhpur",
+            "en": "Gorakhpur",
+            "slug": "gorakhpur-in19d026"
+          },
+          "code": {
+            "id": "IN19D026",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN19D027",
+          "name": {
+            "local": "Bijnor",
+            "en": "Bijnor",
+            "slug": "bijnor-in19d027"
+          },
+          "code": {
+            "id": "IN19D027",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN19D028",
+          "name": {
+            "local": "Moradabad",
+            "en": "Moradabad",
+            "slug": "moradabad-in19d028"
+          },
+          "code": {
+            "id": "IN19D028",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN19D029",
+          "name": {
+            "local": "Baghpat",
+            "en": "Baghpat",
+            "slug": "baghpat-in19d029"
+          },
+          "code": {
+            "id": "IN19D029",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN19D030",
+          "name": {
+            "local": "Bulandshahr",
+            "en": "Bulandshahr",
+            "slug": "bulandshahr-in19d030"
+          },
+          "code": {
+            "id": "IN19D030",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN19D031",
+          "name": {
+            "local": "Mahamaya Nagar",
+            "en": "Mahamaya Nagar",
+            "slug": "mahamaya-nagar-in19d031"
+          },
+          "code": {
+            "id": "IN19D031",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN19D032",
+          "name": {
+            "local": "Mathura",
+            "en": "Mathura",
+            "slug": "mathura-in19d032"
+          },
+          "code": {
+            "id": "IN19D032",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN19D033",
+          "name": {
+            "local": "Mainpuri",
+            "en": "Mainpuri",
+            "slug": "mainpuri-in19d033"
+          },
+          "code": {
+            "id": "IN19D033",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN19D034",
+          "name": {
+            "local": "Pilibhit",
+            "en": "Pilibhit",
+            "slug": "pilibhit-in19d034"
+          },
+          "code": {
+            "id": "IN19D034",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN19D035",
+          "name": {
+            "local": "Shahjahanpur",
+            "en": "Shahjahanpur",
+            "slug": "shahjahanpur-in19d035"
+          },
+          "code": {
+            "id": "IN19D035",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN19D036",
+          "name": {
+            "local": "Kheri",
+            "en": "Kheri",
+            "slug": "kheri-in19d036"
+          },
+          "code": {
+            "id": "IN19D036",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN19D037",
+          "name": {
+            "local": "Sitapur",
+            "en": "Sitapur",
+            "slug": "sitapur-in19d037"
+          },
+          "code": {
+            "id": "IN19D037",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN19D038",
+          "name": {
+            "local": "Hardoi",
+            "en": "Hardoi",
+            "slug": "hardoi-in19d038"
+          },
+          "code": {
+            "id": "IN19D038",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN19D039",
+          "name": {
+            "local": "Unnao",
+            "en": "Unnao",
+            "slug": "unnao-in19d039"
+          },
+          "code": {
+            "id": "IN19D039",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN19D040",
+          "name": {
+            "local": "Farrukhabad",
+            "en": "Farrukhabad",
+            "slug": "farrukhabad-in19d040"
+          },
+          "code": {
+            "id": "IN19D040",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN19D041",
+          "name": {
+            "local": "Kannauj",
+            "en": "Kannauj",
+            "slug": "kannauj-in19d041"
+          },
+          "code": {
+            "id": "IN19D041",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN19D042",
+          "name": {
+            "local": "Auraiya",
+            "en": "Auraiya",
+            "slug": "auraiya-in19d042"
+          },
+          "code": {
+            "id": "IN19D042",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN19D043",
+          "name": {
+            "local": "Jalaun",
+            "en": "Jalaun",
+            "slug": "jalaun-in19d043"
+          },
+          "code": {
+            "id": "IN19D043",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN19D044",
+          "name": {
+            "local": "Lalitpur",
+            "en": "Lalitpur",
+            "slug": "lalitpur-in19d044"
+          },
+          "code": {
+            "id": "IN19D044",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN19D045",
+          "name": {
+            "local": "Banda",
+            "en": "Banda",
+            "slug": "banda-in19d045"
+          },
+          "code": {
+            "id": "IN19D045",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN19D046",
+          "name": {
+            "local": "Fatehpur",
+            "en": "Fatehpur",
+            "slug": "fatehpur-in19d046"
+          },
+          "code": {
+            "id": "IN19D046",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN19D047",
+          "name": {
+            "local": "Kaushambi",
+            "en": "Kaushambi",
+            "slug": "kaushambi-in19d047"
+          },
+          "code": {
+            "id": "IN19D047",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN19D048",
+          "name": {
+            "local": "Allahabad",
+            "en": "Allahabad",
+            "slug": "allahabad-in19d048"
+          },
+          "code": {
+            "id": "IN19D048",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN19D049",
+          "name": {
+            "local": "Bara Banki",
+            "en": "Bara Banki",
+            "slug": "bara-banki-in19d049"
+          },
+          "code": {
+            "id": "IN19D049",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN19D050",
+          "name": {
+            "local": "Ambedkar Nagar",
+            "en": "Ambedkar Nagar",
+            "slug": "ambedkar-nagar-in19d050"
+          },
+          "code": {
+            "id": "IN19D050",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN19D051",
+          "name": {
+            "local": "Bahraich",
+            "en": "Bahraich",
+            "slug": "bahraich-in19d051"
+          },
+          "code": {
+            "id": "IN19D051",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN19D052",
+          "name": {
+            "local": "Shrawasti",
+            "en": "Shrawasti",
+            "slug": "shrawasti-in19d052"
+          },
+          "code": {
+            "id": "IN19D052",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN19D053",
+          "name": {
+            "local": "Balrampur",
+            "en": "Balrampur",
+            "slug": "balrampur-in19d053"
+          },
+          "code": {
+            "id": "IN19D053",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN19D054",
+          "name": {
+            "local": "Gonda",
+            "en": "Gonda",
+            "slug": "gonda-in19d054"
+          },
+          "code": {
+            "id": "IN19D054",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN19D055",
+          "name": {
+            "local": "Siddharth Nagar",
+            "en": "Siddharth Nagar",
+            "slug": "siddharth-nagar-in19d055"
+          },
+          "code": {
+            "id": "IN19D055",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN19D056",
+          "name": {
+            "local": "Basti",
+            "en": "Basti",
+            "slug": "basti-in19d056"
+          },
+          "code": {
+            "id": "IN19D056",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN19D057",
+          "name": {
+            "local": "Sant Kabir Nagar",
+            "en": "Sant Kabir Nagar",
+            "slug": "sant-kabir-nagar-in19d057"
+          },
+          "code": {
+            "id": "IN19D057",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN19D058",
+          "name": {
+            "local": "Maharajganj",
+            "en": "Maharajganj",
+            "slug": "maharajganj-in19d058"
+          },
+          "code": {
+            "id": "IN19D058",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN19D059",
+          "name": {
+            "local": "Deoria",
+            "en": "Deoria",
+            "slug": "deoria-in19d059"
+          },
+          "code": {
+            "id": "IN19D059",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN19D060",
+          "name": {
+            "local": "Azamgarh",
+            "en": "Azamgarh",
+            "slug": "azamgarh-in19d060"
+          },
+          "code": {
+            "id": "IN19D060",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN19D061",
+          "name": {
+            "local": "Mau",
+            "en": "Mau",
+            "slug": "mau-in19d061"
+          },
+          "code": {
+            "id": "IN19D061",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN19D062",
+          "name": {
+            "local": "Ballia",
+            "en": "Ballia",
+            "slug": "ballia-in19d062"
+          },
+          "code": {
+            "id": "IN19D062",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN19D063",
+          "name": {
+            "local": "Ghazipur",
+            "en": "Ghazipur",
+            "slug": "ghazipur-in19d063"
+          },
+          "code": {
+            "id": "IN19D063",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN19D064",
+          "name": {
+            "local": "Chandauli",
+            "en": "Chandauli",
+            "slug": "chandauli-in19d064"
+          },
+          "code": {
+            "id": "IN19D064",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN19D065",
+          "name": {
+            "local": "Sant Ravi Das Nagar(bhadohi)",
+            "en": "Sant Ravi Das Nagar(bhadohi)",
+            "slug": "sant-ravi-das-nagar-bhadohi-in19d065"
+          },
+          "code": {
+            "id": "IN19D065",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN19D066",
+          "name": {
+            "local": "Mirzapur",
+            "en": "Mirzapur",
+            "slug": "mirzapur-in19d066"
+          },
+          "code": {
+            "id": "IN19D066",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN19D067",
+          "name": {
+            "local": "Sonbhadra",
+            "en": "Sonbhadra",
+            "slug": "sonbhadra-in19d067"
+          },
+          "code": {
+            "id": "IN19D067",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN19D068",
+          "name": {
+            "local": "Etah",
+            "en": "Etah",
+            "slug": "etah-in19d068"
+          },
+          "code": {
+            "id": "IN19D068",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN19D069",
+          "name": {
+            "local": "Kansiram Nagar",
+            "en": "Kansiram Nagar",
+            "slug": "kansiram-nagar-in19d069"
+          },
+          "code": {
+            "id": "IN19D069",
+            "iso": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "IN20",
+      "name": {
+        "local": "उत्तराखण्ड",
+        "en": "Uttarakhand",
+        "slug": "uttarakhand-in20"
+      },
+      "code": {
+        "id": "IN20",
+        "iso": null
+      },
+      "district": [
+        {
+          "id": "IN20D001",
+          "name": {
+            "local": "Udham Singh Nagar",
+            "en": "Udham Singh Nagar",
+            "slug": "udham-singh-nagar-in20d001"
+          },
+          "code": {
+            "id": "IN20D001",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN20D002",
+          "name": {
+            "local": "Rudraprayag",
+            "en": "Rudraprayag",
+            "slug": "rudraprayag-in20d002"
+          },
+          "code": {
+            "id": "IN20D002",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN20D003",
+          "name": {
+            "local": "Pithoragarh",
+            "en": "Pithoragarh",
+            "slug": "pithoragarh-in20d003"
+          },
+          "code": {
+            "id": "IN20D003",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN20D004",
+          "name": {
+            "local": "Nainital",
+            "en": "Nainital",
+            "slug": "nainital-in20d004"
+          },
+          "code": {
+            "id": "IN20D004",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN20D005",
+          "name": {
+            "local": "Champawat",
+            "en": "Champawat",
+            "slug": "champawat-in20d005"
+          },
+          "code": {
+            "id": "IN20D005",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN20D006",
+          "name": {
+            "local": "Uttarkashi",
+            "en": "Uttarkashi",
+            "slug": "uttarkashi-in20d006"
+          },
+          "code": {
+            "id": "IN20D006",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN20D007",
+          "name": {
+            "local": "Dehradun",
+            "en": "Dehradun",
+            "slug": "dehradun-in20d007"
+          },
+          "code": {
+            "id": "IN20D007",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN20D008",
+          "name": {
+            "local": "Hardwar",
+            "en": "Hardwar",
+            "slug": "hardwar-in20d008"
+          },
+          "code": {
+            "id": "IN20D008",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN20D009",
+          "name": {
+            "local": "Almora",
+            "en": "Almora",
+            "slug": "almora-in20d009"
+          },
+          "code": {
+            "id": "IN20D009",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN20D010",
+          "name": {
+            "local": "Bageshwar",
+            "en": "Bageshwar",
+            "slug": "bageshwar-in20d010"
+          },
+          "code": {
+            "id": "IN20D010",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN20D011",
+          "name": {
+            "local": "Chamoli",
+            "en": "Chamoli",
+            "slug": "chamoli-in20d011"
+          },
+          "code": {
+            "id": "IN20D011",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN20D012",
+          "name": {
+            "local": "Tehri Garhwal",
+            "en": "Tehri Garhwal",
+            "slug": "tehri-garhwal-in20d012"
+          },
+          "code": {
+            "id": "IN20D012",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN20D013",
+          "name": {
+            "local": "Garhwal",
+            "en": "Garhwal",
+            "slug": "garhwal-in20d013"
+          },
+          "code": {
+            "id": "IN20D013",
+            "iso": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "IN21",
+      "name": {
+        "local": "झारखण्ड",
+        "en": "Jharkhand",
+        "slug": "jharkhand-in21"
+      },
+      "code": {
+        "id": "IN21",
+        "iso": null
+      },
+      "district": [
+        {
+          "id": "IN21D001",
+          "name": {
+            "local": "Purbi Singhbhum",
+            "en": "Purbi Singhbhum",
+            "slug": "purbi-singhbhum-in21d001"
+          },
+          "code": {
+            "id": "IN21D001",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN21D002",
+          "name": {
+            "local": "Pashchimi Singhbhum",
+            "en": "Pashchimi Singhbhum",
+            "slug": "pashchimi-singhbhum-in21d002"
+          },
+          "code": {
+            "id": "IN21D002",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN21D003",
+          "name": {
+            "local": "Dhanbad",
+            "en": "Dhanbad",
+            "slug": "dhanbad-in21d003"
+          },
+          "code": {
+            "id": "IN21D003",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN21D004",
+          "name": {
+            "local": "Bokaro",
+            "en": "Bokaro",
+            "slug": "bokaro-in21d004"
+          },
+          "code": {
+            "id": "IN21D004",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN21D005",
+          "name": {
+            "local": "Ranchi",
+            "en": "Ranchi",
+            "slug": "ranchi-in21d005"
+          },
+          "code": {
+            "id": "IN21D005",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN21D006",
+          "name": {
+            "local": "Garhwa",
+            "en": "Garhwa",
+            "slug": "garhwa-in21d006"
+          },
+          "code": {
+            "id": "IN21D006",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN21D007",
+          "name": {
+            "local": "Chatra",
+            "en": "Chatra",
+            "slug": "chatra-in21d007"
+          },
+          "code": {
+            "id": "IN21D007",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN21D008",
+          "name": {
+            "local": "Kodarma",
+            "en": "Kodarma",
+            "slug": "kodarma-in21d008"
+          },
+          "code": {
+            "id": "IN21D008",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN21D009",
+          "name": {
+            "local": "Giridih",
+            "en": "Giridih",
+            "slug": "giridih-in21d009"
+          },
+          "code": {
+            "id": "IN21D009",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN21D010",
+          "name": {
+            "local": "Deoghar",
+            "en": "Deoghar",
+            "slug": "deoghar-in21d010"
+          },
+          "code": {
+            "id": "IN21D010",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN21D011",
+          "name": {
+            "local": "Godda",
+            "en": "Godda",
+            "slug": "godda-in21d011"
+          },
+          "code": {
+            "id": "IN21D011",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN21D012",
+          "name": {
+            "local": "Sahibganj",
+            "en": "Sahibganj",
+            "slug": "sahibganj-in21d012"
+          },
+          "code": {
+            "id": "IN21D012",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN21D013",
+          "name": {
+            "local": "Pakur",
+            "en": "Pakur",
+            "slug": "pakur-in21d013"
+          },
+          "code": {
+            "id": "IN21D013",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN21D014",
+          "name": {
+            "local": "Lohardaga",
+            "en": "Lohardaga",
+            "slug": "lohardaga-in21d014"
+          },
+          "code": {
+            "id": "IN21D014",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN21D015",
+          "name": {
+            "local": "Palamu",
+            "en": "Palamu",
+            "slug": "palamu-in21d015"
+          },
+          "code": {
+            "id": "IN21D015",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN21D016",
+          "name": {
+            "local": "Latehar",
+            "en": "Latehar",
+            "slug": "latehar-in21d016"
+          },
+          "code": {
+            "id": "IN21D016",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN21D017",
+          "name": {
+            "local": "Hazaribagh",
+            "en": "Hazaribagh",
+            "slug": "hazaribagh-in21d017"
+          },
+          "code": {
+            "id": "IN21D017",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN21D018",
+          "name": {
+            "local": "Ramgarh",
+            "en": "Ramgarh",
+            "slug": "ramgarh-in21d018"
+          },
+          "code": {
+            "id": "IN21D018",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN21D019",
+          "name": {
+            "local": "Dumka",
+            "en": "Dumka",
+            "slug": "dumka-in21d019"
+          },
+          "code": {
+            "id": "IN21D019",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN21D020",
+          "name": {
+            "local": "Jamtara",
+            "en": "Jamtara",
+            "slug": "jamtara-in21d020"
+          },
+          "code": {
+            "id": "IN21D020",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN21D021",
+          "name": {
+            "local": "Khunti",
+            "en": "Khunti",
+            "slug": "khunti-in21d021"
+          },
+          "code": {
+            "id": "IN21D021",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN21D022",
+          "name": {
+            "local": "Gumla",
+            "en": "Gumla",
+            "slug": "gumla-in21d022"
+          },
+          "code": {
+            "id": "IN21D022",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN21D023",
+          "name": {
+            "local": "Simdega",
+            "en": "Simdega",
+            "slug": "simdega-in21d023"
+          },
+          "code": {
+            "id": "IN21D023",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN21D024",
+          "name": {
+            "local": "Saraikela-kharsawan",
+            "en": "Saraikela-kharsawan",
+            "slug": "saraikela-kharsawan-in21d024"
+          },
+          "code": {
+            "id": "IN21D024",
+            "iso": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "IN22",
+      "name": {
+        "local": "पश्चिम बंगाल",
+        "en": "West Bengal",
+        "slug": "west-bengal-in22"
+      },
+      "code": {
+        "id": "IN22",
+        "iso": null
+      },
+      "district": [
+        {
+          "id": "IN22D001",
+          "name": {
+            "local": "Birbhum",
+            "en": "Birbhum",
+            "slug": "birbhum-in22d001"
+          },
+          "code": {
+            "id": "IN22D001",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN22D002",
+          "name": {
+            "local": "Uttar Dinajpur",
+            "en": "Uttar Dinajpur",
+            "slug": "uttar-dinajpur-in22d002"
+          },
+          "code": {
+            "id": "IN22D002",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN22D003",
+          "name": {
+            "local": "Jalpaiguri",
+            "en": "Jalpaiguri",
+            "slug": "jalpaiguri-in22d003"
+          },
+          "code": {
+            "id": "IN22D003",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN22D004",
+          "name": {
+            "local": "Kolkata",
+            "en": "Kolkata",
+            "slug": "kolkata-in22d004"
+          },
+          "code": {
+            "id": "IN22D004",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN22D005",
+          "name": {
+            "local": "Puruliya",
+            "en": "Puruliya",
+            "slug": "puruliya-in22d005"
+          },
+          "code": {
+            "id": "IN22D005",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN22D006",
+          "name": {
+            "local": "Bankura",
+            "en": "Bankura",
+            "slug": "bankura-in22d006"
+          },
+          "code": {
+            "id": "IN22D006",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN22D007",
+          "name": {
+            "local": "Murshidabad",
+            "en": "Murshidabad",
+            "slug": "murshidabad-in22d007"
+          },
+          "code": {
+            "id": "IN22D007",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN22D008",
+          "name": {
+            "local": "Barddhaman",
+            "en": "Barddhaman",
+            "slug": "barddhaman-in22d008"
+          },
+          "code": {
+            "id": "IN22D008",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN22D009",
+          "name": {
+            "local": "Darjiling",
+            "en": "Darjiling",
+            "slug": "darjiling-in22d009"
+          },
+          "code": {
+            "id": "IN22D009",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN22D010",
+          "name": {
+            "local": "Koch Bihar",
+            "en": "Koch Bihar",
+            "slug": "koch-bihar-in22d010"
+          },
+          "code": {
+            "id": "IN22D010",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN22D011",
+          "name": {
+            "local": "Dakshin Dinajpur",
+            "en": "Dakshin Dinajpur",
+            "slug": "dakshin-dinajpur-in22d011"
+          },
+          "code": {
+            "id": "IN22D011",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN22D012",
+          "name": {
+            "local": "Maldah",
+            "en": "Maldah",
+            "slug": "maldah-in22d012"
+          },
+          "code": {
+            "id": "IN22D012",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN22D013",
+          "name": {
+            "local": "Nadia",
+            "en": "Nadia",
+            "slug": "nadia-in22d013"
+          },
+          "code": {
+            "id": "IN22D013",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN22D014",
+          "name": {
+            "local": "North 24 Parganas",
+            "en": "North 24 Parganas",
+            "slug": "north-24-parganas-in22d014"
+          },
+          "code": {
+            "id": "IN22D014",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN22D015",
+          "name": {
+            "local": "Hugli",
+            "en": "Hugli",
+            "slug": "hugli-in22d015"
+          },
+          "code": {
+            "id": "IN22D015",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN22D016",
+          "name": {
+            "local": "Haora",
+            "en": "Haora",
+            "slug": "haora-in22d016"
+          },
+          "code": {
+            "id": "IN22D016",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN22D017",
+          "name": {
+            "local": "South 24 Parganas",
+            "en": "South 24 Parganas",
+            "slug": "south-24-parganas-in22d017"
+          },
+          "code": {
+            "id": "IN22D017",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN22D018",
+          "name": {
+            "local": "Pashchim Medinipur",
+            "en": "Pashchim Medinipur",
+            "slug": "pashchim-medinipur-in22d018"
+          },
+          "code": {
+            "id": "IN22D018",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN22D019",
+          "name": {
+            "local": "Purba Medinipur",
+            "en": "Purba Medinipur",
+            "slug": "purba-medinipur-in22d019"
+          },
+          "code": {
+            "id": "IN22D019",
+            "iso": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "IN23",
+      "name": {
+        "local": "बिहार",
+        "en": "Bihar",
+        "slug": "bihar-in23"
+      },
+      "code": {
+        "id": "IN23",
+        "iso": null
+      },
+      "district": [
+        {
+          "id": "IN23D001",
+          "name": {
+            "local": "Madhepura",
+            "en": "Madhepura",
+            "slug": "madhepura-in23d001"
+          },
+          "code": {
+            "id": "IN23D001",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN23D002",
+          "name": {
+            "local": "Darbhanga",
+            "en": "Darbhanga",
+            "slug": "darbhanga-in23d002"
+          },
+          "code": {
+            "id": "IN23D002",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN23D003",
+          "name": {
+            "local": "Muzaffarpur",
+            "en": "Muzaffarpur",
+            "slug": "muzaffarpur-in23d003"
+          },
+          "code": {
+            "id": "IN23D003",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN23D004",
+          "name": {
+            "local": "Vaishali",
+            "en": "Vaishali",
+            "slug": "vaishali-in23d004"
+          },
+          "code": {
+            "id": "IN23D004",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN23D005",
+          "name": {
+            "local": "Patna",
+            "en": "Patna",
+            "slug": "patna-in23d005"
+          },
+          "code": {
+            "id": "IN23D005",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN23D006",
+          "name": {
+            "local": "Kishanganj",
+            "en": "Kishanganj",
+            "slug": "kishanganj-in23d006"
+          },
+          "code": {
+            "id": "IN23D006",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN23D007",
+          "name": {
+            "local": "Nalanda",
+            "en": "Nalanda",
+            "slug": "nalanda-in23d007"
+          },
+          "code": {
+            "id": "IN23D007",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN23D008",
+          "name": {
+            "local": "Nawada",
+            "en": "Nawada",
+            "slug": "nawada-in23d008"
+          },
+          "code": {
+            "id": "IN23D008",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN23D009",
+          "name": {
+            "local": "Gaya",
+            "en": "Gaya",
+            "slug": "gaya-in23d009"
+          },
+          "code": {
+            "id": "IN23D009",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN23D010",
+          "name": {
+            "local": "Pashchim Champaran",
+            "en": "Pashchim Champaran",
+            "slug": "pashchim-champaran-in23d010"
+          },
+          "code": {
+            "id": "IN23D010",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN23D011",
+          "name": {
+            "local": "Purba Champaran",
+            "en": "Purba Champaran",
+            "slug": "purba-champaran-in23d011"
+          },
+          "code": {
+            "id": "IN23D011",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN23D012",
+          "name": {
+            "local": "Sheohar",
+            "en": "Sheohar",
+            "slug": "sheohar-in23d012"
+          },
+          "code": {
+            "id": "IN23D012",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN23D013",
+          "name": {
+            "local": "Sitamarhi",
+            "en": "Sitamarhi",
+            "slug": "sitamarhi-in23d013"
+          },
+          "code": {
+            "id": "IN23D013",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN23D014",
+          "name": {
+            "local": "Madhubani",
+            "en": "Madhubani",
+            "slug": "madhubani-in23d014"
+          },
+          "code": {
+            "id": "IN23D014",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN23D015",
+          "name": {
+            "local": "Supaul",
+            "en": "Supaul",
+            "slug": "supaul-in23d015"
+          },
+          "code": {
+            "id": "IN23D015",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN23D016",
+          "name": {
+            "local": "Araria",
+            "en": "Araria",
+            "slug": "araria-in23d016"
+          },
+          "code": {
+            "id": "IN23D016",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN23D017",
+          "name": {
+            "local": "Purnia",
+            "en": "Purnia",
+            "slug": "purnia-in23d017"
+          },
+          "code": {
+            "id": "IN23D017",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN23D018",
+          "name": {
+            "local": "Katihar",
+            "en": "Katihar",
+            "slug": "katihar-in23d018"
+          },
+          "code": {
+            "id": "IN23D018",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN23D019",
+          "name": {
+            "local": "Saharsa",
+            "en": "Saharsa",
+            "slug": "saharsa-in23d019"
+          },
+          "code": {
+            "id": "IN23D019",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN23D020",
+          "name": {
+            "local": "Gopalganj",
+            "en": "Gopalganj",
+            "slug": "gopalganj-in23d020"
+          },
+          "code": {
+            "id": "IN23D020",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN23D021",
+          "name": {
+            "local": "Siwan",
+            "en": "Siwan",
+            "slug": "siwan-in23d021"
+          },
+          "code": {
+            "id": "IN23D021",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN23D022",
+          "name": {
+            "local": "Saran (chhapra)",
+            "en": "Saran (chhapra)",
+            "slug": "saran-chhapra-in23d022"
+          },
+          "code": {
+            "id": "IN23D022",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN23D023",
+          "name": {
+            "local": "Samastipur",
+            "en": "Samastipur",
+            "slug": "samastipur-in23d023"
+          },
+          "code": {
+            "id": "IN23D023",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN23D024",
+          "name": {
+            "local": "Begusarai",
+            "en": "Begusarai",
+            "slug": "begusarai-in23d024"
+          },
+          "code": {
+            "id": "IN23D024",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN23D025",
+          "name": {
+            "local": "Khagaria",
+            "en": "Khagaria",
+            "slug": "khagaria-in23d025"
+          },
+          "code": {
+            "id": "IN23D025",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN23D026",
+          "name": {
+            "local": "Bhagalpur",
+            "en": "Bhagalpur",
+            "slug": "bhagalpur-in23d026"
+          },
+          "code": {
+            "id": "IN23D026",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN23D027",
+          "name": {
+            "local": "Banka",
+            "en": "Banka",
+            "slug": "banka-in23d027"
+          },
+          "code": {
+            "id": "IN23D027",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN23D028",
+          "name": {
+            "local": "Munger",
+            "en": "Munger",
+            "slug": "munger-in23d028"
+          },
+          "code": {
+            "id": "IN23D028",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN23D029",
+          "name": {
+            "local": "Lakhisarai",
+            "en": "Lakhisarai",
+            "slug": "lakhisarai-in23d029"
+          },
+          "code": {
+            "id": "IN23D029",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN23D030",
+          "name": {
+            "local": "Sheikhpura",
+            "en": "Sheikhpura",
+            "slug": "sheikhpura-in23d030"
+          },
+          "code": {
+            "id": "IN23D030",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN23D031",
+          "name": {
+            "local": "Bhojpur",
+            "en": "Bhojpur",
+            "slug": "bhojpur-in23d031"
+          },
+          "code": {
+            "id": "IN23D031",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN23D032",
+          "name": {
+            "local": "Buxar",
+            "en": "Buxar",
+            "slug": "buxar-in23d032"
+          },
+          "code": {
+            "id": "IN23D032",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN23D033",
+          "name": {
+            "local": "Kaimur (bhabua)",
+            "en": "Kaimur (bhabua)",
+            "slug": "kaimur-bhabua-in23d033"
+          },
+          "code": {
+            "id": "IN23D033",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN23D034",
+          "name": {
+            "local": "Rohtas",
+            "en": "Rohtas",
+            "slug": "rohtas-in23d034"
+          },
+          "code": {
+            "id": "IN23D034",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN23D035",
+          "name": {
+            "local": "Aurangabad",
+            "en": "Aurangabad",
+            "slug": "aurangabad-in23d035"
+          },
+          "code": {
+            "id": "IN23D035",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN23D036",
+          "name": {
+            "local": "Jamui",
+            "en": "Jamui",
+            "slug": "jamui-in23d036"
+          },
+          "code": {
+            "id": "IN23D036",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN23D037",
+          "name": {
+            "local": "Jehanabad",
+            "en": "Jehanabad",
+            "slug": "jehanabad-in23d037"
+          },
+          "code": {
+            "id": "IN23D037",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN23D038",
+          "name": {
+            "local": "Arwal",
+            "en": "Arwal",
+            "slug": "arwal-in23d038"
+          },
+          "code": {
+            "id": "IN23D038",
+            "iso": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "IN24",
+      "name": {
+        "local": "सिक्किम",
+        "en": "Sikkim",
+        "slug": "sikkim-in24"
+      },
+      "code": {
+        "id": "IN24",
+        "iso": null
+      },
+      "district": [
+        {
+          "id": "IN24D001",
+          "name": {
+            "local": "West",
+            "en": "West",
+            "slug": "west-in24d001"
+          },
+          "code": {
+            "id": "IN24D001",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN24D002",
+          "name": {
+            "local": "North",
+            "en": "North",
+            "slug": "north-in24d002"
+          },
+          "code": {
+            "id": "IN24D002",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN24D003",
+          "name": {
+            "local": "East",
+            "en": "East",
+            "slug": "east-in24d003"
+          },
+          "code": {
+            "id": "IN24D003",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN24D004",
+          "name": {
+            "local": "South",
+            "en": "South",
+            "slug": "south-in24d004"
+          },
+          "code": {
+            "id": "IN24D004",
+            "iso": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "IN25",
+      "name": {
+        "local": "छत्तीसगढ़",
+        "en": "Chhattisgarh",
+        "slug": "chhattisgarh-in25"
+      },
+      "code": {
+        "id": "IN25",
+        "iso": null
+      },
+      "district": [
+        {
+          "id": "IN25D001",
+          "name": {
+            "local": "Bilaspur",
+            "en": "Bilaspur",
+            "slug": "bilaspur-in25d001"
+          },
+          "code": {
+            "id": "IN25D001",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN25D002",
+          "name": {
+            "local": "Janjgir-champa",
+            "en": "Janjgir-champa",
+            "slug": "janjgir-champa-in25d002"
+          },
+          "code": {
+            "id": "IN25D002",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN25D003",
+          "name": {
+            "local": "Surguja",
+            "en": "Surguja",
+            "slug": "surguja-in25d003"
+          },
+          "code": {
+            "id": "IN25D003",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN25D004",
+          "name": {
+            "local": "Bastar",
+            "en": "Bastar",
+            "slug": "bastar-in25d004"
+          },
+          "code": {
+            "id": "IN25D004",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN25D005",
+          "name": {
+            "local": "Korba",
+            "en": "Korba",
+            "slug": "korba-in25d005"
+          },
+          "code": {
+            "id": "IN25D005",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN25D006",
+          "name": {
+            "local": "Koriya",
+            "en": "Koriya",
+            "slug": "koriya-in25d006"
+          },
+          "code": {
+            "id": "IN25D006",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN25D007",
+          "name": {
+            "local": "Jashpur",
+            "en": "Jashpur",
+            "slug": "jashpur-in25d007"
+          },
+          "code": {
+            "id": "IN25D007",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN25D008",
+          "name": {
+            "local": "Raigarh",
+            "en": "Raigarh",
+            "slug": "raigarh-in25d008"
+          },
+          "code": {
+            "id": "IN25D008",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN25D009",
+          "name": {
+            "local": "Kabeerdham",
+            "en": "Kabeerdham",
+            "slug": "kabeerdham-in25d009"
+          },
+          "code": {
+            "id": "IN25D009",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN25D010",
+          "name": {
+            "local": "Rajnandgaon",
+            "en": "Rajnandgaon",
+            "slug": "rajnandgaon-in25d010"
+          },
+          "code": {
+            "id": "IN25D010",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN25D011",
+          "name": {
+            "local": "Durg",
+            "en": "Durg",
+            "slug": "durg-in25d011"
+          },
+          "code": {
+            "id": "IN25D011",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN25D012",
+          "name": {
+            "local": "Raipur",
+            "en": "Raipur",
+            "slug": "raipur-in25d012"
+          },
+          "code": {
+            "id": "IN25D012",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN25D013",
+          "name": {
+            "local": "Mahasamund",
+            "en": "Mahasamund",
+            "slug": "mahasamund-in25d013"
+          },
+          "code": {
+            "id": "IN25D013",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN25D014",
+          "name": {
+            "local": "Dhamtari",
+            "en": "Dhamtari",
+            "slug": "dhamtari-in25d014"
+          },
+          "code": {
+            "id": "IN25D014",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN25D015",
+          "name": {
+            "local": "Uttar Bastar Kanker",
+            "en": "Uttar Bastar Kanker",
+            "slug": "uttar-bastar-kanker-in25d015"
+          },
+          "code": {
+            "id": "IN25D015",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN25D016",
+          "name": {
+            "local": "Narayanpur",
+            "en": "Narayanpur",
+            "slug": "narayanpur-in25d016"
+          },
+          "code": {
+            "id": "IN25D016",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN25D017",
+          "name": {
+            "local": "Dakshin Bastar Dantewada",
+            "en": "Dakshin Bastar Dantewada",
+            "slug": "dakshin-bastar-dantewada-in25d017"
+          },
+          "code": {
+            "id": "IN25D017",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN25D018",
+          "name": {
+            "local": "Bijapur",
+            "en": "Bijapur",
+            "slug": "bijapur-in25d018"
+          },
+          "code": {
+            "id": "IN25D018",
+            "iso": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "IN26",
+      "name": {
+        "local": "मध्य प्रदेश",
+        "en": "Madhya Pradesh",
+        "slug": "madhya-pradesh-in26"
+      },
+      "code": {
+        "id": "IN26",
+        "iso": null
+      },
+      "district": [
+        {
+          "id": "IN26D001",
+          "name": {
+            "local": "Dindori",
+            "en": "Dindori",
+            "slug": "dindori-in26d001"
+          },
+          "code": {
+            "id": "IN26D001",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN26D002",
+          "name": {
+            "local": "Tikamgarh",
+            "en": "Tikamgarh",
+            "slug": "tikamgarh-in26d002"
+          },
+          "code": {
+            "id": "IN26D002",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN26D003",
+          "name": {
+            "local": "Hoshangabad",
+            "en": "Hoshangabad",
+            "slug": "hoshangabad-in26d003"
+          },
+          "code": {
+            "id": "IN26D003",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN26D004",
+          "name": {
+            "local": "Rewa",
+            "en": "Rewa",
+            "slug": "rewa-in26d004"
+          },
+          "code": {
+            "id": "IN26D004",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN26D005",
+          "name": {
+            "local": "Betul",
+            "en": "Betul",
+            "slug": "betul-in26d005"
+          },
+          "code": {
+            "id": "IN26D005",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN26D006",
+          "name": {
+            "local": "Damoh",
+            "en": "Damoh",
+            "slug": "damoh-in26d006"
+          },
+          "code": {
+            "id": "IN26D006",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN26D007",
+          "name": {
+            "local": "Katni",
+            "en": "Katni",
+            "slug": "katni-in26d007"
+          },
+          "code": {
+            "id": "IN26D007",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN26D008",
+          "name": {
+            "local": "Indore",
+            "en": "Indore",
+            "slug": "indore-in26d008"
+          },
+          "code": {
+            "id": "IN26D008",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN26D009",
+          "name": {
+            "local": "Panna",
+            "en": "Panna",
+            "slug": "panna-in26d009"
+          },
+          "code": {
+            "id": "IN26D009",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN26D010",
+          "name": {
+            "local": "Chhatarpur",
+            "en": "Chhatarpur",
+            "slug": "chhatarpur-in26d010"
+          },
+          "code": {
+            "id": "IN26D010",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN26D011",
+          "name": {
+            "local": "Ujjain",
+            "en": "Ujjain",
+            "slug": "ujjain-in26d011"
+          },
+          "code": {
+            "id": "IN26D011",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN26D012",
+          "name": {
+            "local": "Umaria",
+            "en": "Umaria",
+            "slug": "umaria-in26d012"
+          },
+          "code": {
+            "id": "IN26D012",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN26D013",
+          "name": {
+            "local": "Balaghat",
+            "en": "Balaghat",
+            "slug": "balaghat-in26d013"
+          },
+          "code": {
+            "id": "IN26D013",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN26D014",
+          "name": {
+            "local": "Bhopal",
+            "en": "Bhopal",
+            "slug": "bhopal-in26d014"
+          },
+          "code": {
+            "id": "IN26D014",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN26D015",
+          "name": {
+            "local": "Raisen",
+            "en": "Raisen",
+            "slug": "raisen-in26d015"
+          },
+          "code": {
+            "id": "IN26D015",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN26D016",
+          "name": {
+            "local": "Ratlam",
+            "en": "Ratlam",
+            "slug": "ratlam-in26d016"
+          },
+          "code": {
+            "id": "IN26D016",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN26D017",
+          "name": {
+            "local": "Dhar",
+            "en": "Dhar",
+            "slug": "dhar-in26d017"
+          },
+          "code": {
+            "id": "IN26D017",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN26D018",
+          "name": {
+            "local": "Gwalior",
+            "en": "Gwalior",
+            "slug": "gwalior-in26d018"
+          },
+          "code": {
+            "id": "IN26D018",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN26D019",
+          "name": {
+            "local": "Shahdol",
+            "en": "Shahdol",
+            "slug": "shahdol-in26d019"
+          },
+          "code": {
+            "id": "IN26D019",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN26D020",
+          "name": {
+            "local": "Datia",
+            "en": "Datia",
+            "slug": "datia-in26d020"
+          },
+          "code": {
+            "id": "IN26D020",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN26D021",
+          "name": {
+            "local": "Satna",
+            "en": "Satna",
+            "slug": "satna-in26d021"
+          },
+          "code": {
+            "id": "IN26D021",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN26D022",
+          "name": {
+            "local": "Guna",
+            "en": "Guna",
+            "slug": "guna-in26d022"
+          },
+          "code": {
+            "id": "IN26D022",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN26D023",
+          "name": {
+            "local": "Seoni",
+            "en": "Seoni",
+            "slug": "seoni-in26d023"
+          },
+          "code": {
+            "id": "IN26D023",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN26D024",
+          "name": {
+            "local": "Sheopur",
+            "en": "Sheopur",
+            "slug": "sheopur-in26d024"
+          },
+          "code": {
+            "id": "IN26D024",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN26D025",
+          "name": {
+            "local": "Morena",
+            "en": "Morena",
+            "slug": "morena-in26d025"
+          },
+          "code": {
+            "id": "IN26D025",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN26D026",
+          "name": {
+            "local": "Bhind",
+            "en": "Bhind",
+            "slug": "bhind-in26d026"
+          },
+          "code": {
+            "id": "IN26D026",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN26D027",
+          "name": {
+            "local": "Shivpuri",
+            "en": "Shivpuri",
+            "slug": "shivpuri-in26d027"
+          },
+          "code": {
+            "id": "IN26D027",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN26D028",
+          "name": {
+            "local": "Sagar",
+            "en": "Sagar",
+            "slug": "sagar-in26d028"
+          },
+          "code": {
+            "id": "IN26D028",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN26D029",
+          "name": {
+            "local": "Neemuch",
+            "en": "Neemuch",
+            "slug": "neemuch-in26d029"
+          },
+          "code": {
+            "id": "IN26D029",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN26D030",
+          "name": {
+            "local": "Mandsaur",
+            "en": "Mandsaur",
+            "slug": "mandsaur-in26d030"
+          },
+          "code": {
+            "id": "IN26D030",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN26D031",
+          "name": {
+            "local": "Shajapur",
+            "en": "Shajapur",
+            "slug": "shajapur-in26d031"
+          },
+          "code": {
+            "id": "IN26D031",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN26D032",
+          "name": {
+            "local": "Dewas",
+            "en": "Dewas",
+            "slug": "dewas-in26d032"
+          },
+          "code": {
+            "id": "IN26D032",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN26D033",
+          "name": {
+            "local": "West Nimar",
+            "en": "West Nimar",
+            "slug": "west-nimar-in26d033"
+          },
+          "code": {
+            "id": "IN26D033",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN26D034",
+          "name": {
+            "local": "Barwani",
+            "en": "Barwani",
+            "slug": "barwani-in26d034"
+          },
+          "code": {
+            "id": "IN26D034",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN26D035",
+          "name": {
+            "local": "Rajgarh",
+            "en": "Rajgarh",
+            "slug": "rajgarh-in26d035"
+          },
+          "code": {
+            "id": "IN26D035",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN26D036",
+          "name": {
+            "local": "Vidisha",
+            "en": "Vidisha",
+            "slug": "vidisha-in26d036"
+          },
+          "code": {
+            "id": "IN26D036",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN26D037",
+          "name": {
+            "local": "Sehore",
+            "en": "Sehore",
+            "slug": "sehore-in26d037"
+          },
+          "code": {
+            "id": "IN26D037",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN26D038",
+          "name": {
+            "local": "Harda",
+            "en": "Harda",
+            "slug": "harda-in26d038"
+          },
+          "code": {
+            "id": "IN26D038",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN26D039",
+          "name": {
+            "local": "Jabalpur",
+            "en": "Jabalpur",
+            "slug": "jabalpur-in26d039"
+          },
+          "code": {
+            "id": "IN26D039",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN26D040",
+          "name": {
+            "local": "Narsimhapur",
+            "en": "Narsimhapur",
+            "slug": "narsimhapur-in26d040"
+          },
+          "code": {
+            "id": "IN26D040",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN26D041",
+          "name": {
+            "local": "Mandla",
+            "en": "Mandla",
+            "slug": "mandla-in26d041"
+          },
+          "code": {
+            "id": "IN26D041",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN26D042",
+          "name": {
+            "local": "Chhindwara",
+            "en": "Chhindwara",
+            "slug": "chhindwara-in26d042"
+          },
+          "code": {
+            "id": "IN26D042",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN26D043",
+          "name": {
+            "local": "Ashoknagar",
+            "en": "Ashoknagar",
+            "slug": "ashoknagar-in26d043"
+          },
+          "code": {
+            "id": "IN26D043",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN26D044",
+          "name": {
+            "local": "Anuppur",
+            "en": "Anuppur",
+            "slug": "anuppur-in26d044"
+          },
+          "code": {
+            "id": "IN26D044",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN26D045",
+          "name": {
+            "local": "Sidhi",
+            "en": "Sidhi",
+            "slug": "sidhi-in26d045"
+          },
+          "code": {
+            "id": "IN26D045",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN26D046",
+          "name": {
+            "local": "Singrauli",
+            "en": "Singrauli",
+            "slug": "singrauli-in26d046"
+          },
+          "code": {
+            "id": "IN26D046",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN26D047",
+          "name": {
+            "local": "Jhabua",
+            "en": "Jhabua",
+            "slug": "jhabua-in26d047"
+          },
+          "code": {
+            "id": "IN26D047",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN26D048",
+          "name": {
+            "local": "Alirajpur",
+            "en": "Alirajpur",
+            "slug": "alirajpur-in26d048"
+          },
+          "code": {
+            "id": "IN26D048",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN26D049",
+          "name": {
+            "local": "East Nimar",
+            "en": "East Nimar",
+            "slug": "east-nimar-in26d049"
+          },
+          "code": {
+            "id": "IN26D049",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN26D050",
+          "name": {
+            "local": "Burhanpur",
+            "en": "Burhanpur",
+            "slug": "burhanpur-in26d050"
+          },
+          "code": {
+            "id": "IN26D050",
+            "iso": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "IN27",
+      "name": {
+        "local": "पुदुच्चेरी",
+        "en": "Puducherry",
+        "slug": "puducherry-in27"
+      },
+      "code": {
+        "id": "IN27",
+        "iso": null
+      },
+      "district": [
+        {
+          "id": "IN27D001",
+          "name": {
+            "local": "Puducherry",
+            "en": "Puducherry",
+            "slug": "puducherry-in27d001"
+          },
+          "code": {
+            "id": "IN27D001",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN27D002",
+          "name": {
+            "local": "Karaikal",
+            "en": "Karaikal",
+            "slug": "karaikal-in27d002"
+          },
+          "code": {
+            "id": "IN27D002",
+            "iso": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "IN28",
+      "name": {
+        "local": "तमिलनाडु",
+        "en": "Tamil Nadu",
+        "slug": "tamil-nadu-in28"
+      },
+      "code": {
+        "id": "IN28",
+        "iso": null
+      },
+      "district": [
+        {
+          "id": "IN28D001",
+          "name": {
+            "local": "Vellore",
+            "en": "Vellore",
+            "slug": "vellore-in28d001"
+          },
+          "code": {
+            "id": "IN28D001",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN28D002",
+          "name": {
+            "local": "Coimbatore",
+            "en": "Coimbatore",
+            "slug": "coimbatore-in28d002"
+          },
+          "code": {
+            "id": "IN28D002",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN28D003",
+          "name": {
+            "local": "Cuddalore",
+            "en": "Cuddalore",
+            "slug": "cuddalore-in28d003"
+          },
+          "code": {
+            "id": "IN28D003",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN28D004",
+          "name": {
+            "local": "Dharmapuri",
+            "en": "Dharmapuri",
+            "slug": "dharmapuri-in28d004"
+          },
+          "code": {
+            "id": "IN28D004",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN28D005",
+          "name": {
+            "local": "Thiruvallur",
+            "en": "Thiruvallur",
+            "slug": "thiruvallur-in28d005"
+          },
+          "code": {
+            "id": "IN28D005",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN28D006",
+          "name": {
+            "local": "Virudunagar",
+            "en": "Virudunagar",
+            "slug": "virudunagar-in28d006"
+          },
+          "code": {
+            "id": "IN28D006",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN28D007",
+          "name": {
+            "local": "Kanniyakumari",
+            "en": "Kanniyakumari",
+            "slug": "kanniyakumari-in28d007"
+          },
+          "code": {
+            "id": "IN28D007",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN28D008",
+          "name": {
+            "local": "Salem",
+            "en": "Salem",
+            "slug": "salem-in28d008"
+          },
+          "code": {
+            "id": "IN28D008",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN28D009",
+          "name": {
+            "local": "Karur",
+            "en": "Karur",
+            "slug": "karur-in28d009"
+          },
+          "code": {
+            "id": "IN28D009",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN28D010",
+          "name": {
+            "local": "Namakkal",
+            "en": "Namakkal",
+            "slug": "namakkal-in28d010"
+          },
+          "code": {
+            "id": "IN28D010",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN28D011",
+          "name": {
+            "local": "Chennai",
+            "en": "Chennai",
+            "slug": "chennai-in28d011"
+          },
+          "code": {
+            "id": "IN28D011",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN28D012",
+          "name": {
+            "local": "Dindigul",
+            "en": "Dindigul",
+            "slug": "dindigul-in28d012"
+          },
+          "code": {
+            "id": "IN28D012",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN28D013",
+          "name": {
+            "local": "Thanjavur",
+            "en": "Thanjavur",
+            "slug": "thanjavur-in28d013"
+          },
+          "code": {
+            "id": "IN28D013",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN28D014",
+          "name": {
+            "local": "Tirunelveli",
+            "en": "Tirunelveli",
+            "slug": "tirunelveli-in28d014"
+          },
+          "code": {
+            "id": "IN28D014",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN28D015",
+          "name": {
+            "local": "Theni",
+            "en": "Theni",
+            "slug": "theni-in28d015"
+          },
+          "code": {
+            "id": "IN28D015",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN28D016",
+          "name": {
+            "local": "Tiruchirappalli",
+            "en": "Tiruchirappalli",
+            "slug": "tiruchirappalli-in28d016"
+          },
+          "code": {
+            "id": "IN28D016",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN28D017",
+          "name": {
+            "local": "Pudukkottai",
+            "en": "Pudukkottai",
+            "slug": "pudukkottai-in28d017"
+          },
+          "code": {
+            "id": "IN28D017",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN28D018",
+          "name": {
+            "local": "Sivaganga",
+            "en": "Sivaganga",
+            "slug": "sivaganga-in28d018"
+          },
+          "code": {
+            "id": "IN28D018",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN28D019",
+          "name": {
+            "local": "Tiruvannamalai",
+            "en": "Tiruvannamalai",
+            "slug": "tiruvannamalai-in28d019"
+          },
+          "code": {
+            "id": "IN28D019",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN28D020",
+          "name": {
+            "local": "Ariyalur",
+            "en": "Ariyalur",
+            "slug": "ariyalur-in28d020"
+          },
+          "code": {
+            "id": "IN28D020",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN28D021",
+          "name": {
+            "local": "Erode",
+            "en": "Erode",
+            "slug": "erode-in28d021"
+          },
+          "code": {
+            "id": "IN28D021",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN28D022",
+          "name": {
+            "local": "Kancheepuram",
+            "en": "Kancheepuram",
+            "slug": "kancheepuram-in28d022"
+          },
+          "code": {
+            "id": "IN28D022",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN28D023",
+          "name": {
+            "local": "Thoothukkudi",
+            "en": "Thoothukkudi",
+            "slug": "thoothukkudi-in28d023"
+          },
+          "code": {
+            "id": "IN28D023",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN28D024",
+          "name": {
+            "local": "Madurai",
+            "en": "Madurai",
+            "slug": "madurai-in28d024"
+          },
+          "code": {
+            "id": "IN28D024",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN28D025",
+          "name": {
+            "local": "Nagappattinam",
+            "en": "Nagappattinam",
+            "slug": "nagappattinam-in28d025"
+          },
+          "code": {
+            "id": "IN28D025",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN28D026",
+          "name": {
+            "local": "Viluppuram",
+            "en": "Viluppuram",
+            "slug": "viluppuram-in28d026"
+          },
+          "code": {
+            "id": "IN28D026",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN28D027",
+          "name": {
+            "local": "Ramanathapuram",
+            "en": "Ramanathapuram",
+            "slug": "ramanathapuram-in28d027"
+          },
+          "code": {
+            "id": "IN28D027",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN28D028",
+          "name": {
+            "local": "The Nilgiris",
+            "en": "The Nilgiris",
+            "slug": "the-nilgiris-in28d028"
+          },
+          "code": {
+            "id": "IN28D028",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN28D029",
+          "name": {
+            "local": "Perambalur",
+            "en": "Perambalur",
+            "slug": "perambalur-in28d029"
+          },
+          "code": {
+            "id": "IN28D029",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN28D030",
+          "name": {
+            "local": "Thiruvarur",
+            "en": "Thiruvarur",
+            "slug": "thiruvarur-in28d030"
+          },
+          "code": {
+            "id": "IN28D030",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN28D031",
+          "name": {
+            "local": "Krishnagiri",
+            "en": "Krishnagiri",
+            "slug": "krishnagiri-in28d031"
+          },
+          "code": {
+            "id": "IN28D031",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN28D032",
+          "name": {
+            "local": "Tiruppur",
+            "en": "Tiruppur",
+            "slug": "tiruppur-in28d032"
+          },
+          "code": {
+            "id": "IN28D032",
+            "iso": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "IN29",
+      "name": {
+        "local": "गुजरात",
+        "en": "Gujarat",
+        "slug": "gujarat-in29"
+      },
+      "code": {
+        "id": "IN29",
+        "iso": null
+      },
+      "district": [
+        {
+          "id": "IN29D001",
+          "name": {
+            "local": "Junagadh",
+            "en": "Junagadh",
+            "slug": "junagadh-in29d001"
+          },
+          "code": {
+            "id": "IN29D001",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN29D002",
+          "name": {
+            "local": "Anand",
+            "en": "Anand",
+            "slug": "anand-in29d002"
+          },
+          "code": {
+            "id": "IN29D002",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN29D003",
+          "name": {
+            "local": "Rajkot",
+            "en": "Rajkot",
+            "slug": "rajkot-in29d003"
+          },
+          "code": {
+            "id": "IN29D003",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN29D004",
+          "name": {
+            "local": "Surendranagar",
+            "en": "Surendranagar",
+            "slug": "surendranagar-in29d004"
+          },
+          "code": {
+            "id": "IN29D004",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN29D005",
+          "name": {
+            "local": "Kachchh",
+            "en": "Kachchh",
+            "slug": "kachchh-in29d005"
+          },
+          "code": {
+            "id": "IN29D005",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN29D006",
+          "name": {
+            "local": "Porbandar",
+            "en": "Porbandar",
+            "slug": "porbandar-in29d006"
+          },
+          "code": {
+            "id": "IN29D006",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN29D007",
+          "name": {
+            "local": "Banas Kantha",
+            "en": "Banas Kantha",
+            "slug": "banas-kantha-in29d007"
+          },
+          "code": {
+            "id": "IN29D007",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN29D008",
+          "name": {
+            "local": "Gandhinagar",
+            "en": "Gandhinagar",
+            "slug": "gandhinagar-in29d008"
+          },
+          "code": {
+            "id": "IN29D008",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN29D009",
+          "name": {
+            "local": "Kheda",
+            "en": "Kheda",
+            "slug": "kheda-in29d009"
+          },
+          "code": {
+            "id": "IN29D009",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN29D010",
+          "name": {
+            "local": "Bharuch",
+            "en": "Bharuch",
+            "slug": "bharuch-in29d010"
+          },
+          "code": {
+            "id": "IN29D010",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN29D011",
+          "name": {
+            "local": "Patan",
+            "en": "Patan",
+            "slug": "patan-in29d011"
+          },
+          "code": {
+            "id": "IN29D011",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN29D012",
+          "name": {
+            "local": "Narmada",
+            "en": "Narmada",
+            "slug": "narmada-in29d012"
+          },
+          "code": {
+            "id": "IN29D012",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN29D013",
+          "name": {
+            "local": "Jamnagar",
+            "en": "Jamnagar",
+            "slug": "jamnagar-in29d013"
+          },
+          "code": {
+            "id": "IN29D013",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN29D014",
+          "name": {
+            "local": "Bhavnagar",
+            "en": "Bhavnagar",
+            "slug": "bhavnagar-in29d014"
+          },
+          "code": {
+            "id": "IN29D014",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN29D015",
+          "name": {
+            "local": "Panch Mahals",
+            "en": "Panch Mahals",
+            "slug": "panch-mahals-in29d015"
+          },
+          "code": {
+            "id": "IN29D015",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN29D016",
+          "name": {
+            "local": "Navsari",
+            "en": "Navsari",
+            "slug": "navsari-in29d016"
+          },
+          "code": {
+            "id": "IN29D016",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN29D017",
+          "name": {
+            "local": "Mahesana",
+            "en": "Mahesana",
+            "slug": "mahesana-in29d017"
+          },
+          "code": {
+            "id": "IN29D017",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN29D018",
+          "name": {
+            "local": "Sabar Kantha",
+            "en": "Sabar Kantha",
+            "slug": "sabar-kantha-in29d018"
+          },
+          "code": {
+            "id": "IN29D018",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN29D019",
+          "name": {
+            "local": "Ahmadabad",
+            "en": "Ahmadabad",
+            "slug": "ahmadabad-in29d019"
+          },
+          "code": {
+            "id": "IN29D019",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN29D020",
+          "name": {
+            "local": "Amreli",
+            "en": "Amreli",
+            "slug": "amreli-in29d020"
+          },
+          "code": {
+            "id": "IN29D020",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN29D021",
+          "name": {
+            "local": "Dohad",
+            "en": "Dohad",
+            "slug": "dohad-in29d021"
+          },
+          "code": {
+            "id": "IN29D021",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN29D022",
+          "name": {
+            "local": "Vadodara",
+            "en": "Vadodara",
+            "slug": "vadodara-in29d022"
+          },
+          "code": {
+            "id": "IN29D022",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN29D023",
+          "name": {
+            "local": "The Dangs",
+            "en": "The Dangs",
+            "slug": "the-dangs-in29d023"
+          },
+          "code": {
+            "id": "IN29D023",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN29D024",
+          "name": {
+            "local": "Valsad",
+            "en": "Valsad",
+            "slug": "valsad-in29d024"
+          },
+          "code": {
+            "id": "IN29D024",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN29D025",
+          "name": {
+            "local": "Surat",
+            "en": "Surat",
+            "slug": "surat-in29d025"
+          },
+          "code": {
+            "id": "IN29D025",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN29D026",
+          "name": {
+            "local": "Tapi",
+            "en": "Tapi",
+            "slug": "tapi-in29d026"
+          },
+          "code": {
+            "id": "IN29D026",
+            "iso": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "IN30",
+      "name": {
+        "local": "गोवा",
+        "en": "Goa",
+        "slug": "goa-in30"
+      },
+      "code": {
+        "id": "IN30",
+        "iso": null
+      },
+      "district": [
+        {
+          "id": "IN30D001",
+          "name": {
+            "local": "North Goa",
+            "en": "North Goa",
+            "slug": "north-goa-in30d001"
+          },
+          "code": {
+            "id": "IN30D001",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN30D002",
+          "name": {
+            "local": "South Goa",
+            "en": "South Goa",
+            "slug": "south-goa-in30d002"
+          },
+          "code": {
+            "id": "IN30D002",
+            "iso": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "IN31",
+      "name": {
+        "local": "अरुणाचल प्रदेश",
+        "en": "Arunachal Pradesh",
+        "slug": "arunachal-pradesh-in31"
+      },
+      "code": {
+        "id": "IN31",
+        "iso": null
+      },
+      "district": [
+        {
+          "id": "IN31D001",
+          "name": {
+            "local": "East Siang",
+            "en": "East Siang",
+            "slug": "east-siang-in31d001"
+          },
+          "code": {
+            "id": "IN31D001",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN31D002",
+          "name": {
+            "local": "West Kameng",
+            "en": "West Kameng",
+            "slug": "west-kameng-in31d002"
+          },
+          "code": {
+            "id": "IN31D002",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN31D003",
+          "name": {
+            "local": "Changlang",
+            "en": "Changlang",
+            "slug": "changlang-in31d003"
+          },
+          "code": {
+            "id": "IN31D003",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN31D004",
+          "name": {
+            "local": "Tawang",
+            "en": "Tawang",
+            "slug": "tawang-in31d004"
+          },
+          "code": {
+            "id": "IN31D004",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN31D005",
+          "name": {
+            "local": "West Siang",
+            "en": "West Siang",
+            "slug": "west-siang-in31d005"
+          },
+          "code": {
+            "id": "IN31D005",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN31D006",
+          "name": {
+            "local": "Papum Pare",
+            "en": "Papum Pare",
+            "slug": "papum-pare-in31d006"
+          },
+          "code": {
+            "id": "IN31D006",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN31D007",
+          "name": {
+            "local": "Upper Siang",
+            "en": "Upper Siang",
+            "slug": "upper-siang-in31d007"
+          },
+          "code": {
+            "id": "IN31D007",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN31D008",
+          "name": {
+            "local": "East Kameng",
+            "en": "East Kameng",
+            "slug": "east-kameng-in31d008"
+          },
+          "code": {
+            "id": "IN31D008",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN31D009",
+          "name": {
+            "local": "Upper Subansiri",
+            "en": "Upper Subansiri",
+            "slug": "upper-subansiri-in31d009"
+          },
+          "code": {
+            "id": "IN31D009",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN31D010",
+          "name": {
+            "local": "Tirap",
+            "en": "Tirap",
+            "slug": "tirap-in31d010"
+          },
+          "code": {
+            "id": "IN31D010",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN31D011",
+          "name": {
+            "local": "Lower Subansiri",
+            "en": "Lower Subansiri",
+            "slug": "lower-subansiri-in31d011"
+          },
+          "code": {
+            "id": "IN31D011",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN31D012",
+          "name": {
+            "local": "Kurung Kumey",
+            "en": "Kurung Kumey",
+            "slug": "kurung-kumey-in31d012"
+          },
+          "code": {
+            "id": "IN31D012",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN31D013",
+          "name": {
+            "local": "Dibang Valley",
+            "en": "Dibang Valley",
+            "slug": "dibang-valley-in31d013"
+          },
+          "code": {
+            "id": "IN31D013",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN31D014",
+          "name": {
+            "local": "Lower Dibang Valley",
+            "en": "Lower Dibang Valley",
+            "slug": "lower-dibang-valley-in31d014"
+          },
+          "code": {
+            "id": "IN31D014",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN31D015",
+          "name": {
+            "local": "Lohit",
+            "en": "Lohit",
+            "slug": "lohit-in31d015"
+          },
+          "code": {
+            "id": "IN31D015",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN31D016",
+          "name": {
+            "local": "Anjaw",
+            "en": "Anjaw",
+            "slug": "anjaw-in31d016"
+          },
+          "code": {
+            "id": "IN31D016",
+            "iso": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "IN32",
+      "name": {
+        "local": "मिज़ोरम",
+        "en": "Mizoram",
+        "slug": "mizoram-in32"
+      },
+      "code": {
+        "id": "IN32",
+        "iso": null
+      },
+      "district": [
+        {
+          "id": "IN32D001",
+          "name": {
+            "local": "Kolasib",
+            "en": "Kolasib",
+            "slug": "kolasib-in32d001"
+          },
+          "code": {
+            "id": "IN32D001",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN32D002",
+          "name": {
+            "local": "Mamit",
+            "en": "Mamit",
+            "slug": "mamit-in32d002"
+          },
+          "code": {
+            "id": "IN32D002",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN32D003",
+          "name": {
+            "local": "Aizawl",
+            "en": "Aizawl",
+            "slug": "aizawl-in32d003"
+          },
+          "code": {
+            "id": "IN32D003",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN32D004",
+          "name": {
+            "local": "Champhai",
+            "en": "Champhai",
+            "slug": "champhai-in32d004"
+          },
+          "code": {
+            "id": "IN32D004",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN32D005",
+          "name": {
+            "local": "Serchhip",
+            "en": "Serchhip",
+            "slug": "serchhip-in32d005"
+          },
+          "code": {
+            "id": "IN32D005",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN32D006",
+          "name": {
+            "local": "Lunglei",
+            "en": "Lunglei",
+            "slug": "lunglei-in32d006"
+          },
+          "code": {
+            "id": "IN32D006",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN32D007",
+          "name": {
+            "local": "Lawangtlai",
+            "en": "Lawangtlai",
+            "slug": "lawangtlai-in32d007"
+          },
+          "code": {
+            "id": "IN32D007",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN32D008",
+          "name": {
+            "local": "Saiha",
+            "en": "Saiha",
+            "slug": "saiha-in32d008"
+          },
+          "code": {
+            "id": "IN32D008",
+            "iso": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "IN33",
+      "name": {
+        "local": "त्रिपुरा",
+        "en": "Tripura",
+        "slug": "tripura-in33"
+      },
+      "code": {
+        "id": "IN33",
+        "iso": null
+      },
+      "district": [
+        {
+          "id": "IN33D001",
+          "name": {
+            "local": "West Tripura",
+            "en": "West Tripura",
+            "slug": "west-tripura-in33d001"
+          },
+          "code": {
+            "id": "IN33D001",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN33D002",
+          "name": {
+            "local": "South Tripura",
+            "en": "South Tripura",
+            "slug": "south-tripura-in33d002"
+          },
+          "code": {
+            "id": "IN33D002",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN33D003",
+          "name": {
+            "local": "Dhalai",
+            "en": "Dhalai",
+            "slug": "dhalai-in33d003"
+          },
+          "code": {
+            "id": "IN33D003",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN33D004",
+          "name": {
+            "local": "North Tripura",
+            "en": "North Tripura",
+            "slug": "north-tripura-in33d004"
+          },
+          "code": {
+            "id": "IN33D004",
+            "iso": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "IN34",
+      "name": {
+        "local": "Daman and Diu",
+        "en": "Daman and Diu",
+        "slug": "daman-and-diu-in34"
+      },
+      "code": {
+        "id": "IN34",
+        "iso": null
+      },
+      "district": [
+        {
+          "id": "IN34D001",
+          "name": {
+            "local": "Daman",
+            "en": "Daman",
+            "slug": "daman-in34d001"
+          },
+          "code": {
+            "id": "IN34D001",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN34D002",
+          "name": {
+            "local": "Diu",
+            "en": "Diu",
+            "slug": "diu-in34d002"
+          },
+          "code": {
+            "id": "IN34D002",
+            "iso": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "IN35",
+      "name": {
+        "local": "तेलंगाना",
+        "en": "Telangana",
+        "slug": "telangana-in35"
+      },
+      "code": {
+        "id": "IN35",
+        "iso": null
+      },
+      "district": [
+        {
+          "id": "IN35D001",
+          "name": {
+            "local": "Nalgonda",
+            "en": "Nalgonda",
+            "slug": "nalgonda-in35d001"
+          },
+          "code": {
+            "id": "IN35D001",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN35D002",
+          "name": {
+            "local": "Medak",
+            "en": "Medak",
+            "slug": "medak-in35d002"
+          },
+          "code": {
+            "id": "IN35D002",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN35D003",
+          "name": {
+            "local": "Rangareddy",
+            "en": "Rangareddy",
+            "slug": "rangareddy-in35d003"
+          },
+          "code": {
+            "id": "IN35D003",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN35D004",
+          "name": {
+            "local": "Adilabad",
+            "en": "Adilabad",
+            "slug": "adilabad-in35d004"
+          },
+          "code": {
+            "id": "IN35D004",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN35D005",
+          "name": {
+            "local": "Warangal",
+            "en": "Warangal",
+            "slug": "warangal-in35d005"
+          },
+          "code": {
+            "id": "IN35D005",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN35D006",
+          "name": {
+            "local": "Karimnagar",
+            "en": "Karimnagar",
+            "slug": "karimnagar-in35d006"
+          },
+          "code": {
+            "id": "IN35D006",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN35D007",
+          "name": {
+            "local": "Khammam",
+            "en": "Khammam",
+            "slug": "khammam-in35d007"
+          },
+          "code": {
+            "id": "IN35D007",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN35D008",
+          "name": {
+            "local": "Nizamabad",
+            "en": "Nizamabad",
+            "slug": "nizamabad-in35d008"
+          },
+          "code": {
+            "id": "IN35D008",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN35D009",
+          "name": {
+            "local": "Mahbubnagar",
+            "en": "Mahbubnagar",
+            "slug": "mahbubnagar-in35d009"
+          },
+          "code": {
+            "id": "IN35D009",
+            "iso": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "IN36",
+      "name": {
+        "local": "लद्दाख",
+        "en": "Ladakh",
+        "slug": "ladakh-in36"
+      },
+      "code": {
+        "id": "IN36",
+        "iso": null
+      },
+      "district": [
+        {
+          "id": "IN36D001",
+          "name": {
+            "local": "Leh",
+            "en": "Leh",
+            "slug": "leh-in36d001"
+          },
+          "code": {
+            "id": "IN36D001",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN36D002",
+          "name": {
+            "local": "Kargil",
+            "en": "Kargil",
+            "slug": "kargil-in36d002"
+          },
+          "code": {
+            "id": "IN36D002",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN36D003",
+          "name": {
+            "local": "Siachen Glacier",
+            "en": "Siachen Glacier",
+            "slug": "siachen-glacier-in36d003"
+          },
+          "code": {
+            "id": "IN36D003",
+            "iso": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "IN37",
+      "name": {
+        "local": "जम्मू और कश्मीर",
+        "en": "Jammu and Kashmir",
+        "slug": "jammu-and-kashmir-in37"
+      },
+      "code": {
+        "id": "IN37",
+        "iso": null
+      },
+      "district": [
+        {
+          "id": "IN37D001",
+          "name": {
+            "local": "Udhampur",
+            "en": "Udhampur",
+            "slug": "udhampur-in37d001"
+          },
+          "code": {
+            "id": "IN37D001",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN37D002",
+          "name": {
+            "local": "Kathua",
+            "en": "Kathua",
+            "slug": "kathua-in37d002"
+          },
+          "code": {
+            "id": "IN37D002",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN37D003",
+          "name": {
+            "local": "Badgam",
+            "en": "Badgam",
+            "slug": "badgam-in37d003"
+          },
+          "code": {
+            "id": "IN37D003",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN37D004",
+          "name": {
+            "local": "Punch",
+            "en": "Punch",
+            "slug": "punch-in37d004"
+          },
+          "code": {
+            "id": "IN37D004",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN37D005",
+          "name": {
+            "local": "Rajouri",
+            "en": "Rajouri",
+            "slug": "rajouri-in37d005"
+          },
+          "code": {
+            "id": "IN37D005",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN37D006",
+          "name": {
+            "local": "Baramula",
+            "en": "Baramula",
+            "slug": "baramula-in37d006"
+          },
+          "code": {
+            "id": "IN37D006",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN37D007",
+          "name": {
+            "local": "Bandipore",
+            "en": "Bandipore",
+            "slug": "bandipore-in37d007"
+          },
+          "code": {
+            "id": "IN37D007",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN37D008",
+          "name": {
+            "local": "Srinagar",
+            "en": "Srinagar",
+            "slug": "srinagar-in37d008"
+          },
+          "code": {
+            "id": "IN37D008",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN37D009",
+          "name": {
+            "local": "Ganderbal",
+            "en": "Ganderbal",
+            "slug": "ganderbal-in37d009"
+          },
+          "code": {
+            "id": "IN37D009",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN37D010",
+          "name": {
+            "local": "Pulwama",
+            "en": "Pulwama",
+            "slug": "pulwama-in37d010"
+          },
+          "code": {
+            "id": "IN37D010",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN37D011",
+          "name": {
+            "local": "Shupiyan",
+            "en": "Shupiyan",
+            "slug": "shupiyan-in37d011"
+          },
+          "code": {
+            "id": "IN37D011",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN37D012",
+          "name": {
+            "local": "Anantnag",
+            "en": "Anantnag",
+            "slug": "anantnag-in37d012"
+          },
+          "code": {
+            "id": "IN37D012",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN37D013",
+          "name": {
+            "local": "Kulgam",
+            "en": "Kulgam",
+            "slug": "kulgam-in37d013"
+          },
+          "code": {
+            "id": "IN37D013",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN37D014",
+          "name": {
+            "local": "Doda",
+            "en": "Doda",
+            "slug": "doda-in37d014"
+          },
+          "code": {
+            "id": "IN37D014",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN37D015",
+          "name": {
+            "local": "Ramban",
+            "en": "Ramban",
+            "slug": "ramban-in37d015"
+          },
+          "code": {
+            "id": "IN37D015",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN37D016",
+          "name": {
+            "local": "Kishtwar",
+            "en": "Kishtwar",
+            "slug": "kishtwar-in37d016"
+          },
+          "code": {
+            "id": "IN37D016",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN37D017",
+          "name": {
+            "local": "Reasi",
+            "en": "Reasi",
+            "slug": "reasi-in37d017"
+          },
+          "code": {
+            "id": "IN37D017",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN37D018",
+          "name": {
+            "local": "Jammu",
+            "en": "Jammu",
+            "slug": "jammu-in37d018"
+          },
+          "code": {
+            "id": "IN37D018",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN37D019",
+          "name": {
+            "local": "Samba",
+            "en": "Samba",
+            "slug": "samba-in37d019"
+          },
+          "code": {
+            "id": "IN37D019",
+            "iso": null
+          }
+        },
+        {
+          "id": "IN37D020",
+          "name": {
+            "local": "Kupwara",
+            "en": "Kupwara",
+            "slug": "kupwara-in37d020"
+          },
+          "code": {
+            "id": "IN37D020",
+            "iso": null
+          }
+        }
+      ]
+    }
+  ]
+}

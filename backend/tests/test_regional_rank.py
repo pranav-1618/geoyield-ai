@@ -27,10 +27,11 @@ def test_rotation_hints():
 def test_recommend_reports_local_check_and_rotation():
     res = crop_service.recommend(dict(temperature=28.7, humidity=56, top_k=3, lang="en", state="Telangana", season="Kharif",
                                       N=90, P=42, K=43, ph=6.5, rainfall=100, last_crop="rice"))
-    assert res["regional_applied"] is True
-    assert all("adjusted_probability" in r for r in res["recommendations"])
-    probs = [r["adjusted_probability"] for r in res["recommendations"]]
-    assert probs == sorted(probs, reverse=True)
+    # ML probability must NEVER be arbitrarily multiplied by district production counts
+    assert res["regional_applied"] is False
+    assert all("agronomic_suitability" in r and "local_cultivation_evidence" in r for r in res["recommendations"])
+    for r in res["recommendations"]:
+        assert abs(r["adjusted_probability"] - r["model_probability"]) < 1e-6
 
 
 def test_irrigation_raises_low_rainfall_and_is_marked_estimated():

@@ -25,6 +25,7 @@ import {
   RefreshCw,
   ChevronRight,
   Globe,
+  Database,
 } from "lucide-react";
 import Logo from "./Logo.jsx";
 import Footer from "./Footer.jsx";
@@ -62,6 +63,7 @@ const NAV_GROUPS = [
   {
     labelKey: "nav.groupSystem",
     items: [
+      { to: "/data-coverage", key: "nav.coverage", icon: Database },
       { to: "/history", key: "nav.history", icon: HistoryIcon },
       { to: "/about", key: "nav.about", icon: Info },
     ],

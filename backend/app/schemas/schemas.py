@@ -5,44 +5,82 @@ from pydantic import BaseModel, Field
 class Location(BaseModel):
     lang: str = Field("en", max_length=5, description="en | hi | te")
     relocalize: bool = Field(False, description="re-run only to translate an existing result; not saved again")
-    state: Optional[str] = Field(None, max_length=60)
-    district: Optional[str] = Field(None, max_length=60)
-    village: Optional[str] = Field(None, max_length=60)
+    state: Optional[str] = Field(None, max_length=80)
+    district: Optional[str] = Field(None, max_length=80)
+    subdistrict: Optional[str] = Field(None, max_length=80)
+    village: Optional[str] = Field(None, max_length=80)
+    latitude: Optional[float] = Field(None, ge=-90, le=90)
+    longitude: Optional[float] = Field(None, ge=-180, le=180)
+
+
+class SoilAnalyzeIn(Location):
+    soil_type: Optional[str] = Field(None, max_length=60)
+    has_soil_health_card: Optional[bool] = None
+    N: Optional[float] = Field(None, ge=0, le=1000)
+    P: Optional[float] = Field(None, ge=0, le=500)
+    K: Optional[float] = Field(None, ge=0, le=1200)
+    nutrient_scale: Optional[str] = Field("shc_kg_ha", max_length=25)
+    ph: Optional[float] = Field(None, ge=3.0, le=10.5)
+    ec: Optional[float] = Field(None, ge=0.0, le=20.0)
+    organic_carbon: Optional[float] = Field(None, ge=0.0, le=5.0)
+    soil_moisture: Optional[float] = Field(None, ge=0.0, le=100.0)
+    micronutrients: Optional[str] = Field(None, max_length=200)
+    n_level: Optional[str] = Field(None, max_length=20)
+    p_level: Optional[str] = Field(None, max_length=20)
+    k_level: Optional[str] = Field(None, max_length=20)
+    water: Optional[str] = Field(None, max_length=20)
 
 
 class CropRecommendationIn(Location):
-    soil_type: Optional[str] = Field(None, max_length=40)
-    season: Optional[str] = Field(None, max_length=20)
-    N: Optional[float] = Field(None, ge=0, le=300, description="Nitrogen")
-    P: Optional[float] = Field(None, ge=0, le=300, description="Phosphorus")
-    K: Optional[float] = Field(None, ge=0, le=400, description="Potassium")
-    ph: Optional[float] = Field(None, ge=3, le=10)
-    n_level: Optional[str] = Field(None, max_length=10)
-    p_level: Optional[str] = Field(None, max_length=10)
-    k_level: Optional[str] = Field(None, max_length=10)
-    water: Optional[str] = Field(None, max_length=10, description="low | medium | high")
-    irrigation: Optional[str] = Field(None, max_length=10, description="rainfed | irrigated")
-    last_crop: Optional[str] = Field(None, max_length=40)
-    temperature: float = Field(..., ge=0, le=55, description="deg C")
-    humidity: float = Field(..., ge=0, le=100, description="%")
-    rainfall: Optional[float] = Field(None, ge=0, le=500, description="mm")
-    top_k: int = Field(3, ge=1, le=5)
+    soil_type: Optional[str] = Field(None, max_length=60)
+    has_soil_health_card: Optional[bool] = None
+    season: Optional[str] = Field(None, max_length=30)
+    sowing_date: Optional[str] = Field(None, max_length=25)
+    N: Optional[float] = Field(None, ge=0, le=1000, description="Nitrogen (kg/ha SHC or index)")
+    P: Optional[float] = Field(None, ge=0, le=500, description="Phosphorus (kg/ha SHC or index)")
+    K: Optional[float] = Field(None, ge=0, le=1200, description="Potassium (kg/ha SHC or index)")
+    nutrient_scale: Optional[str] = Field(None, max_length=25, description="shc_kg_ha | model_index")
+    ph: Optional[float] = Field(None, ge=3.0, le=10.5)
+    ec: Optional[float] = Field(None, ge=0.0, le=20.0, description="Electrical conductivity dS/m")
+    organic_carbon: Optional[float] = Field(None, ge=0.0, le=5.0, description="Organic carbon %")
+    soil_moisture: Optional[float] = Field(None, ge=0.0, le=100.0)
+    micronutrients: Optional[str] = Field(None, max_length=200)
+    n_level: Optional[str] = Field(None, max_length=20)
+    p_level: Optional[str] = Field(None, max_length=20)
+    k_level: Optional[str] = Field(None, max_length=20)
+    water: Optional[str] = Field(None, max_length=20, description="low | medium | high")
+    irrigation: Optional[str] = Field(None, max_length=30, description="rainfed | irrigated | partially_irrigated")
+    water_source: Optional[str] = Field(None, max_length=40)
+    last_crop: Optional[str] = Field(None, max_length=60)
+    last_harvest_date: Optional[str] = Field(None, max_length=25)
+    farm_size: Optional[float] = Field(None, gt=0, le=250000)
+    farm_size_unit: Optional[str] = Field("acre", max_length=15)
+    temperature: Optional[float] = Field(None, ge=-10, le=55, description="deg C (auto-fetched from Climate Engine if omitted)")
+    humidity: Optional[float] = Field(None, ge=0, le=100, description="% (auto-fetched from Climate Engine if omitted)")
+    rainfall: Optional[float] = Field(None, ge=0, le=3000, description="mm")
+    seasonal_rainfall_mm: Optional[float] = Field(None, ge=0, le=5000, description="seasonal normal rainfall mm")
+    use_climate_api: bool = Field(True, description="Automatically enrich missing climate values using NASA POWER / Open-Meteo")
+    top_k: int = Field(5, ge=1, le=5)
 
 
 class YieldIn(Location):
     crop: str = Field(..., min_length=2, max_length=60)
-    season: str = Field(..., min_length=2, max_length=20)  # must match a trained season
+    season: str = Field(..., min_length=2, max_length=30)
     area_acres: float = Field(..., gt=0, le=250000, description="Farm area in acres")
-    soil_type: Optional[str] = None
+    area_unit: Optional[str] = Field("acre", max_length=15)
+    variety: Optional[str] = Field(None, max_length=80)
+    sowing_date: Optional[str] = Field(None, max_length=25)
+    irrigation: Optional[str] = Field(None, max_length=30)
+    soil_type: Optional[str] = Field(None, max_length=60)
     rainfall: Optional[float] = Field(None, ge=0, le=5000)
-    N: Optional[float] = Field(None, ge=0, le=300)
-    P: Optional[float] = Field(None, ge=0, le=300)
-    K: Optional[float] = Field(None, ge=0, le=400)
-    ph: Optional[float] = Field(None, ge=3, le=10)
-    n_level: Optional[str] = Field(None, max_length=10)
-    p_level: Optional[str] = Field(None, max_length=10)
-    k_level: Optional[str] = Field(None, max_length=10)
-    temperature: Optional[float] = Field(None, ge=0, le=55)
+    N: Optional[float] = Field(None, ge=0, le=1000)
+    P: Optional[float] = Field(None, ge=0, le=500)
+    K: Optional[float] = Field(None, ge=0, le=1200)
+    ph: Optional[float] = Field(None, ge=3.0, le=10.5)
+    n_level: Optional[str] = Field(None, max_length=20)
+    p_level: Optional[str] = Field(None, max_length=20)
+    k_level: Optional[str] = Field(None, max_length=20)
+    temperature: Optional[float] = Field(None, ge=-10, le=55)
     humidity: Optional[float] = Field(None, ge=0, le=100)
 
 
@@ -54,18 +92,45 @@ class SymptomIn(Location):
 
 class FertilizerIn(Location):
     crop: str = Field(..., min_length=2, max_length=60)
-    soil_type: Optional[str] = None
-    ph: Optional[float] = Field(None, ge=3, le=10)
-    N: Optional[float] = Field(None, ge=0, le=300)
-    P: Optional[float] = Field(None, ge=0, le=300)
-    K: Optional[float] = Field(None, ge=0, le=400)
-    n_level: Optional[str] = Field(None, max_length=10)
-    p_level: Optional[str] = Field(None, max_length=10)
-    k_level: Optional[str] = Field(None, max_length=10)
+    soil_type: Optional[str] = Field(None, max_length=60)
+    ph: Optional[float] = Field(None, ge=3.0, le=10.5)
+    ec: Optional[float] = Field(None, ge=0.0, le=20.0)
+    organic_carbon: Optional[float] = Field(None, ge=0.0, le=5.0)
+    N: Optional[float] = Field(None, ge=0, le=1000)
+    P: Optional[float] = Field(None, ge=0, le=500)
+    K: Optional[float] = Field(None, ge=0, le=1200)
+    n_level: Optional[str] = Field(None, max_length=20)
+    p_level: Optional[str] = Field(None, max_length=20)
+    k_level: Optional[str] = Field(None, max_length=20)
     problem: Optional[str] = Field(None, max_length=40)
     fertilizer: str = Field(..., min_length=2, max_length=60)
-    custom_npk: Optional[list[float]] = Field(None, min_length=3, max_length=3,
-                                              description="[N,P,K] % if the fertilizer is not in the database")
+    custom_npk: Optional[list[float]] = Field(
+        None,
+        min_length=3,
+        max_length=3,
+        description="[N,P,K] % if the fertilizer is not in the database",
+    )
+
+
+class FertilizerRecommendIn(Location):
+    crop: str = Field(..., min_length=2, max_length=60)
+    variety: Optional[str] = Field(None, max_length=80)
+    season: Optional[str] = Field(None, max_length=30)
+    growth_stage: Optional[str] = Field(None, max_length=40)
+    irrigation: Optional[str] = Field("irrigated", max_length=30)
+    area: float = Field(1.0, gt=0, le=250000)
+    area_unit: str = Field("acre", max_length=15)
+    has_soil_health_card: Optional[bool] = None
+    soil_type: Optional[str] = Field(None, max_length=60)
+    ph: Optional[float] = Field(None, ge=3.0, le=10.5)
+    ec: Optional[float] = Field(None, ge=0.0, le=20.0)
+    organic_carbon: Optional[float] = Field(None, ge=0.0, le=5.0)
+    N: Optional[float] = Field(None, ge=0, le=1000)
+    P: Optional[float] = Field(None, ge=0, le=500)
+    K: Optional[float] = Field(None, ge=0, le=1200)
+    n_level: Optional[str] = Field(None, max_length=20)
+    p_level: Optional[str] = Field(None, max_length=20)
+    k_level: Optional[str] = Field(None, max_length=20)
 
 
 class TTSIn(BaseModel):

@@ -186,14 +186,33 @@ def _district_pairs() -> list[tuple[str, tuple[str, str]]]:
     global _dist_cache
     if _dist_cache is not None:
         return _dist_cache
+    from app.services import geo_service
+
     opts = yield_service.options() or {}
     where: dict[str, list[tuple[str, str]]] = {}
     for state, ds in (opts.get("districts") or {}).items():
         for d in ds:
-            where.setdefault(d, []).append((state, d))
+            where.setdefault(d.strip().lower(), []).append((state, d))
 
-    def pick(d):
-        cands = where.get(d, [])
+    # Also register all 779 official Pan-India geo districts & their aliases
+    for st in geo_service.list_states():
+        sname = st["name"]
+        dlist = geo_service.list_districts(sname).get("districts", [])
+        for dobj in dlist:
+            dname = dobj["name"]
+            for key in [dname, *(dobj.get("aliases") or [])]:
+                k_low = key.strip().lower()
+                if k_low:
+                    where.setdefault(k_low, []).append((sname, dname))
+
+    def pick(d: str):
+        dl = d.strip().lower()
+        cands = where.get(dl, [])
+        if not cands:
+            for st in STATE_PREFERENCE:
+                loc = geo_service.resolve_location(st, d)
+                if loc.get("matched") and loc.get("district_matched"):
+                    return (loc["state"], loc["district"])
         for s in STATE_PREFERENCE:
             for c in cands:
                 if c[0] == s:
@@ -201,20 +220,27 @@ def _district_pairs() -> list[tuple[str, tuple[str, str]]]:
         return cands[0] if cands else None
 
     pairs = []
-    for d in where:
-        pairs.append((d.lower(), pick(d)))
+    seen_keys = set()
+    for dl in where:
+        hit = pick(dl)
+        if hit and dl not in seen_keys:
+            seen_keys.add(dl)
+            pairs.append((dl, hit))
     for alias, d in {**TELUGU_DISTRICTS, **ROMAN_EXTRA}.items():
         p = pick(d)
-        if p:
-            pairs.append((alias.lower().replace("\u200c", ""), p))
+        al = alias.lower().replace("\u200c", "")
+        if p and al not in seen_keys:
+            seen_keys.add(al)
+            pairs.append((al, p))
     _dist_cache = sorted(pairs, key=lambda x: -len(x[0]))
     return _dist_cache
 
 
 def _district_label(district: str, lang: str) -> str:
     if lang == "te":
+        dl = district.strip().lower()
         for te, d in TELUGU_DISTRICTS.items():
-            if d == district:
+            if d.strip().lower() == dl:
                 return te
     return district.title()
 
