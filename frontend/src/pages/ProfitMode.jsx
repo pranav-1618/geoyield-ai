@@ -12,7 +12,7 @@ import { CardSkeleton } from "../components/ui/skeleton.jsx";
 import { PageTransition } from "../components/ui/animated.jsx";
 import FeedbackBox from "../components/FeedbackBox.jsx";
 import { useLang } from "../i18n/LanguageContext.jsx";
-import { useSpeechText } from "../voice/VoiceContext.jsx";
+import { useSpeechText, useVoiceEvents } from "../voice/VoiceContext.jsx";
 import { useRelang } from "../i18n/useRelang.js";
 import { useToast } from "../components/ToastProvider.jsx";
 
@@ -120,6 +120,39 @@ export default function ProfitMode() {
     lastRun.current = null;
   }, []);
   useRelang(lastRun, setRes);
+
+  const onFill = useCallback((f) => {
+    const allowed = ["state", "district", "season", "area", "area_unit"];
+    const applied = [];
+    setV((p) => {
+      const n = { ...p };
+      for (const [k, val] of Object.entries(f || {})) {
+        if (allowed.includes(k) && val !== undefined && val !== null) {
+          n[k] = String(val);
+          applied.push(k);
+        }
+      }
+      return n;
+    });
+    return applied;
+  }, []);
+
+  const onApplyResult = useCallback((mod, data) => {
+    if (mod !== "profit" || !data) return false;
+    setRes(data);
+    setError("");
+    return true;
+  }, []);
+
+  useVoiceEvents({
+    path: "/profit",
+    formState: v,
+    results: { profit: res },
+    onFill,
+    onReset: reset,
+    onApplyResult,
+    onSubmit: () => run(),
+  });
 
   function example() {
     const state = stateList.includes("Telangana") ? "Telangana" : stateList[0] || "";

@@ -149,11 +149,48 @@ export default function YieldPrediction() {
   useRelang(lastRun, setRes);
 
   const onFill = useCallback((f) => {
-    if (f.area_acres === undefined) return [];
-    setV((p) => ({ ...p, area_value: String(f.area_acres), area_unit: "acre" }));
-    return ["area_acres"];
+    const allowed = ["state", "district", "crop", "season", "area_value", "area_unit", "variety", "irrigation", "soil_type", "n_level", "p_level", "k_level", "N", "P", "K", "ph", "temperature", "humidity", "rainfall"];
+    const applied = [];
+    setV((p) => {
+      const n = { ...p };
+      if (f?.area_acres !== undefined && f?.area_value === undefined) {
+        n.area_value = String(f.area_acres);
+        n.area_unit = "acre";
+        applied.push("area_value");
+      }
+      for (const [k, val] of Object.entries(f || {})) {
+        if (!allowed.includes(k) || val === undefined || val === null) continue;
+        if (k === "crop" && opts.crops?.length) {
+          const match = opts.crops.find((c) => c.toLowerCase() === String(val).toLowerCase())
+            || opts.crops.find((c) => c.toLowerCase().includes(String(val).toLowerCase()));
+          n.crop = match || String(val);
+        } else {
+          n[k] = String(val);
+        }
+        applied.push(k);
+      }
+      return n;
+    });
+    return applied;
+  }, [opts.crops]);
+
+  const onApplyResult = useCallback((mod, data) => {
+    if (mod !== "yield_prediction" || !data) return false;
+    setRes(data);
+    setError("");
+    setFieldErrors({});
+    return true;
   }, []);
-  useVoiceEvents({ onFill, onReset: reset });
+
+  useVoiceEvents({
+    path: "/yield-prediction",
+    formState: v,
+    results: { yield_prediction: res },
+    onFill,
+    onReset: reset,
+    onApplyResult,
+    onSubmit: () => document.querySelector('form button[type="submit"]')?.click(),
+  });
 
   function example() {
     const state = stateList.includes("Telangana") ? "Telangana" : stateList[0] || "";

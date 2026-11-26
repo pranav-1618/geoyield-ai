@@ -90,17 +90,37 @@ export default function FertilizerEvaluation() {
   useRelang(lastRun, tab === "evaluate" ? setEvalRes : setSchedRes);
 
   const onFill = useCallback((f) => {
-    const keys = Object.keys(f).filter((k) => NUM.includes(k));
+    const allowed = Object.keys(INIT);
+    const applied = [];
     setV((p) => {
       const n = { ...p };
-      keys.forEach((k) => {
-        n[k] = String(f[k]);
-      });
+      for (const [k, val] of Object.entries(f || {})) {
+        if (allowed.includes(k) && val !== undefined && val !== null) {
+          n[k] = String(val);
+          applied.push(k);
+        }
+      }
       return n;
     });
-    return keys;
+    if (f?.fertilizer) setTab("evaluate");
+    return applied;
   }, []);
-  useVoiceEvents({ onFill, onReset: reset });
+  const onApplyResult = useCallback((mod, data) => {
+    if (mod !== "fertilizer" || !data) return false;
+    setTab("recommend");
+    setSchedRes(data);
+    setError("");
+    return true;
+  }, []);
+  useVoiceEvents({
+    path: "/fertilizer",
+    formState: v,
+    results: { fertilizer: schedRes || evalRes },
+    onFill,
+    onReset: reset,
+    onApplyResult,
+    onSubmit: () => document.querySelector('form button[type="submit"]')?.click(),
+  });
 
   function example() {
     setV((p) => ({

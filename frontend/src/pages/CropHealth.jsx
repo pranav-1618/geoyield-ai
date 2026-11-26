@@ -57,7 +57,21 @@ function ImageTab() {
     setUnavailable("");
     lastRun.current = null;
   }, []);
-  useVoiceEvents({ onFill: () => [], onReset: reset });
+  useVoiceEvents({
+    path: "/crop-health",
+    formState: { crop },
+    results: { crop_health: res },
+    onFill: (f) => {
+      const applied = [];
+      if (f?.crop) {
+        setCrop(String(f.crop));
+        applied.push("crop");
+      }
+      return applied;
+    },
+    onReset: reset,
+    onSubmit: () => document.querySelector('form button[type="submit"]')?.click(),
+  });
 
   function handleFile(f) {
     setRes(null);
@@ -280,7 +294,21 @@ function SymptomTab() {
     setError("");
     lastRun.current = null;
   }, []);
-  useVoiceEvents({ onFill: () => [], onReset: reset });
+  useVoiceEvents({
+    path: "/crop-health",
+    formState: { crop, symptoms: picked, description: desc },
+    results: { crop_health: res },
+    onFill: (f) => {
+      const applied = [];
+      if (f?.crop) {
+        setCrop(String(f.crop));
+        applied.push("crop");
+      }
+      return applied;
+    },
+    onReset: reset,
+    onSubmit: () => document.querySelector('form button[type="submit"]')?.click(),
+  });
 
   async function submit(e) {
     e.preventDefault();

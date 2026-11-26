@@ -8,6 +8,7 @@ import { SearchableSelect } from "../components/ui/searchable-select.jsx";
 import { CardSkeleton } from "../components/ui/skeleton.jsx";
 import { PageTransition, StaggerGrid, StaggerItem } from "../components/ui/animated.jsx";
 import { useLang } from "../i18n/LanguageContext.jsx";
+import { useVoiceEvents } from "../voice/VoiceContext.jsx";
 import { STATES } from "../data/locations.js";
 
 export default function Schemes() {
@@ -57,6 +58,59 @@ export default function Schemes() {
   useEffect(() => {
     loadSchemes();
   }, [loadSchemes]);
+
+  const onFill = useCallback((f) => {
+    const applied = [];
+    if (f?.state) {
+      setState(String(f.state));
+      applied.push("state");
+    }
+    if (f?.district) {
+      setDistrict(String(f.district));
+      applied.push("district");
+    }
+    if (f?.crop) {
+      const match = opts.crops?.find((c) => c.toLowerCase() === String(f.crop).toLowerCase());
+      setCrop(match || String(f.crop));
+      applied.push("crop");
+    }
+    if (f?.season) {
+      setSeason(String(f.season));
+      applied.push("season");
+    }
+    if (f?.landholding_category) {
+      setLandholding(String(f.landholding_category));
+      applied.push("landholding_category");
+    }
+    if (f?.irrigation) {
+      setIrrigation(String(f.irrigation));
+      applied.push("irrigation");
+    }
+    return applied;
+  }, [opts.crops]);
+
+  const onReset = useCallback(() => {
+    setState("");
+    setDistrict("");
+    setCrop("");
+    setSeason("");
+    setLandholding("");
+    setIrrigation("");
+    setQuery("");
+  }, []);
+
+  useVoiceEvents({
+    path: "/schemes",
+    formState: { state, district, crop, season, landholding, irrigation },
+    results: { schemes: data },
+    onFill,
+    onReset,
+    onApplyResult: (mod, d) => {
+      if (mod !== "schemes" || !d) return false;
+      setData(d);
+      return true;
+    },
+  });
 
   const filteredSchemes = useMemo(() => {
     const list = data?.schemes || [];

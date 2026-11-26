@@ -4,6 +4,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from app.config import ALLOWED_ORIGINS
 from app.database import db
 from app.routes.api import router
+from app.routes.assistant import router as assistant_router
 from app.routes.climate import router as climate_router
 from app.routes.coverage import router as coverage_router
 from app.routes.extras import router as extras_router
@@ -33,6 +34,7 @@ app.include_router(geo_router)
 app.include_router(climate_router)
 app.include_router(coverage_router)
 app.include_router(router)
+app.include_router(assistant_router)
 app.include_router(extras_router)
 app.include_router(upgrade_router)
 

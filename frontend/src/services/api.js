@@ -120,6 +120,17 @@ export const api = {
   sendFeedback: (b) => request("/api/feedback", json(b)),
   feedbackSummary: () => request("/api/feedback/summary"),
   history: (module, limit = 50) => request(`/api/history?limit=${limit}${module ? `&module=${module}` : ""}`),
+
+  // Universal Multilingual Voice / Conversational Assistant
+  assistantCapabilities: () => request("/api/assistant/capabilities"),
+  assistantConverse: (b) => request("/api/assistant/converse", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(b) }),
+  assistantTranscribe: (blob, lang = "en") => {
+    const fd = new FormData();
+    fd.append("file", blob, "speech.webm");
+    fd.append("lang", lang);
+    return request("/api/assistant/transcribe", { method: "POST", body: fd });
+  },
+  assistantClearSession: (sessionId) => request(`/api/assistant/session/${encodeURIComponent(sessionId)}`, { method: "DELETE" }),
 };
 
 /** Convert form strings into a clean payload: numbers parsed, empty values dropped. */

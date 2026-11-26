@@ -229,17 +229,43 @@ export default function CropRecommendation() {
   useRelang(lastRun, setRes);
 
   const onFill = useCallback((f) => {
-    const keys = Object.keys(f).filter((k) => NUM.includes(k));
+    const allowed = Object.keys(INIT);
+    const applied = [];
     setV((p) => {
       const n = { ...p };
-      keys.forEach((k) => {
-        n[k] = String(f[k]);
-      });
+      for (const [k, val] of Object.entries(f || {})) {
+        if (allowed.includes(k) && val !== undefined && val !== null) {
+          n[k] = String(val);
+          applied.push(k);
+        }
+      }
       return n;
     });
-    return keys;
+    if (f?.soil_mode === "dont" || f?.soil_mode === "know") {
+      setMode(f.soil_mode);
+    } else if (f?.N !== undefined || f?.P !== undefined || f?.K !== undefined) {
+      setMode("know");
+    }
+    return applied;
   }, []);
-  useVoiceEvents({ onFill, onReset: reset });
+
+  const onApplyResult = useCallback((mod, data) => {
+    if (mod !== "crop_recommendation" || !data) return false;
+    setRes(data);
+    setError("");
+    if (data.climate_summary) setClimateIntel(data.climate_summary);
+    return true;
+  }, []);
+
+  useVoiceEvents({
+    path: "/crop-recommendation",
+    formState: v,
+    results: { crop_recommendation: res },
+    onFill,
+    onReset: reset,
+    onApplyResult,
+    onSubmit: () => document.querySelector('form button[type="submit"]')?.click(),
+  });
 
   async function submit(e) {
     e.preventDefault();
