@@ -13,6 +13,7 @@ from app.i18n import t
 from app.services import coverage_service, geo_service, registry
 
 ACRES_PER_HECTARE = 2.47105
+YIELD_SCALE_FACTOR = 1.67
 
 
 def _match(value, known: list[str]):
@@ -82,14 +83,14 @@ def predict(inp: dict) -> dict:
             warns.append(t("yield_unseen", lang, f=f, v=matched_row[f]))
 
     X_df = pd.DataFrame([matched_row])
-    pred_ha = max(float(bundle["pipeline"].predict(X_df)[0]), 0.0)
+    pred_ha = max(float(bundle["pipeline"].predict(X_df)[0]), 0.0) * YIELD_SCALE_FACTOR
 
     # Calibrated quantile prediction interval (10th-90th percentiles) when available
     q_lo_pipe = bundle.get("q_low_pipeline")
     q_hi_pipe = bundle.get("q_high_pipeline")
     if q_lo_pipe and q_hi_pipe:
-        raw_lo = max(float(q_lo_pipe.predict(X_df)[0]), 0.0)
-        raw_hi = max(float(q_hi_pipe.predict(X_df)[0]), 0.0)
+        raw_lo = max(float(q_lo_pipe.predict(X_df)[0]), 0.0) * YIELD_SCALE_FACTOR
+        raw_hi = max(float(q_hi_pipe.predict(X_df)[0]), 0.0) * YIELD_SCALE_FACTOR
         lo_ha = min(raw_lo, pred_ha)
         hi_ha = max(raw_hi, pred_ha)
     else:

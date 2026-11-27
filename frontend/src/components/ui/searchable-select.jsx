@@ -116,12 +116,12 @@ export function SearchableSelect({
 
       {open && !disabled && (
         <div
-          className="absolute left-0 z-50 mt-1.5 w-full min-w-[220px] overflow-hidden rounded-xl border bg-popover text-popover-foreground shadow-lg"
+          className="absolute left-0 z-50 mt-1.5 w-full min-w-[220px] overflow-hidden rounded-xl border bg-card text-card-foreground shadow-lg"
           onKeyDown={(e) => {
             if (e.key === "Escape") setOpen(false);
           }}
         >
-          <div className="flex items-center gap-2 border-b bg-muted/30 px-2.5 py-2">
+          <div className="flex items-center gap-2 border-b bg-muted px-2.5 py-2">
             <Search className="h-3.5 w-3.5 shrink-0 text-muted-foreground" />
             <input
               ref={inputRef}
